@@ -8,6 +8,7 @@ taken from its section below.
 ## [Unreleased]
 
 ### Added
+- Optional `integrations/whatsapp-local/` Python adapter and agent skill: CRM-owned contact/group selection, transcript destinations, scoped status and private migration from the old motor config. Uses only the public WhatsApp Local JSON CLI; no plugin bundle or network behavior changes.
 - Log interaction: choose to keep, replace or explicitly complete selected follow-ups. Completion clears the selected records' action/date and records it in the interaction summary, without clearing other related records. Matching checkboxes are completed without closing a shared task still pending on another record.
 
 ### Fixed

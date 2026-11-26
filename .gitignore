@@ -4,3 +4,12 @@ main.js
 .DS_Store
 dist-test/
 scripts/import_twenty_csv.py
+__pycache__/
+*.pyc
+# Private integration data must stay outside Git.
+integrations/whatsapp-local/config*.json
+integrations/whatsapp-local/whatsapp-local.json
+**/segredos.env
+**/Mensagens.json
+*.db
+*.db-*
