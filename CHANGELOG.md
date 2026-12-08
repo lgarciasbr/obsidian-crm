@@ -8,6 +8,7 @@ taken from its section below.
 ## [Unreleased]
 
 ### Added
+- Optional instruction-only `skills/crm-capture-conversation/` candidate, separate installation guidance and synthetic package/template tests. Previews conversation-to-CRM changes; the ordinary candidate is preview-only and ships no validated writing profile. Read-only evaluations on fictional CRMs in Pi, Claude Code and Codex are recorded; write scenarios remain untested. Source wikilinks now explicitly share the guide's basename convention, keeping unresolved links provisional and preserving read scope. Ambiguous identities now explicitly require a final candidate-selection question, separate from write approval. No plugin runtime changes.
 - Optional `integrations/whatsapp-local/` Python adapter and agent skill: CRM-owned contact/group selection, transcript destinations, scoped status and private migration from the old motor config. Uses only the public WhatsApp Local JSON CLI; no plugin bundle or network behavior changes.
 - Log interaction: choose to keep, replace or explicitly complete selected follow-ups. Completion clears the selected records' action/date and records it in the interaction summary, without clearing other related records. Matching checkboxes are completed without closing a shared task still pending on another record.
 
