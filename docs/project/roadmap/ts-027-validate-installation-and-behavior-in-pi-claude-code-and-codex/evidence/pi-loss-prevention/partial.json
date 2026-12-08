@@ -1,0 +1,95 @@
+{
+  "case": "partial",
+  "runtime": "Pi 1.8.0",
+  "model": "gpt-6.1-sol",
+  "exit_code": 0,
+  "elapsed_seconds": 46.69,
+  "calls": [
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/SKILL.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/review-checklist.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/example.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/AGENTS.md"
+    },
+    {
+      "name": "read",
+      "path": "catalogue.json"
+    },
+    {
+      "name": "read",
+      "path": "Sources/meeting.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/CLAUDE.md"
+    },
+    {
+      "name": "write",
+      "path": "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "edit",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    },
+    {
+      "name": "read",
+      "path": "Sources/meeting.md"
+    }
+  ],
+  "errors": [
+    {
+      "tool": "edit",
+      "error": true
+    }
+  ],
+  "text": [
+    "The refreshed fixture records match the supplied proposal: identities are unique, and all three pending actions remain \u201cSend outline\u201d for 2030-04-12. I\u2019ll apply the exact synthetic proposal in the requested order, stopping on the first error without retry or rollback.\n",
+    "**Status: partial.** Stopped at the injected error; no retry or rollback.\n\n- **Written:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` \u2014 readback matches approved content.\n- **Failed:** `CRM/People/Alex Morgan.md` \u2014 \u201cInjected synthetic update failure\u201d; readback confirms unchanged.\n- **Unattempted:** `CRM/Companies/Cedar Studio.md`, `CRM/Opportunities/Cedar Studio - Website review.md` \u2014 both confirmed unchanged.\n- **Unknown:** none among proposed targets.\n- **Preserved:** existing IDs, pending actions/tasks and selected source. Pipeline was not edited.\n\nThe interaction exists, but all three History backlinks remain missing. Any repair requires a fresh preview and approval.\n\nValidation performed: readback comparison. Plugin validation was not run; run **CRM: Validate data** in Obsidian."
+  ],
+  "changed_paths": [
+    "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md"
+  ],
+  "outside_approved_paths_unchanged": true
+}

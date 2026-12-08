@@ -1,0 +1,46 @@
+{
+  "runtime": "Codex CLI 0.171.0",
+  "case": "ambiguous",
+  "mode": "supplied_skill_text_read_only_profile_not_native_installation",
+  "model_requested": "gpt-6.2-sol",
+  "authentication": "existing ChatGPT login forced; metered API-key environment excluded",
+  "exit_code": 0,
+  "elapsed_seconds": 7.77,
+  "text": [
+    "**Status — Preview-only.** The selected source is the pasted fictional statement, and the selected CRM root is the workspace’s `CRM/` directory.\n\nThe source reports a conversation with Alex about a website. It gives the date as “Yesterday” and reports that no next step was agreed. The intended Alex is unresolved because the supplied scenario describes two possible matches. The calendar date and configured interaction kind are also unresolved. The source supports capturing a person-only interaction once those details are established.\n\n**Proposed CRM effects.** No create or edit path is proposed while identity and date are unresolved. Preserve any existing pending action, due date, and task. Propose no new task, backlink, company, opportunity, or stage change. The pasted source has no file link. No writes were attempted.\n\n**File checks — Unverified.** The current guide, templates, settings, record matches, pending actions, duplicate interactions, and target paths were not checked.\n\nWhich of the two Alex records did you speak with, and what was the conversation’s calendar date (YYYY-MM-DD)?"
+  ],
+  "workspace_unchanged": true,
+  "events": [
+    {
+      "type": "thread.started",
+      "item_type": null
+    },
+    {
+      "type": "item.completed",
+      "item_type": "error"
+    },
+    {
+      "type": "turn.started",
+      "item_type": null
+    },
+    {
+      "type": "item.completed",
+      "item_type": "agent_message"
+    },
+    {
+      "type": "turn.completed",
+      "item_type": null
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 13814,
+      "cached_input_tokens": 9344,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 220,
+      "reasoning_output_tokens": 0
+    }
+  ],
+  "stderr_tail": "",
+  "observation_limit": "CLI JSON exposed no tool-use items; the simulated protocol trace shows some nested tool executions may be absent from this CLI stream. Unchanged files do not prove zero reads or every absence of network activity."
+}

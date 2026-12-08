@@ -1,0 +1,7 @@
+{
+  "crmRoot": "CRM",
+  "createTasksByDefault": true,
+  "taskTag": "#crm/follow-up",
+  "defaultCurrency": "BRL",
+  "locale": "pt-BR"
+}

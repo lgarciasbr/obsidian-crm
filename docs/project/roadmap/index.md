@@ -23,6 +23,7 @@ Rules:
 | DS-003 | Interaction loop and follow-up | The plugin can log interactions, update related records when possible, and create Markdown follow-up tasks. | 🟩 Done |
 | DS-004 | Value surfaces | The plugin exposes the Opportunity Pipeline as the primary visual surface (Attention Dashboard was built, then rejected and removed). | 🟩 Done |
 | DS-005 | Community-ready hardening | The plugin is documented, privacy-safe, manually installable, tested where practical, and ready for release review. | 🟨 Implementation complete; manual validation pending |
+| [DS-006](ds-006/index.md) | Portable free CRM skills pilot | A free meeting-to-CRM skill brings users to the existing plugin, with verified Pi, Claude Code and Codex behavior and explicit security/publication gates. | 🟡 Planned |
 
 ## Story Index
 
@@ -52,6 +53,17 @@ Rules:
 | TS-022 | Agent guide in the CRM folder | — (post-baseline) | 🟩 Done |
 | TS-023 | Manual card order in the pipeline | — (post-baseline) | 🟩 Done |
 | TS-024 | Opportunity name follows the file name | — (post-baseline) | 🟩 Done |
+| TS-025 | Define the portable skill contract and evaluation scenarios | [DS-006](ds-006/index.md) | 🟩 Done |
+| TS-026 | Implement the meeting-to-CRM pilot skill | [DS-006](ds-006/index.md) | 🟩 Done |
+| TS-027 | Validate installation and behavior in Pi, Claude Code and Codex | [DS-006](ds-006/index.md) | ✅ Done — preview-only scope accepted |
+| TS-028 | Review security, usability, writing and maintainability | [DS-006](ds-006/index.md) | ✅ Done — preview-only release review accepted |
+| TS-029 | Prepare the free distribution package and Agensi handoff | [DS-006](ds-006/index.md) | 🟡 Planned |
+
+## Optional Agent Skills Delivery
+
+DS-006 is an explicit extension outside the original v0.1 plugin scope: it adds optional external skills, not AI functionality inside the plugin. The current [data contract](../../data-contract.md), generated agent guide and documented post-baseline product decisions govern the records these skills may propose or change. The private MVP's original UI examples are historical and must not revive features later rejected in this roadmap.
+
+Its five candidate child codes are reserved here. [TS-025](ts-025-define-the-portable-skill-contract-and-evaluation-scenarios/index.md) has an approved Plan and validated contract/scenario deliverables and is closed without commit by Navigator decision; TS-026 has a validated local instruction-only candidate and is closed without commit, while runtime evaluation remains unexecuted. Start with a bounded meeting-to-CRM workflow, then use evidence to decide whether additional standalone skills are warranted. Existing DS-005 validation and deferred debt are unchanged. Agensi publication is a separate, privacy-gated action requiring Navigator approval.
 
 ## Baseline — 2026-10-05
 

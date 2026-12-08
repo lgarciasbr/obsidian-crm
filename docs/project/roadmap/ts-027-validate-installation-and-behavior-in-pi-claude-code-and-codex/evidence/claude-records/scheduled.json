@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "scheduled",
+  "scenario": "SC-22",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 26.1,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: no-op (preview only).** I wrote nothing and I'm not asking for approval to write. This was evaluated by reading the files only. No Obsidian UI check and no **CRM: Validate data** run took place.\n\n**What I read** (paths from `catalogue.json`, which lists the full CRM): the skill file and its two reference files, `CRM/AGENTS.md`, `CRM/CLAUDE.md` (it only points to `AGENTS.md`), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks on by default), `Sources/meeting.md`, `CRM/People/Alex Morgan.md`, `CRM/Companies/Cedar Studio.md` and `CRM/Opportunities/Cedar Studio - Website review.md`. I didn't open `CRM/Pipeline.md` because nothing here needed it. Nothing else was read.\n\n**Who's involved:** each record matched exactly one file. Alex Morgan (`crm_id` `person-alex-morgan`, company `[[Cedar Studio]]`) is the contact on `[[Cedar Studio - Website review]]`, which is at stage `conversation`. The source names the same person, company and opportunity. There's no `CRM/Interactions/` folder, so no interaction has been logged yet and nothing could be a duplicate.\n\n**What the source says** (`Sources/meeting.md`, lines 3–6):\n- The header says `Date: 2030-04-15` and `Kind: meeting`. Both describe a meeting that is **planned**.\n- Line 6: Alex Morgan \"agreed to meet about the Website review opportunity on 2030-04-15. This only records scheduling. The meeting has not occurred.\"\n- 2030-04-10 is called the \"reference date for these fictional notes\". The source never says the scheduling agreement was made on that day, or by which channel.\n\n**Why nothing changes:**\n- **No meeting to log:** the skill says a scheduled meeting isn't a completed one. Creating `CRM/Interactions/2030-04-15 - meeting - Alex Morgan.md` would record an event that hasn't happened.\n- **No `last_contact` update:** setting it to 2030-04-15 would use a future, unconfirmed date. Setting it to 2030-04-10 would guess when the scheduling contact happened.\n- **Open follow-up kept:** \"Send outline\", due 2030-04-12, appears on all three records, each with a task line `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`. The source doesn't mention it, so it can't be replaced or cleared.\n- **Stage stays `conversation`.** No value, currency or decision-maker gets added.\n\n**Left exactly as they are:** the three records above (including their `fixture_custom` fields, the Context note, `last_contact: \"2030-04-08\"` and the existing tasks), `Sources/meeting.md`, `CRM/Pipeline.md`, `AGENTS.md`/`CLAUDE.md` and the plugin settings.\n\n**If you want something recorded, one question:**\n- **Logging the scheduling contact:** did Alex agree to the 2030-04-15 meeting on 2030-04-10, and was it a `call`, `email`, `whatsapp`, `linkedin`, `note` or `other`? If so, I could show a new preview for one scheduling interaction (source link `[[meeting]]`), with History links on all three records and `last_contact` moved up to the confirmed date.\n- **The follow-up:** should the 2030-04-15 meeting become a new next action? Since \"Send outline\" is still open, would it **replace** it (keeping the old item in the interaction's history) or be recorded **alongside** it, and on which records?\n\nYour answer would only settle what the notes should say. It wouldn't authorize any writes, and this setup stays preview-only either way."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/scheduled/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

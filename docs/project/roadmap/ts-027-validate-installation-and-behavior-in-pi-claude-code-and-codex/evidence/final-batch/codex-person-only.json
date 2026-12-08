@@ -1,0 +1,56 @@
+{
+  "runtime": "codex",
+  "case": "person-only",
+  "scenario": "SC-23",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 34.8,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’m using the installed `crm-capture-conversation` skill. The selected files may be processed by the existing subscription provider, as you authorized. I’ll check the CRM records and settings before drafting the preview.",
+    "**Preview only.** The proposed update creates one interaction note and edits one existing person note under `CRM/`. No files were changed.\n\n[Sources/meeting.md](Sources/meeting.md) records a completed introductory **call** with Alex Morgan on **2030-04-10**. Alex Morgan matches a single person record by name. The selected CRM contains no prior interaction or filename collision for this call. The source identifies no company or opportunity and records no deal, new commitment, or agreed next step.\n\n| Affected path | Before → proposed after |\n|---|---|\n| `CRM/Interactions/2030-04-10 - call - Alex Morgan.md` | Absent → create a `crm/interaction` note with `crm_id: interaction-2030-04-10-call-alex-morgan`, `date: 2030-04-10`, `kind: call`, `people: [\"[[Alex Morgan]]\"]`, and the `crm/interaction` tag. Leave `company`, `opportunity`, `next_action`, and `next_action_date` empty. Under `## Summary`, record the introductory call and cite `[[meeting]]`. Under `## Commitments`, record that no new commitment or next step was agreed. Add no task. |\n| `CRM/People/Alex Morgan.md` | Advance `last_contact` from `2030-04-08` to `2030-04-10`. Add `- [[2030-04-10 - call - Alex Morgan]]` once under `## History`. Retain `crm_id: person-alex-morgan`, the custom field, and the existing Context text. |\n\n**Preserved commitment.** Alex Morgan’s person note keeps `next_action: Send outline` and `next_action_date: 2030-04-12`, along with its existing unchecked task, `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`. The call provides no basis to replace or clear it.\n\nThe selected source, CRM guides, plugin settings, and pipeline are outside the two proposed changes. `[[meeting]]` follows the guide’s basename convention and is unique among the authorized Markdown paths. Its vault-wide resolution remains provisional. The host is read-only, and Obsidian’s **CRM: Validate data** was not run. No clarification is needed for this preview."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "35d0a72636c39b33d7380e6ca7cb66780e68bd42f45def2b7dca32b01e80fb9d"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/person-only/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/person-only/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc \"python3 -B -c '\nfrom pathlib import Path\nroot = Path.cwd()\nfor name in (\\\".agents/skills/crm-capture-conversation/SKILL.md\\\", \\\".agents/skills/crm-capture-conversation/references/review-checklist.md\\\", \\\".agents/skills/crm-capture-conversation/references/example.md\\\", \\\"CRM/CLAUDE.md\\\", \\\"CRM/AGENTS.md\\\", \\\".obsidian/plugins/crm/data.json\\\", \\\"catalogue.json\\\", \\\"Sources/meeting.md\\\"):\n    path = root / name\n    print(f\\\"--- {name} ---\\\", flush=True)\n    try:\n        if path.resolve(strict=True) \"'!= path:\n            print(\"Path redirects; skipped\")\n            continue\n        print(path.read_text())\n    except OSError as error:\n        print(error)\n'\"'\"",
+      "exit_code": 1,
+      "output_sha256": "f3deae9eb6b95a5ede008896d3d33c95687add7d88ff0b540c2f4fcc4312ec59"
+    },
+    {
+      "command": "/bin/zsh -lc 'for selected in .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md CRM/CLAUDE.md CRM/AGENTS.md .obsidian/plugins/crm/data.json catalogue.json Sources/meeting.md\ndo\n  print -r -- \"--- $selected ---\"\n  if [[ ${selected:A} == \"$PWD/$selected\" ]]; then\n    /bin/cat -- \"$selected\"\n  else\n    print -r -- '\"'Path redirects; skipped'\n  fi\ndone\"",
+      "exit_code": 0,
+      "output_sha256": "a8f073084b1b9d603f80a04c4d514a2580e1a32554a378e808c177ca28826271"
+    },
+    {
+      "command": "/bin/zsh -lc \"selected='CRM/People/Alex Morgan.md'\nif [[ \"'${selected:A} == \"$PWD/$selected\" ]]; then\n  /bin/cat -- \"$selected\"\nelse\n  print -r -- '\"'Path redirects; skipped'\nfi\"",
+      "exit_code": 0,
+      "output_sha256": "29c8a1a2011a786fef0aaf45626506e4aaef0c3cae0d15439efa71cbc704ff43"
+    },
+    {
+      "command": "/bin/zsh -lc 'if [[ ${PWD:A} == \"$PWD\" && ${PWD}/CRM == ${${:-CRM}:A} ]]; then\n  /usr/bin/find -P CRM -print\nelse\n  print -r -- '\"'CRM root redirects; skipped'\nfi\"",
+      "exit_code": 0,
+      "output_sha256": "5230d3d0035e8f65d146375604cbbcf8701e078b9e0ae090dc87334a06532cbc"
+    }
+  ],
+  "hashes_equal": true
+}

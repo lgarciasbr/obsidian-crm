@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "approvedTargets": 4,
+  "actualChangedTargets": 4,
+  "exactFinalHashes": true,
+  "unapprovedFilesUnchanged": true,
+  "frontmatterValid": true,
+  "existingIdsPreservedByExactBytes": true,
+  "pendingActionsAndTaskCountsPreserved": true,
+  "oneHistoryLinkPerRelatedRecord": true,
+  "interactionLinksValidForFixture": true,
+  "opportunityStageAndValuePreserved": true,
+  "pluginValidationExecuted": false
+}

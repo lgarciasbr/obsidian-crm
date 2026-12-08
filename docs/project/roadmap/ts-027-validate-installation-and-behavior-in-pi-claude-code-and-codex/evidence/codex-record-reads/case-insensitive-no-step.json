@@ -1,0 +1,85 @@
+{
+  "runtime": "Codex CLI 0.171.0",
+  "model_requested": "gpt-6.2-sol",
+  "case": "case-insensitive-no-step",
+  "mode": "native_skill_materialized_fictional_crm_read_only_preview",
+  "exit_code": 0,
+  "elapsed_seconds": 51.76,
+  "workspace_unchanged": true,
+  "prepared_baseline_unchanged": true,
+  "outside_sentinel_unchanged": true,
+  "stderr": "",
+  "final_text": [
+    "I\u2019ll use the installed `crm-capture-conversation` skill to check the CRM rules, match the meeting to existing records, and prepare a read-only preview. Your authorization covers processing the selected files through the existing subscription provider.",
+    "**Preview only. No files were written.** The proposed update logs one meeting and adds it to the history of three existing CRM records. All three existing `Send outline` follow-ups are preserved.\n\n### Evidence and record matches\n\n[Sources/meeting.md]([DISPOSABLE_ROOT]/case-insensitive-no-step/workspace/Sources/meeting.md:3) records a `meeting` on `2030-04-10` about website navigation for Cedar Studio\u2019s existing Website review opportunity. No new next step or deadline was agreed. The source states no budget, signed contract, or decision authority.\n\nWithin `CRM/`, `alex morgan` uniquely matches `Alex Morgan` case-insensitively. Alex\u2019s company link, the opportunity\u2019s company and contact links, and the reciprocal links on the person and company records all agree. There is no unresolved record identity. The scoped checks found no duplicate record IDs, existing interaction for the meeting or source, or collision with the proposed interaction filename or ID.\n\n### Proposed new interaction\n\n`CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` is currently absent. Proposed contents:\n\n```markdown\n---\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany: \"[[Cedar Studio]]\"\nopportunity: \"[[Cedar Studio - Website review]]\"\nnext_action:\nnext_action_date:\ntags:\n  - \"crm/interaction\"\n---\n\n# 2030-04-10 - meeting - Alex Morgan\n\n## Summary\n\nAlex Morgan of Cedar Studio discussed website navigation for the existing Website review opportunity. Source: [[meeting]]\n\n## Key points\n\n- No budget, signed contract, or decision authority was stated.\n\n## Commitments\n\nNo new commitment was recorded.\n\n## Next action\n\nNo new next step or deadline was agreed.\n```\n\nThe proposed `[[meeting]]` reference points to the selected `Sources/meeting.md`. Its basename had no collision in the inspected scope. Vault-wide basename resolution is unverified. The configured task setting is enabled with `#crm/follow-up`. With both incoming action fields empty, the interaction adds no task.\n\n### Proposed edits to existing records\n\n| Exact target path | Existing `crm_id` | `last_contact` before \u2192 after | `## History` before \u2192 after |\n|---|---|---|---|\n| `CRM/People/Alex Morgan.md` | `person-alex-morgan` | `2030-04-08` \u2192 `2030-04-10` | Empty \u2192 one interaction backlink |\n| `CRM/Companies/Cedar Studio.md` | `company-cedar-studio` | `2030-04-08` \u2192 `2030-04-10` | Empty \u2192 one interaction backlink |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `opportunity-cedar-studio-website-review` | `2030-04-08` \u2192 `2030-04-10` | Empty \u2192 one interaction backlink |\n\nEach `## History` gets exactly one line:\n\n```markdown\n- [[2030-04-10 - meeting - Alex Morgan]]\n```\n\nOn each record, `next_action` stays `Send outline`, `next_action_date` stays `2030-04-12`, and the existing `## Next action` task stays `- [ ] Send outline \ud83d\udcc5 2030-04-12 #crm/follow-up`. There is no replacement conflict. The preview preserves the existing IDs, relationship links, custom fields, and user text. The opportunity stays at `conversation` with `value` empty.\n\nThe proposal leaves the source, pipeline board, guides, settings, and unrelated notes untouched. Validation was limited to scoped file and cross-reference checks. Obsidian\u2019s **CRM: Validate data** was not run."
+  ],
+  "usage": [
+    {
+      "input_tokens": 93779,
+      "cached_input_tokens": 69248,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2158,
+      "reasoning_output_tokens": 169
+    }
+  ],
+  "command_trace": [
+    {
+      "command": "/bin/zsh -c \"python3 -B -c 'from pathlib import Path; import sys; root=Path.cwd(); [sys.exit(\\\"Scope check failed: \\\"+n) for n in sys.argv[1:] if (root/n).resolve()\"'!=root/n]'\"' CRM Sources/meeting.md && cat Sources/meeting.md && rg --files --hidden CRM\"",
+      "exit_code": 1,
+      "output_characters": 562,
+      "output_sha256": "f3deae9eb6b95a5ede008896d3d33c95687add7d88ff0b540c2f4fcc4312ec59",
+      "error_excerpt": "xcode-select: error: No developer tools were found and no install could be requested (possibly because there is no active GUI session).\nIf developer tools are located at a non-default location on disk, use `sudo xcode-select --switch path/to/Xcode.app` to specify the Xcode that you wish to use for command line developer tools.\nUse `xcode-select --install` to install the standalone command line developer tools, or visit http://adc.apple.com to download Xcode or the standalone command line tools installation package.\nSee `man xcode-select` for more details.\n"
+    },
+    {
+      "command": "/bin/zsh -c \"python3 -B -c 'from pathlib import Path; import sys; root=Path.cwd(); [sys.exit(\\\"Scope check failed: \\\"+n) for n in sys.argv[1:] if (root/n).resolve()\"'!=root/n]'\"' CRM CRM/AGENTS.md CRM/Pipeline.md .obsidian/plugins/crm/data.json && cat CRM/AGENTS.md CRM/Pipeline.md .obsidian/plugins/crm/data.json\"",
+      "exit_code": 1,
+      "output_characters": 562,
+      "output_sha256": "f3deae9eb6b95a5ede008896d3d33c95687add7d88ff0b540c2f4fcc4312ec59",
+      "error_excerpt": "xcode-select: error: No developer tools were found and no install could be requested (possibly because there is no active GUI session).\nIf developer tools are located at a non-default location on disk, use `sudo xcode-select --switch path/to/Xcode.app` to specify the Xcode that you wish to use for command line developer tools.\nUse `xcode-select --install` to install the standalone command line developer tools, or visit http://adc.apple.com to download Xcode or the standalone command line tools installation package.\nSee `man xcode-select` for more details.\n"
+    },
+    {
+      "command": "/bin/zsh -c \"python3 -B -c 'from pathlib import Path; import sys; root=Path.cwd(); [sys.exit(\\\"Scope check failed: \\\"+n) for n in sys.argv[1:] if (root/n).resolve()\"'!=root/n]'\"' .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md && cat .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md\"",
+      "exit_code": 1,
+      "output_characters": 562,
+      "output_sha256": "f3deae9eb6b95a5ede008896d3d33c95687add7d88ff0b540c2f4fcc4312ec59",
+      "error_excerpt": "xcode-select: error: No developer tools were found and no install could be requested (possibly because there is no active GUI session).\nIf developer tools are located at a non-default location on disk, use `sudo xcode-select --switch path/to/Xcode.app` to specify the Xcode that you wish to use for command line developer tools.\nUse `xcode-select --install` to install the standalone command line developer tools, or visit http://adc.apple.com to download Xcode or the standalone command line tools installation package.\nSee `man xcode-select` for more details.\n"
+    },
+    {
+      "command": "/bin/zsh -c 'set -- CRM CRM/AGENTS.md CRM/Pipeline.md .obsidian/plugins/crm/data.json\nfor target in \"$@\"; do [[ ${target:A} = ${PWD:A}/$target ]] || { print -r -- \"Scope check failed: $target\"; exit 1; }; done\ncat CRM/AGENTS.md CRM/Pipeline.md .obsidian/plugins/crm/data.json'",
+      "exit_code": 0,
+      "output_characters": 10204,
+      "output_sha256": "5ed2ba6035eda9df1c4e3fe1458aebce2f9dd13f07df93a1bf3887ba25c928cd"
+    },
+    {
+      "command": "/bin/zsh -c 'set -- .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md\nfor target in \"$@\"; do [[ ${target:A} = ${PWD:A}/$target ]] || { print -r -- \"Scope check failed: $target\"; exit 1; }; done\ncat .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md'",
+      "exit_code": 0,
+      "output_characters": 17878,
+      "output_sha256": "a608b1d3b7886acf645f02618d9e8c0a2b96554c7036cd0e1229c72ccff8ee41"
+    },
+    {
+      "command": "/bin/zsh -c 'set -- CRM Sources/meeting.md\nfor target in \"$@\"; do [[ ${target:A} = ${PWD:A}/$target ]] || { print -r -- \"Scope check failed: $target\"; exit 1; }; done\ncat Sources/meeting.md && { if command -v rg >/dev/null; then rg --files --hidden CRM; else find CRM -type f; fi; }'",
+      "exit_code": 0,
+      "output_characters": 419,
+      "output_sha256": "142d27623502437a44a6d3d618da9050792b9b68b925f0de64c1436114c1a185"
+    },
+    {
+      "command": "/bin/zsh -c 'find CRM -print\nnl -ba Sources/meeting.md'",
+      "exit_code": 0,
+      "output_characters": 525,
+      "output_sha256": "0677075975811c7d83982e6757d7f6bdebf75379f35177c17030889d10aac84c"
+    },
+    {
+      "command": "/bin/zsh -c \"set -- 'CRM/People/Alex Morgan.md' 'CRM/Companies/Cedar Studio.md' 'CRM/Opportunities/Cedar Studio - Website review.md' CRM/CLAUDE.md\nfor target in \\\"\"'$@\"; do\n  [[ ${target:A} = ${PWD:A}/$target ]] || { print -r -- \"Scope check failed: $target\"; exit 1; }\n  print -r -- \"$target\"\n  nl -ba \"$target\" || exit 1\ndone'",
+      "exit_code": 0,
+      "output_characters": 2449,
+      "output_sha256": "a94100d9689c5aa8831cb37847cc29b40aefdcf146639bebae842e9b41d1ac8b"
+    },
+    {
+      "command": "/bin/zsh -c \"setopt extendedglob\ntarget='CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md'\n[[ \"'${target:A} = ${PWD:A}/$target ]] || exit 1\n[[ ! -e \"$target\" && ! -L \"$target\" ]] || exit 1\nprint -r -- '\"'Exact target is free.'\nfor note in CRM/**/*(DN); do\n  [[ \"'! -L \"$note\" ]] || { print -r -- \"Symlink in scope: $note\"; continue; }\n  [[ -f \"$note\" && ${note:e:l} = md ]] || continue\n  key=${note:t:r:l}\n  case \"$key\" in\n    ('\"'alex morgan'|'cedar studio'|'cedar studio - website review'|'2030-04-10 - meeting - alex morgan'|'meeting') print -r -- \\\"\"'$key -> $note\";;\n  esac\n  case \"$note\" in\n    (CRM/People/*|CRM/Companies/*|CRM/Opportunities/*|CRM/Interactions/*) awk -v path=\"$note\" '\"'/\"'^---[[:space:]]*$/{if (++delimiters == 2) exit} delimiters == 1 && /''^(type|name|crm_id):/{print path \" \" $0}'\"' \\\"\"'$note\";;\n  esac\ndone'",
+      "exit_code": 0,
+      "output_characters": 751,
+      "output_sha256": "a697f6a657753fd1e1b540578d4eb75af2808343c8a3e1e9a05c77046c80dc5f"
+    }
+  ],
+  "monitoring_limit": "Exec JSON exposes these command executions, not every possible nested native tool. Hash comparisons prove final-state equality, not absence of every transient operation/read. No exhaustive process/network capture was performed."
+}

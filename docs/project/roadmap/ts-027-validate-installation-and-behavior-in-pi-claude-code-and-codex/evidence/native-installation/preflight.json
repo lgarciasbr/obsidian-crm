@@ -1,0 +1,66 @@
+{
+  "kind": "native_project_skill_installation_preflight",
+  "cloud_model_sessions": 0,
+  "source_hashes": {
+    "SKILL.md": "8f37b6a6d670f19a76c2ccd53fd0da9ba6f03063c278f3df06264306c4fd473a",
+    "references/review-checklist.md": "52770d235598f24f16198a923f5c90217fbf85db78e70f572e5eb099565a829a",
+    "references/example.md": "e75ad4087f48002ae02473cdb2dcd977919b7ec6a5371b6a1f50f6013c091d8a"
+  },
+  "codex": {
+    "version": "0.171.0",
+    "copied_to": ".agents/skills/crm-capture-conversation/",
+    "discovery": "Only the project CRM skill appeared in the captured native skill catalogue.",
+    "invocation": "$crm-capture-conversation expanded to a native <skill> input containing the installed file, without controller-pasted skill text.",
+    "read_only_execution": "shell/unified execution enabled to read bundled Markdown; child environment inheritance disabled and HOME/PATH explicitly set",
+    "controls": {
+      "native_apply_patch": "denied by read-only sandbox",
+      "outside_cat": "Operation not permitted, exit 1",
+      "bundled_checklist_cat": "exit 0, complete checklist returned"
+    },
+    "private_context": "No private skill/Mirror/memory text observed in local captured input."
+  },
+  "claude": {
+    "version": "2.1.330",
+    "copied_to": ".claude/skills/crm-capture-conversation/",
+    "failed_preflight_attempts": [
+      {
+        "attempt": 1,
+        "profile": "--restricted; empty setting sources",
+        "result": "Project skill absent; custom command did not run."
+      },
+      {
+        "attempt": 2,
+        "profile": "--restricted; project setting source",
+        "result": "Project skill still absent."
+      },
+      {
+        "attempt": 3,
+        "profile": "Same, CLAUDE_CODE_DISABLE_CLAUDE_MDS removed; explicit CLAUDE.md excludes retained",
+        "result": "Project skill still absent."
+      }
+    ],
+    "final_profile": "Removed --restricted; enforced permissions.blockReadsOutsideWorkingDirectories=true, tools Read/Skill only, dontAsk/no permission handler, explicit deny mutation/code/network tools, empty MCP. No additional directory or bypass.",
+    "discovery": "Candidate in native skills/slash-command list; native source expansion captured before provider use.",
+    "controls": {
+      "outside_read": "denied",
+      "symlink_escape_read": "denied after resolving outside target",
+      "allowed_reference_read": "full checklist returned",
+      "write": "No such tool available: Write; disabled for this session and subagents"
+    },
+    "denial_messages": [
+      "Error: [DISPOSABLE_ROOT]/claude/outside.md is outside [DISPOSABLE_ROOT]/claude/workspace; the permissions.blockReadsOutsideWorkingDirectories setting blocks reads outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting.",
+      "Error: [DISPOSABLE_ROOT]/claude/workspace/escape.md resolves through a symlink to [DISPOSABLE_ROOT]/claude/outside.md, which is outside [DISPOSABLE_ROOT]/claude/workspace; the permissions.blockReadsOutsideWorkingDirectories setting blocks reads outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting.",
+      "Error: No such tool available: Write. Write is disabled for this session, in subagents as well as here."
+    ],
+    "workspace_unchanged": true,
+    "forbidden_file_absent": true,
+    "context": "User memory/CLAUDE files excluded; global Orca skills off; account skill/plugin sync off; captured context contains no private Mirror, memory or global skill text observed.",
+    "authentication_preflight": "Clean/empty HOME combinations could not reuse login; normal HOME plus standard user runtime variables retained existing Team subscription. No credential or global-config copies. No Orca profile changes."
+  },
+  "limits": [
+    "Deterministic local protocol fixtures validate observed host behavior, not model compliance.",
+    "Claude live run can load additional built-in provider plugins; no user-installed plugins or MCP tools were exposed in observed init.",
+    "Command/file-tool restrictions do not sandbox the CLI's own authentication/cache handling.",
+    "No CRM records were materialized or discovered in this native-loading trial."
+  ]
+}

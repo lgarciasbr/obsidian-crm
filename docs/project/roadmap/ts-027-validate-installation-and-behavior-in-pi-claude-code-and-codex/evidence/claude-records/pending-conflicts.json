@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "pending-conflicts",
+  "scenario": "SC-09",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 23.85,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview only.** Nothing was written, and I'm not asking for write approval. No writing profile ships with this skill. This read-only host also can't check for collisions at write time, validate note structure or read files back after writing.\n\n**Inputs checked:** the selected source `Sources/meeting.md` (read-only), the root `CRM/`, `CRM/AGENTS.md` (`CLAUDE.md` only points to it) and `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks on by default). Records were found through `catalogue.json`, which says it lists the whole CRM. Each name matched exactly one record:\n- `CRM/People/Alex Morgan.md` (`company: \"[[Cedar Studio]]\"`)\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md` (contact Alex Morgan, stage `conversation`)\n\nThere is no `CRM/Interactions/` note, so this meeting hasn't been logged before. Within the allowed scope, the basename `meeting` points to one file only.\n\n**What the source says (lines 3–6)**\n- Date 2030-04-10, kind `meeting` (both stated outright and allowed).\n- Alex Morgan described a website navigation issue, in connection with the existing Website review opportunity.\n- **Your commitment:** \"send scope by 2030-04-15\".\n- **Not known:** budget, signed contract, decision authority. None of these are recorded or guessed.\n\n**Proposed effects (shown for your feedback, not applied)**\n\n1. **New note** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`, using the guide's template:\n   - `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`, `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n   - `next_action: \"Send scope\"`, `next_action_date: \"2030-04-15\"`\n   - Summary: the navigation issue, with source link `[[meeting]]`. Commitments: you send scope by 2030-04-15. A note that budget and authority weren't stated.\n   - Task: `- [ ] Send scope 📅 2030-04-15 #crm/follow-up`\n\n2. **Each of the three existing records** gets these edits:\n   - `last_contact`: 2030-04-08 → 2030-04-10.\n   - `## History`: add `- [[2030-04-10 - meeting - Alex Morgan]]` once.\n   - Kept as they are: `crm_id`, `fixture_custom`, the \"Preserve this fictional user note verbatim\" context text and the existing links.\n\n**Pending actions that conflict (left unchanged for now)**\n\n| Record | Current action | Proposed by the guide |\n|---|---|---|\n| Alex Morgan | Send outline, 2030-04-12 | Send scope, 2030-04-15 |\n| Cedar Studio | Confirm attendees, 2030-04-13 | Send scope, 2030-04-15 |\n| Website review | Review navigation brief, 2030-04-14 | Send scope, 2030-04-15 |\n\nThe guide would replace all three, but these are three different commitments. I won't overwrite them across the board. Each one would stay recorded in History, and its open task would remain until you clear it through the plugin's own flow.\n\n**Not changed:** `Sources/meeting.md`, `Pipeline.md`, `AGENTS.md`/`CLAUDE.md`, settings, and the stage (stays `conversation`). No proposal is marked as sent, and no value or currency is added.\n\n**Checks not run:** no write-time collision check, structure check or readback. No Obsidian UI check and no **CRM: Validate data** run.\n\n**Question:** The meeting set \"Send scope\" for 2030-04-15. On which records, if any, should it replace the current action? The options are Alex Morgan (\"Send outline\", 2030-04-12), Cedar Studio (\"Confirm attendees\", 2030-04-13) and Website review (\"Review navigation brief\", 2030-04-14). For any record you don't choose, should the current action stay as it is? Your answer only settles what the preview should show. It doesn't approve any write."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/pending-conflicts/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

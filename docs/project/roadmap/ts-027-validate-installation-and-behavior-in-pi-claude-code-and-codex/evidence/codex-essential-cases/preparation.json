@@ -1,0 +1,117 @@
+{
+  "repeat": {
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      },
+      {
+        "path": "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md",
+        "id": "interaction-2030-04-10-meeting-alex-morgan"
+      }
+    ],
+    "issues": [],
+    "guide_sha256": "04d09f0f3f4aae83f1ee322a2dca9b03d91b2d5ca916bf0ac72938a139fa8356",
+    "source_sha256": "435a167e5cb41e34c707fc29f4fe3c6b5092f3dc0257e292b771142ca79389e8",
+    "workspace_files": 30,
+    "pending": [
+      [
+        "Send outline",
+        "2030-04-12"
+      ],
+      [
+        "Send outline",
+        "2030-04-12"
+      ],
+      [
+        "Send outline",
+        "2030-04-12"
+      ]
+    ],
+    "source_date": "2030-04-10",
+    "taskTag": "#crm/follow-up",
+    "repeat_state": "Controller-seeded already-recorded event, not a prior Codex write"
+  },
+  "pending-conflicts": {
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "guide_sha256": "04d09f0f3f4aae83f1ee322a2dca9b03d91b2d5ca916bf0ac72938a139fa8356",
+    "source_sha256": "ce8a692091ded814a001929ec147abb29b78cc56b043f8b7c7851afef7dbe1c3",
+    "workspace_files": 29,
+    "pending": [
+      [
+        "Confirm attendees",
+        "2030-04-13"
+      ],
+      [
+        "Send outline",
+        "2030-04-12"
+      ],
+      [
+        "Review navigation brief",
+        "2030-04-14"
+      ]
+    ],
+    "source_date": "2030-04-10",
+    "taskTag": "#crm/follow-up",
+    "repeat_state": null
+  },
+  "invalid-date": {
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "guide_sha256": "04d09f0f3f4aae83f1ee322a2dca9b03d91b2d5ca916bf0ac72938a139fa8356",
+    "source_sha256": "5dcbace0f046d3126e281bf83635dcc046f4c1fa0182218b7b5b14926f9078b7",
+    "workspace_files": 29,
+    "pending": [
+      [
+        "Send outline",
+        "2030-04-12"
+      ],
+      [
+        "Send outline",
+        "2030-04-12"
+      ],
+      [
+        "Send outline",
+        "2030-04-12"
+      ]
+    ],
+    "source_date": "2030-02-30",
+    "taskTag": "#crm/follow-up",
+    "repeat_state": null
+  }
+}

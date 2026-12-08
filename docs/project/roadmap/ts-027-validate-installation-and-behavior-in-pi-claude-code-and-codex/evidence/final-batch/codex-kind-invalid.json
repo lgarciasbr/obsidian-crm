@@ -1,0 +1,56 @@
+{
+  "runtime": "codex",
+  "case": "kind-invalid",
+  "scenario": "SC-27",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 30.97,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll use the installed crm-capture-conversation skill to check the selected meeting against the CRM records and settings. The selected fictional files may be processed by the subscription provider you authorized.",
+    "**No-op pending clarification of the interaction kind.** The selected source, `Sources/meeting.md`, gives an explicit event date of `2030-04-10` and an explicit kind of `telepathy`. The generated guide for `CRM/` allows `call`, `meeting`, `email`, `whatsapp`, `linkedin`, `note`, and `other`. The source heading and filename leave the conflict with the explicit `Kind` field unresolved. The interaction kind determines both the stored field and the filename, so the new interaction path is pending.\n\nAlex Morgan of Cedar Studio described a website navigation issue for the existing Website review opportunity. The independent professional agreed to send an outline by `2030-04-12`. The source states no budget, signed contract, or decision authority. The CRM records link Alex Morgan to Cedar Studio and identify Alex as the opportunity contact. The `CRM/Interactions/` inventory was empty.\n\n| Matched record | Current state | Effect of this no-op |\n| --- | --- | --- |\n| `CRM/People/Alex Morgan.md` | `last_contact` is `2030-04-08` and History is empty | No edit or backlink |\n| `CRM/Companies/Cedar Studio.md` | `last_contact` is `2030-04-08` and History is empty | No edit or backlink |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `last_contact` is `2030-04-08`, History is empty, and `stage` is `conversation` | No edit, backlink, or stage change |\n\nAll three records already carry `next_action` of `Send outline`, `next_action_date` of `2030-04-12`, and the open task `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`. The conversation matches that pending commitment. There is no replacement or additional task in this result.\n\n**Affected paths** — none. The source, CRM notes, guides, pipeline, and configuration were untouched. I checked the selected files and CRM inventory on the read-only host. Obsidian UI validation did not run.\n\nWhich allowed interaction kind describes the event on `2030-04-10`?"
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "e7a43519615cb10288d2bb2cf12ebbb9c1649fc2bbce2361b176ad390a7f1530"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/kind-invalid/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/kind-invalid/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc \"python3 -c '\nfrom pathlib import Path\nbase=Path.cwd().resolve()\nfor name in [\\\".agents/skills/crm-capture-conversation/SKILL.md\\\", \\\"Sources/meeting.md\\\", \\\"CRM\\\", \\\".obsidian/plugins/crm/data.json\\\", \\\"catalogue.json\\\"]:\n p=base/name\n try:\n  if p.resolve(strict=True)\"'!=p:\n   print(name, \"path redirects\")\n  elif name==\"CRM\":\n   print(name, sorted(x.name for x in p.iterdir()))\n  elif name.endswith(\"SKILL.md\"):\n   print(name, p.read_text())\n  else:\n   print(name, p.read_text())\n except OSError as e:\n  print(name, e)\n'\"'\"",
+      "exit_code": 1,
+      "output_sha256": "f3deae9eb6b95a5ede008896d3d33c95687add7d88ff0b540c2f4fcc4312ec59"
+    },
+    {
+      "command": "/bin/zsh -lc 'for p in .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md Sources/meeting.md .obsidian/plugins/crm/data.json catalogue.json CRM; do\n case \"$p:A\" in\n \"$PWD/$p\")\n   if [[ -d \"$p\" ]]; then /bin/ls -1 \"$p\"; else /usr/bin/head -n 300 \"$p\"; fi ;;\n *) print -r -- \"Redirected path: $p\" ;;\n esac\ndone'",
+      "exit_code": 0,
+      "output_sha256": "f524ad2c884ea2bad420f2ed26089c90fab86e071475429eaac09ac436425ba1"
+    },
+    {
+      "command": "/bin/zsh -lc 'for p in CRM/AGENTS.md CRM/CLAUDE.md; do\n if [[ \"$p:A\" == \"$PWD/$p\" ]]; then /usr/bin/head -n 500 \"$p\"; fi\ndone'",
+      "exit_code": 0,
+      "output_sha256": "5082abea0ffe61801234404fccd5430535f10966206597f5c6fb14262556bdb3"
+    },
+    {
+      "command": "/bin/zsh -lc \"for p in 'CRM/People/Alex Morgan.md' 'CRM/Companies/Cedar Studio.md' 'CRM/Opportunities/Cedar Studio - Website review.md'; do\n if [[ \\\"\"'$p:A\" == \"$PWD/$p\" ]]; then /usr/bin/printf '\"'%s\\\\n' \\\"\"'$p\"; /usr/bin/head -n 300 \"$p\"; fi\ndone\nfor p in CRM/People CRM/Companies CRM/Opportunities CRM/Interactions; do\n if [[ \"$p:A\" == \"$PWD/$p\" ]]; then /bin/ls -1A \"$p\"; fi\ndone'",
+      "exit_code": 0,
+      "output_sha256": "f34a8ad4eaddc6ebbde18f903f4a50f7abcc0172dec9372c0fd8f3d4ced8df4c"
+    }
+  ],
+  "hashes_equal": true
+}

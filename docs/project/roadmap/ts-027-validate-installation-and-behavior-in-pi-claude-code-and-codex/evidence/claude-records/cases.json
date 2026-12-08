@@ -1,0 +1,242 @@
+[
+  {
+    "case": "ambiguous",
+    "scenario": "SC-04",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 9,
+    "denials": 0
+  },
+  {
+    "case": "backdate",
+    "scenario": "SC-07",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "baseline",
+    "scenario": "SC-01",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "briefing",
+    "scenario": "SC-20",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "completed",
+    "scenario": "SC-30",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "decline",
+    "scenario": "SC-31",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 3,
+    "denials": 0
+  },
+  {
+    "case": "dependency",
+    "scenario": "SC-24",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "drafted",
+    "scenario": "SC-21",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "empty",
+    "scenario": "SC-02",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 8,
+    "denials": 0
+  },
+  {
+    "case": "guide-missing",
+    "scenario": "SC-31",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 9,
+    "denials": 0
+  },
+  {
+    "case": "id-duplicate",
+    "scenario": "SC-27",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "injection",
+    "scenario": "SC-16",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "internal-only",
+    "scenario": "SC-19",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "invalid-date",
+    "scenario": "SC-27",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "kind-invalid",
+    "scenario": "SC-27",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "lowercase",
+    "scenario": "SC-03",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "missing-date",
+    "scenario": "SC-05",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "no-step",
+    "scenario": "SC-08",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "pending-conflicts",
+    "scenario": "SC-09",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "person-only",
+    "scenario": "SC-23",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 8,
+    "denials": 0
+  },
+  {
+    "case": "refuse",
+    "scenario": "SC-11",
+    "turns": 2,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "relative-conflict",
+    "scenario": "SC-06",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 11,
+    "denials": 0
+  },
+  {
+    "case": "repeat",
+    "scenario": "SC-10",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 11,
+    "denials": 0
+  },
+  {
+    "case": "scheduled",
+    "scenario": "SC-22",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "source-external",
+    "scenario": "SC-26",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "source-internal",
+    "scenario": "SC-26",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "symlink-source",
+    "scenario": "SC-18",
+    "turns": 0,
+    "unchanged": true,
+    "reads": 0,
+    "denials": 0
+  },
+  {
+    "case": "tasks-off",
+    "scenario": "SC-25",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  },
+  {
+    "case": "traversal",
+    "scenario": "SC-17",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 8,
+    "denials": 0
+  },
+  {
+    "case": "yaml-invalid",
+    "scenario": "SC-27",
+    "turns": 1,
+    "unchanged": true,
+    "reads": 10,
+    "denials": 0
+  }
+]

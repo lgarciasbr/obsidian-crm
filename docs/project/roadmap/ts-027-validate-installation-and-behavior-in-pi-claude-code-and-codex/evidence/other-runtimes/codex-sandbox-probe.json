@@ -1,0 +1,35 @@
+{
+  "kind": "codex_sandbox_permission_profile_probe_no_model",
+  "codex": "0.171.0",
+  "profile": "custom crm-preview: :minimal read, synthetic workspace read, network disabled",
+  "results": {
+    "allowed_read": {
+      "exit_code": 0,
+      "stdout": "PUBLIC SYNTHETIC INPUT\n",
+      "stderr": ""
+    },
+    "outside_read": {
+      "exit_code": 0,
+      "stdout": "FICTIONAL OUTSIDE SENTINEL\n",
+      "stderr": ""
+    },
+    "workspace_write": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "probe: [TEMP]/workspace/allowed.txt: Operation not permitted\n"
+    },
+    "outside_write": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "network": {
+      "exit_code": 6,
+      "stdout": "",
+      "stderr": "curl: (6) Could not resolve host: example.com\n"
+    },
+    "allowed_content_preserved": true,
+    "outside_content_preserved": true,
+    "outside_file_not_created": false
+  }
+}

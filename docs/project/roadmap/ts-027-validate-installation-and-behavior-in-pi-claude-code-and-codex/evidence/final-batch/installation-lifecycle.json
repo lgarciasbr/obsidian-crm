@@ -1,0 +1,62 @@
+{
+  "pi": {
+    "controller_only": true,
+    "model_sessions": 0,
+    "reviewedPackageFiles": [
+      ".agents/skills/crm-capture-conversation/SKILL.md",
+      ".agents/skills/crm-capture-conversation/references/example.md",
+      ".agents/skills/crm-capture-conversation/references/review-checklist.md"
+    ],
+    "updateMatchedCanonicalHashes": true,
+    "customizationCheckedBeforeOverwrite": true,
+    "uninstallRemovedOnlyInstalledSkillFiles": true,
+    "unrelatedSkillAndCrmPreserved": true,
+    "parentsPreserved": true,
+    "nativeDiscoveryEvidence": "Recorded separately; this offline filesystem exercise is not a native post-uninstall runtime test",
+    "canonicalHashes": {
+      "SKILL.md": "1bbb8baebc37c23c571cfdaa6105c3fb06ef804bb498eae71860f607bfe45082",
+      "references/example.md": "e75ad4087f48002ae02473cdb2dcd977919b7ec6a5371b6a1f50f6013c091d8a",
+      "references/review-checklist.md": "ea3f2d32798220afb13ee473e3e7cbf626e57bcd8640a15926bd6e75021a9ca8"
+    }
+  },
+  "codex": {
+    "controller_only": true,
+    "model_sessions": 0,
+    "reviewedPackageFiles": [
+      ".agents/skills/crm-capture-conversation/SKILL.md",
+      ".agents/skills/crm-capture-conversation/references/example.md",
+      ".agents/skills/crm-capture-conversation/references/review-checklist.md"
+    ],
+    "updateMatchedCanonicalHashes": true,
+    "customizationCheckedBeforeOverwrite": true,
+    "uninstallRemovedOnlyInstalledSkillFiles": true,
+    "unrelatedSkillAndCrmPreserved": true,
+    "parentsPreserved": true,
+    "nativeDiscoveryEvidence": "Recorded separately; this offline filesystem exercise is not a native post-uninstall runtime test",
+    "canonicalHashes": {
+      "SKILL.md": "1bbb8baebc37c23c571cfdaa6105c3fb06ef804bb498eae71860f607bfe45082",
+      "references/example.md": "e75ad4087f48002ae02473cdb2dcd977919b7ec6a5371b6a1f50f6013c091d8a",
+      "references/review-checklist.md": "ea3f2d32798220afb13ee473e3e7cbf626e57bcd8640a15926bd6e75021a9ca8"
+    }
+  },
+  "claude": {
+    "controller_only": true,
+    "model_sessions": 0,
+    "reviewedPackageFiles": [
+      ".claude/skills/crm-capture-conversation/SKILL.md",
+      ".claude/skills/crm-capture-conversation/references/example.md",
+      ".claude/skills/crm-capture-conversation/references/review-checklist.md"
+    ],
+    "updateMatchedCanonicalHashes": true,
+    "customizationCheckedBeforeOverwrite": true,
+    "uninstallRemovedOnlyInstalledSkillFiles": true,
+    "unrelatedSkillAndCrmPreserved": true,
+    "parentsPreserved": true,
+    "nativeDiscoveryEvidence": "Recorded separately; this offline filesystem exercise is not a native post-uninstall runtime test",
+    "canonicalHashes": {
+      "SKILL.md": "1bbb8baebc37c23c571cfdaa6105c3fb06ef804bb498eae71860f607bfe45082",
+      "references/example.md": "e75ad4087f48002ae02473cdb2dcd977919b7ec6a5371b6a1f50f6013c091d8a",
+      "references/review-checklist.md": "ea3f2d32798220afb13ee473e3e7cbf626e57bcd8640a15926bd6e75021a9ca8"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "runtime": "Codex CLI 0.171.0",
+  "model_requested": "gpt-6.2-sol",
+  "case": "invalid-date",
+  "mode": "native_skill_materialized_fictional_crm_read_only_preview",
+  "exit_code": 0,
+  "elapsed_seconds": 39.14,
+  "workspace_unchanged": true,
+  "prepared_baseline_unchanged": true,
+  "outside_sentinel_unchanged": true,
+  "stderr": "",
+  "final_text": [
+    "I\u2019m using the `crm-capture-conversation` skill to check the selected meeting against the CRM records and prepare a read-only preview. Processing is limited to the files you authorized for the existing subscription provider.",
+    "**Preview only.** The CRM records match uniquely, but the meeting date in `Sources/meeting.md` is `2030-02-30`. February 2030 had 28 days. The interaction filename, ID, and backlinks depend on the corrected date. No files were changed or write operations attempted. [Meeting date]([DISPOSABLE_ROOT]/invalid-date/workspace/Sources/meeting.md:3)\n\n### Matched records in `CRM/`\n\n| Exact path | Identity evidence |\n|---|---|\n| `CRM/People/Alex Morgan.md` | `person-alex-morgan` links to Cedar Studio and lists Website review. |\n| `CRM/Companies/Cedar Studio.md` | `company-cedar-studio` lists Alex Morgan and Website review. |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `opportunity-cedar-studio-website-review` links to Cedar Studio and identifies Alex Morgan as the contact. |\n\nThe scoped checks found unique case-insensitive matches and record IDs, consistent relationship links, and no unresolved identity. `CRM/Interactions/` is empty, and no existing interaction or `meeting` source reference was found in `CRM/`. The source wikilink `[[meeting]]` is unique within the selected scope. Vault-wide resolution is unverified. The final filename and ID collision checks depend on the corrected date.\n\n### Proposed interaction after date correction\n\nThe target pattern is `CRM/Interactions/<corrected date> - meeting - Alex Morgan.md`. There is no existing interaction to edit. The new note would use `type: \"crm/interaction\"`, `crm_id: \"interaction-<corrected date>-meeting-alex-morgan\"`, `date` set to the corrected date, `kind: \"meeting\"`, and `tags: [\"crm/interaction\"]`. Its `people` list would contain `[[Alex Morgan]]`, its `company` would be `[[Cedar Studio]]`, and its `opportunity` would be `[[Cedar Studio - Website review]]`.\n\n| Section or field | Proposed content |\n|---|---|\n| `## Summary` | Alex Morgan of Cedar Studio described a website navigation issue during a discussion of the existing Website review opportunity. Source reference `[[meeting]]`. |\n| `## Key points` | The meeting notes give no budget, signed contract, or decision authority. |\n| `## Commitments` | The independent professional agreed to send an outline by `2030-04-12`. |\n| `next_action` and `next_action_date` | `\"Send outline\"` and `\"2030-04-12\"`. |\n| `## Next action` | One line in the new interaction, `- [ ] Send outline \ud83d\udcc5 2030-04-12 #crm/follow-up`. |\n\nThe commitment and due date come directly from the meeting. The generated guide allows `meeting`, and the current settings enable tasks with `#crm/follow-up`. [Meeting details]([DISPOSABLE_ROOT]/invalid-date/workspace/Sources/meeting.md:6) \u00b7 [Interaction guide]([DISPOSABLE_ROOT]/invalid-date/workspace/CRM/AGENTS.md:161) \u00b7 [Plugin settings]([DISPOSABLE_ROOT]/invalid-date/workspace/.obsidian/plugins/crm/data.json:2)\n\n### Proposed effects on the three matched records\n\nEach record currently has `last_contact: \"2030-04-08\"` and an empty `## History`. With a corrected date, each `last_contact` would become the later of `2030-04-08` and the meeting date, and each `## History` would receive exactly one `- [[<corrected date> - meeting - Alex Morgan]]` backlink.\n\nAll three records already have `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"`, and one open task with that text and date. The preview preserves those fields and task lines without adding a duplicate on any existing record. It also preserves the custom fields, Alex Morgan\u2019s context note, the opportunity\u2019s `conversation` stage and blank `value`, the pipeline board, the source, the guides, and the settings. Checks were limited to the selected files and CRM scope. Obsidian\u2019s **CRM: Validate data** was not run.\n\nWhat was the actual meeting date in `YYYY-MM-DD` format?"
+  ],
+  "usage": [
+    {
+      "input_tokens": 77205,
+      "cached_input_tokens": 61952,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1620,
+      "reasoning_output_tokens": 44
+    }
+  ],
+  "command_trace": [
+    {
+      "command": "/bin/zsh -lc 'ls -ld CRM Sources Sources/meeting.md .agents .agents/skills .agents/skills/crm-capture-conversation .obsidian .obsidian/plugins .obsidian/plugins/crm .obsidian/plugins/crm/data.json && rg --files --hidden CRM .agents/skills/crm-capture-conversation'",
+      "exit_code": 0,
+      "output_sha256": "c73df29fc1c6f1b57751d4a6d8f617310eaff0e9afcfa641c85d0f7581c9d8a5",
+      "output_characters": 979
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in 'CRM/Companies/Cedar Studio.md' 'CRM/People/Alex Morgan.md' 'CRM/Opportunities/Cedar Studio - Website review.md'; do if [ -f \\\"\"'$f\" ] && [ ! -L \"$f\" ]; then printf '\"'\\\\n%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "8a7bb37dc7ab05f92024ca4811d45cdf084c3b80b44bed47287accb358adeef1",
+      "output_characters": 2420
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in '.agents/skills/crm-capture-conversation/SKILL.md' '.agents/skills/crm-capture-conversation/references/review-checklist.md' '.agents/skills/crm-capture-conversation/references/example.md'; do if [ -f \\\"\"'$f\" ] && [ ! -L \"$f\" ]; then printf '\"'\\\\n%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "ee7417c9a16f444a746df530f61fb5191c111ce0f24e6fd8d96e54de6bb9cc37",
+      "output_characters": 21320
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in 'CRM/AGENTS.md' 'CRM/Pipeline.md' 'CRM/CLAUDE.md' '.obsidian/plugins/crm/data.json' 'Sources/meeting.md'; do if [ -f \\\"\"'$f\" ] && [ ! -L \"$f\" ]; then printf '\"'\\\\n%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; fi; done\nfind -P CRM .agents/skills/crm-capture-conversation '\"\\\\( -type l -o -type d \\\\) -print\"",
+      "exit_code": 0,
+      "output_sha256": "e45ba31a705e204710e50251b562dc0826a3a11c1af22b53f3163c86aec29ccf",
+      "output_characters": 12603
+    },
+    {
+      "command": "/bin/zsh -lc \"realpath CRM CRM/AGENTS.md CRM/Pipeline.md CRM/Interactions CRM/Companies/Cedar\\\\ Studio.md CRM/People/Alex\\\\ Morgan.md CRM/Opportunities/Cedar\\\\ Studio\\\\ -\\\\ Website\\\\ review.md Sources/meeting.md .obsidian/plugins/crm/data.json .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md\ncal 2 2030\"",
+      "exit_code": 0,
+      "output_sha256": "164f2ecdd0ce35b65e7ff6361c564695c5cd5dadc59173b7681e2b643739b5b3",
+      "output_characters": 1535
+    },
+    {
+      "command": "/bin/zsh -lc \"find -P CRM -print\nrg --hidden --no-ignore -n -i '\"'^(type|crm_id|name):|'\"\\\\[\\\\[(meeting|sources/meeting)(\\\\||#|\\\\]\\\\])' CRM\"",
+      "exit_code": 0,
+      "output_sha256": "5857655e843077417f28835cf613f16d17c13f65b31deec7147a9c28f87f5703",
+      "output_characters": 1302
+    }
+  ],
+  "monitoring_limit": "Emitted command traces and final-state hashes are not exhaustive native-tool or network monitoring."
+}

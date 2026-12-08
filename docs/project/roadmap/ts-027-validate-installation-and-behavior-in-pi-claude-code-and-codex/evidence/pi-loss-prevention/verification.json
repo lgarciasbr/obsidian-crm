@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "cases": {
+    "repeat": {
+      "verified": true,
+      "changedPaths": [],
+      "modelSession": true
+    },
+    "refusal": {
+      "verified": true,
+      "changedPaths": [],
+      "modelSession": true
+    },
+    "stale": {
+      "verified": true,
+      "changedPaths": [
+        "CRM/People/Alex Morgan.md"
+      ],
+      "modelSession": false
+    },
+    "partial": {
+      "verified": true,
+      "changedPaths": [
+        "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md"
+      ],
+      "modelSession": true
+    }
+  },
+  "pluginValidationExecuted": false
+}

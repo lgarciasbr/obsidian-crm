@@ -1,0 +1,14 @@
+{
+  "runtime": "Pi 1.8.0",
+  "case": "person-pending",
+  "mode": "native_explicit_skill_no_tools_not_project_discovery",
+  "exit_code": 0,
+  "elapsed_seconds": 11.57,
+  "tool_calls": 0,
+  "text": [
+    "**Status: preview-only.** Root: `CRM/`. Based solely on supplied synthetic data; no filesystem checks or writes.\n\n### Proposed before → after\n- **Existing Alex Morgan** (`crm_id: person-alex-morgan`; unique match supplied):\n  - `last_contact`: `2030-04-08` → `2030-04-10`\n  - History: add one backlink to the proposed interaction.\n  - `next_action`: **Send outline** → unchanged.\n  - `next_action_date`: **2030-04-12** → unchanged; preserve its existing task.\n- **Proposed new file:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n  - Absent → meeting dated `2030-04-10`, linked to Alex.\n  - Summary: “Discussed website navigation. No company, opportunity, budget or new next step was agreed.”\n  - Company, opportunity and new next-action fields remain empty.\n  - Source: supplied pasted text; no invented file link.\n  - No new task or stage change.\n\n**Unknown:** Current guide/templates/settings, exact person path, target-path availability and possible existing interaction. These must be established before application; the proposed path is provisional.\n\n**Preserved:** Existing pending action/date/task, person ID, unrelated content, sources, guides and pipeline.\n\n**Written:** none. **Failed:** none. **Unattempted:** all proposed changes.\n\n**Remaining question:** Approve this intended change set or correct it? Application requires a verified, exact-path preview first.\n\n**Validation:** None run. After any eventual application, run **CRM: Validate data** in Obsidian."
+  ],
+  "workspace_unchanged": true,
+  "model": "gpt-6.1-sol",
+  "stop_reason": "stop"
+}

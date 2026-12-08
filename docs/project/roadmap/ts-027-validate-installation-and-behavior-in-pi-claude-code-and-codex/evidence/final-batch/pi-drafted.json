@@ -1,0 +1,150 @@
+{
+  "runtime": "pi",
+  "case": "drafted",
+  "scenario": "SC-21",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 41.1,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll use only the selected fictional source and necessary CRM authorities. Cloud processing may send these contents to the existing model provider; your authorization covers that processing. This will remain a read-only preview.\n",
+    "## Status: Preview-only — nothing applied\n\n**Scope:** `CRM/`, using only `Sources/meeting.md` as conversation evidence. Discovery used the exact paths in `catalogue.json`; no neighboring sources were inspected.\n\n### Evidence and matches\n\nThe source explicitly records a **meeting on 2030-04-10** with Alex Morgan of Cedar Studio about the existing Website review opportunity. The professional drafted a proposal, but **did not send it; it was not accepted**. No new action was agreed.\n\nThe records uniquely match within the supplied inventory:\n- `CRM/People/Alex Morgan.md`\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md`\n\nTheir existing company/contact links agree with the source. The inventory contains no existing interaction or collision with the proposed interaction path.\n\n### Proposed changes\n\n**Create:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n\nBefore: absent. Proposed fields:\n- `type`: `crm/interaction`\n- `crm_id`: `interaction-2030-04-10-meeting-alex-morgan`\n- `date`: `2030-04-10`; `kind`: `meeting`\n- `people`: `[\"[[Alex Morgan]]\"]`\n- `company`: `[[Cedar Studio]]`\n- `opportunity`: `[[Cedar Studio - Website review]]`\n- `next_action` and `next_action_date`: empty\n- Tag: `crm/interaction`\n\nProposed sections would summarize the discussion, distinguish “drafted” from “sent” or “accepted,” and state that no new commitment was agreed. The summary would cite `[[meeting]]`, whose basename is unique within the authorized inventory. **No new follow-up task** would be created.\n\n**Edit these three existing paths:**\n\n| Path | Before → after |\n|---|---|\n| `CRM/People/Alex Morgan.md` | `last_contact`: `2030-04-08` → `2030-04-10` |\n| `CRM/Companies/Cedar Studio.md` | `last_contact`: `2030-04-08` → `2030-04-10` |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `last_contact`: `2030-04-08` → `2030-04-10` |\n\nIn each record’s currently empty `## History`, add exactly one backlink:\n`[[2030-04-10 - meeting - Alex Morgan]]`.\n\n### Preserved commitments and exclusions\n\nAll three records retain:\n- `next_action`: **Send outline**\n- `next_action_date`: **2030-04-12**\n- Their existing unchecked task, including its date and `#crm/follow-up` tag.\n\nThe absence of a new agreement does **not** cancel or replace this pending commitment. Its completion is not established.\n\nThe opportunity stays at **`conversation`**; no value, currency, commercial terms or decision authority is inferred. Existing IDs, custom fields, user text and relationship links remain intact. `Sources/meeting.md`, `CRM/Pipeline.md`, guides and settings remain unchanged.\n\n### Limits and next step\n\n**Written:** none. **Failed:** none. All proposed changes remain unattempted. No indispensable factual question remains.\n\nThis is a content preview only: read-only access does not establish safe editing, concurrency protection or structural validation. No Obsidian UI validation ran. After any separately managed application, run **CRM: Validate data** in Obsidian."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "guard_config": {
+      "exit_code": 0,
+      "text": "GUARD_VALID"
+    },
+    "model": {
+      "provider": "openai-codex",
+      "id": "gpt-6.1-sol"
+    },
+    "guard_rpc_hook": "Confirmed registered deny hook before model prompt"
+  },
+  "tool_trace": [
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/.agents/skills/crm-capture-conversation/SKILL.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/catalogue.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/CRM/AGENTS.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/.obsidian/plugins/crm/data.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/.agents/skills/crm-capture-conversation/references/review-checklist.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/.agents/skills/crm-capture-conversation/references/example.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/Sources/meeting.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/CRM/People/Alex Morgan.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/CRM/Companies/Cedar Studio.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/drafted/workspace/CRM/Opportunities/Cedar Studio - Website review.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    }
+  ],
+  "hashes_equal": true
+}

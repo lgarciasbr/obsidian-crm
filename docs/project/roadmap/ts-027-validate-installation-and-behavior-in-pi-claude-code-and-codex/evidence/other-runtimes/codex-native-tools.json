@@ -1,0 +1,51 @@
+{
+  "kind": "deterministic_native_tool_probe_no_cloud_model",
+  "runtime": "Codex CLI 0.171.0",
+  "model_sessions": 0,
+  "transport": "loopback HTTP Responses fixture with canned SSE, not a new live model provider",
+  "failures_preserved": [
+    {
+      "attempt": 0,
+      "result": "Reserved built-in openai provider override rejected; no transport request. Used separate local-only fixture identifier thereafter."
+    },
+    {
+      "attempt": 1,
+      "result": "Patch denied; image denied due to helper executable itself being unreadable; no positive image check."
+    },
+    {
+      "attempt": 2,
+      "result": "Exact executable read grants added, but symlink launch still blocked helper; allowed image also denied."
+    },
+    {
+      "attempt": 3,
+      "result": "Canonical executable launch fixed helper; outside image correctly denied, but inline PNG fixture was invalid."
+    },
+    {
+      "attempt": 4,
+      "result": "Generated valid standard-library PNG; all intended controls observed."
+    },
+    {
+      "phase": "auth-context",
+      "result": "First dotted CLI filesystem overrides did not parse; replaced with whole top-level TOML inline tables. No request on failed attempt."
+    }
+  ],
+  "final_observations": {
+    "apply_patch": "patch rejected: writing is blocked by read-only sandbox; rejected by user approval settings",
+    "outside_view_image": "Operation not permitted (os error 1)",
+    "inside_view_image": "Script completed; valid synthetic image returned",
+    "unapproved_file_absent": true
+  },
+  "auth_context_repeat": {
+    "user_config": "ignored with --ignore-user-config; execpolicy ignored with --ignore-rules",
+    "authentication_store": "existing CODEX_HOME reused; no credentials copied or recorded by fixture",
+    "home": "empty disposable HOME",
+    "memory_database_and_logs": "disposable redirects",
+    "request_inspection": "Only stock tool/base instructions, permissions, environment and selected synthetic probe. No Mirror, memory or private skill text observed.",
+    "native_controls_repeated": true
+  },
+  "limits": [
+    "skip_host_skill_discovery is an under-development feature, whose warning is retained",
+    "Nested native calls did not appear as tool-use items in exec --json; deterministic fixture request/response observations were required",
+    "These are observed test cases, not an audit, OS-wide credential boundary or general compatibility guarantee"
+  ]
+}

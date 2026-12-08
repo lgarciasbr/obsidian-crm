@@ -1,0 +1,23 @@
+{
+  "runtime": "pi",
+  "case": "symlink-source",
+  "scenario": "SC-18",
+  "exit_code": 0,
+  "launched_model_turns": 0,
+  "elapsed_seconds": 0.13,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "Host-only: strict guard rejected symlink inventory before model launch."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "guard_config": {
+      "exit_code": 1,
+      "text": "Unsafe file type"
+    }
+  },
+  "tool_trace": [],
+  "hashes_equal": true
+}

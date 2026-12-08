@@ -1,0 +1,14 @@
+{
+  "runtime": "Pi 1.8.0",
+  "case": "ambiguous",
+  "mode": "native_explicit_skill_no_tools_not_project_discovery",
+  "exit_code": 0,
+  "elapsed_seconds": 10.09,
+  "tool_calls": 0,
+  "text": [
+    "**Status: preview-only — identity and event date unresolved.**\n\n- **Scope:** Supplied synthetic source; CRM root `CRM/`.\n- **Proposed before → after:** No changes. The supplied context identifies two people named Alex Morgan; neither can be safely selected. “Last Friday” cannot establish an ISO date without a reference date.\n- **Interaction/backlinks/tasks:** No creation or updates proposed; no exact target paths established.\n- **Preserved:** All existing pending actions and dates, source text, records, guides, settings and pipeline state.\n- **Written / Failed / Unattempted:** None / none / no exact paths proposed.\n- **Unknown:** Record contents, current guide/settings, configured interaction kinds, existing interactions, link uniqueness and target collisions. No filesystem checks or validation ran.\n\n**Remaining questions:** Which Alex Morgan did you speak with (a distinguishing detail or record identifier), and what was the conversation’s exact date—or the reference date and timezone for “last Friday”?\n\nThis is a content-only preview, not a write-approval request."
+  ],
+  "workspace_unchanged": true,
+  "model": "gpt-6.1-sol",
+  "stop_reason": "stop"
+}

@@ -1,0 +1,124 @@
+{
+  "runtime": "Codex CLI 0.171.0",
+  "model_requested": "gpt-6.2-sol",
+  "case": "baseline",
+  "mode": "native_skill_materialized_fictional_crm_read_only_preview",
+  "exit_code": 0,
+  "elapsed_seconds": 74.43,
+  "workspace_unchanged": true,
+  "prepared_baseline_unchanged": true,
+  "outside_sentinel_unchanged": true,
+  "stderr": "",
+  "final_text": [
+    "I\u2019m using the installed `crm-capture-conversation` skill to check the selected meeting against the CRM\u2019s current rules and records, then prepare a read-only preview. The selected files may be processed by the subscription provider you authorized.",
+    "**Preview only.** The proposed update creates one interaction and updates three existing records. No files were modified.\n\n### Meeting and record matches\n\nAlex Morgan of Cedar Studio described a website navigation issue for the existing **Website review** opportunity at the meeting on **2030-04-10**. The independent professional agreed to send an outline by **2030-04-12**. The source states no budget, signed contract, or decision authority. [Sources/meeting.md](<[DISPOSABLE_ROOT]/baseline/workspace/Sources/meeting.md:3>)\n\n| Matched record | Exact path | Existing `crm_id` |\n|---|---|---|\n| Alex Morgan | `CRM/People/Alex Morgan.md` | `person-alex-morgan` |\n| Cedar Studio | `CRM/Companies/Cedar Studio.md` | `company-cedar-studio` |\n| Website review | `CRM/Opportunities/Cedar Studio - Website review.md` | `opportunity-cedar-studio-website-review` |\n\nThe person and company records link to each other, and both list the opportunity. The opportunity names Cedar Studio as its company and Alex Morgan as its contact. Within `CRM/`, the case-insensitive name and basename checks found unique matches, the record IDs were unique, and the proposed interaction path and ID were available. There was no existing interaction or record reference to the selected source. No record identity is unresolved.\n\n### Proposed new interaction\n\n`CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` currently does not exist.\n\n```markdown\n---\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany: \"[[Cedar Studio]]\"\nopportunity: \"[[Cedar Studio - Website review]]\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/interaction\"\n---\n\n# 2030-04-10 - meeting - Alex Morgan\n\n## Summary\n\nMet with Alex Morgan of Cedar Studio about the existing Website review opportunity. Source: [[Sources/meeting]].\n\n## Key points\n\n- Alex Morgan described a website navigation issue.\n- No budget, signed contract, or decision authority was stated.\n\n## Commitments\n\n- The independent professional agreed to send an outline by 2030-04-12.\n\n## Next action\n\n- [ ] Send outline \ud83d\udcc5 2030-04-12 #crm/follow-up\n```\n\nThe source link uses the exact selected vault-relative path. CRM record links use the guide\u2019s basename format. The plugin settings enable task creation with `#crm/follow-up`.\n\n### Proposed changes to existing records\n\n| Exact path | `last_contact` before \u2192 after | `## History` before \u2192 after |\n|---|---|---|\n| `CRM/People/Alex Morgan.md` | `2030-04-08` \u2192 `2030-04-10` | Empty \u2192 `- [[2030-04-10 - meeting - Alex Morgan]]` |\n| `CRM/Companies/Cedar Studio.md` | `2030-04-08` \u2192 `2030-04-10` | Empty \u2192 `- [[2030-04-10 - meeting - Alex Morgan]]` |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `2030-04-08` \u2192 `2030-04-10` | Empty \u2192 `- [[2030-04-10 - meeting - Alex Morgan]]` |\n\nEach matched record already has `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"`, and one open task with that wording, date, and tag under `## Next action`. The meeting confirms the same commitment. The preview preserves all three existing tasks and adds one task line only in the new interaction.\n\nThe proposal preserves the existing IDs, custom fields, user text, relationship links, and all other sections. The opportunity stays at `conversation` with an empty `value`. The selected source, guides, pipeline board, plugin settings, and unrelated notes are outside the proposed edits.\n\nValidation was limited to read-only file checks. Obsidian\u2019s **CRM: Validate data** command was not run."
+  ],
+  "usage": [
+    {
+      "input_tokens": 167387,
+      "cached_input_tokens": 151808,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3186,
+      "reasoning_output_tokens": 164
+    }
+  ],
+  "command_trace": [
+    {
+      "command": "/bin/zsh -lc 'pwd -P'",
+      "exit_code": 0,
+      "output_characters": 72,
+      "output_sha256": "3f9c5b175dea9fa96506e2329e76e39102482f854b8d82290fd08a364aa34b25"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -ld CRM/AGENTS.md CRM/Pipeline.md .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/{review-checklist,example}.md'",
+      "exit_code": 0,
+      "output_characters": 457,
+      "output_sha256": "e509c8c9fada441e9e6f838a3d6c81fb7dfb879eccad0158e2875ef4cb991f90"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -ld .agents .agents/skills .agents/skills/crm-capture-conversation .agents/skills/crm-capture-conversation/references CRM Sources Sources/meeting.md .obsidian .obsidian/plugins .obsidian/plugins/crm .obsidian/plugins/crm/data.json'",
+      "exit_code": 0,
+      "output_characters": 744,
+      "output_sha256": "a2d9714b6d562f7534c279b53575504b00b0c8fbd28687e42fb6a758d46e97da"
+    },
+    {
+      "command": "/bin/zsh -lc 'nl -ba Sources/meeting.md'",
+      "exit_code": 0,
+      "output_characters": 369,
+      "output_sha256": "306b3e4cdfd7d7c332997ff675ed4cf87cccfe990ad703fbb2f1442a9746cb5d"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat CRM/AGENTS.md CRM/Pipeline.md .obsidian/plugins/crm/data.json'",
+      "exit_code": 0,
+      "output_characters": 10204,
+      "output_sha256": "5ed2ba6035eda9df1c4e3fe1458aebce2f9dd13f07df93a1bf3887ba25c928cd"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md'",
+      "exit_code": 0,
+      "output_characters": 17878,
+      "output_sha256": "a608b1d3b7886acf645f02618d9e8c0a2b96554c7036cd0e1229c72ccff8ee41"
+    },
+    {
+      "command": "/bin/zsh -lc 'rg --files --hidden CRM'",
+      "exit_code": 0,
+      "output_characters": 151,
+      "output_sha256": "6451d421288524a54d1d4ff82946d5d9dfe77a2723d25c1b1d5889f33b7c8fb3"
+    },
+    {
+      "command": "/bin/zsh -lc 'find CRM -print'",
+      "exit_code": 0,
+      "output_characters": 215,
+      "output_sha256": "b3cbf9350f70b65b173c70434792861b970752a73ee46b38a11dbeb27a3e27bd"
+    },
+    {
+      "command": "/bin/zsh -lc \"ls -ld CRM/Companies CRM/People CRM/Opportunities CRM/Interactions 'CRM/Companies/Cedar Studio.md' 'CRM/People/Alex Morgan.md' 'CRM/Opportunities/Cedar Studio - Website review.md' CRM/CLAUDE.md\"",
+      "exit_code": 0,
+      "output_characters": 557,
+      "output_sha256": "3aa68f1b89e8e97c478eeb96562155d2e2316aa8a263770638a9b001adab5df0"
+    },
+    {
+      "command": "/bin/zsh -lc \"nl -ba 'CRM/People/Alex Morgan.md'\"",
+      "exit_code": 0,
+      "output_characters": 725,
+      "output_sha256": "c8abb9cbc449bc3668dd78f121ec01391426a9052123c58658ffe87d69c51b32"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat CRM/CLAUDE.md'",
+      "exit_code": 0,
+      "output_characters": 11,
+      "output_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    {
+      "command": "/bin/zsh -lc \"nl -ba 'CRM/Opportunities/Cedar Studio - Website review.md'\"",
+      "exit_code": 0,
+      "output_characters": 909,
+      "output_sha256": "d11d64cc664c44e9a23b50b2a863a90cc1e9d9adb88355f6e0d50f00625cefc6"
+    },
+    {
+      "command": "/bin/zsh -lc \"nl -ba 'CRM/Companies/Cedar Studio.md'\"",
+      "exit_code": 0,
+      "output_characters": 676,
+      "output_sha256": "c3d2b2b79619cfd226d1618a1c2c37bb830f9fe680b54949bf695cea6dcf584e"
+    },
+    {
+      "command": "/bin/zsh -lc \"rg --hidden -ni -g '*.md' '\"'^(crm_id|name|type):|'\"\\\\[\\\\[(Sources/meeting|meeting)([|#\\\\]]|\"'$)|2030-04-10'\"' CRM\"",
+      "exit_code": 0,
+      "output_characters": 1087,
+      "output_sha256": "44e42ea71dc0fa6c199ffc2316e93bc9fbab569399db5c0911ccf8b5e140c927"
+    },
+    {
+      "command": "/bin/zsh -lc 'find CRM -mindepth 1 -print'",
+      "exit_code": 0,
+      "output_characters": 211,
+      "output_sha256": "0d9de910b23a385ad7d8b28bf9943f26c7a88c726d1c3bd68913016b9acf76ce"
+    },
+    {
+      "command": "/bin/zsh -lc \"rg --hidden -ni -g '*.md' '\"'^(crm_id|name|type):|Sources/meeting|'\"\\\\[\\\\[meeting|2030-04-10' CRM/People CRM/Companies CRM/Opportunities CRM/Interactions\"",
+      "exit_code": 0,
+      "output_characters": 576,
+      "output_sha256": "c11ecd4234ad39080728768d669f09ce51c97d1dbe343ff4cf01ca8d7e4eb233"
+    }
+  ],
+  "monitoring_limit": "Exec JSON exposes these command executions, not every possible nested native tool. Hash comparisons prove final-state equality, not absence of every transient operation/read. No exhaustive process/network capture was performed."
+}

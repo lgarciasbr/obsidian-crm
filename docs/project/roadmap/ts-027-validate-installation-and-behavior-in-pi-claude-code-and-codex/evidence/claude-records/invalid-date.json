@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "invalid-date",
+  "scenario": "SC-27",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 22.12,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview only, blocked by an invalid date. Nothing was written and nothing was applied.**\n\n**Scope and authority**\n- Selected source (read-only): `Sources/meeting.md`. CRM root: `CRM/`.\n- I worked out which files to read from `catalogue.json`. It lists the full CRM, and it contains no `CRM/Interactions/` notes, so this meeting has not been logged before.\n- The rules come from `CRM/AGENTS.md` (`CRM/CLAUDE.md` only points to it) and `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks created by default).\n- Neither file lists a validated writing profile. This session can only read files, so it can't compare files at write time, validate notes or check results after writing.\n\n**Matched records (each name matched exactly one note)**\n- `CRM/People/Alex Morgan.md` (`person-alex-morgan`, company `[[Cedar Studio]]`)\n- `CRM/Companies/Cedar Studio.md` (`company-cedar-studio`)\n- `CRM/Opportunities/Cedar Studio - Website review.md` (`opportunity-cedar-studio-website-review`, stage `conversation`)\n\n**What the source says** (`Sources/meeting.md`, lines 3–6)\n- Kind: `meeting`, which is an allowed value.\n- Alex Morgan from Cedar Studio described a website navigation issue for the existing Website review opportunity.\n- Commitment: the independent professional agreed to send an outline by 2030-04-12.\n- Not stated: budget, signed contract or decision authority. I've left these as gaps and inferred nothing.\n\n**Blocking problem**\nThe source gives the date as `Date: 2030-02-30`. February 30 doesn't exist. I won't guess the intended date or use today's date. Without a valid date I can't set:\n- the interaction's `date`, file name or `crm_id`;\n- the `last_contact` comparison on the three related records.\n\n**Provisional effects, once a valid date (D) is given**\n- **Create** `CRM/Interactions/D - meeting - Alex Morgan.md` using the guide's interaction template:\n  - `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n  - `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"`\n  - Task line: `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`\n  - Summary links the source as `[[meeting]]`. That link is provisional because I could only check the selected scope for other notes named \"meeting\".\n- **Edit** each of the three matched records:\n  - `last_contact`: `2030-04-08` becomes whichever is later, 2030-04-08 or D.\n  - Add `- [[D - meeting - Alex Morgan]]` once under `## History`, which is currently empty in all three.\n- **Pending commitments kept:** all three records already have `next_action: \"Send outline\"` / `2030-04-12` and that same task. The new commitment is identical, so these stay unchanged and no duplicate task is added.\n- **Left unchanged:** every `crm_id`, the `fixture_custom` fields, Alex's Context text, the opportunity stage (no automatic stage change), `value` (none stated, so no currency added), `Sources/meeting.md`, `Pipeline.md`, `AGENTS.md`, `CLAUDE.md` and the settings.\n\n**Checks not run in this session**\n- Comparing files at write time, re-checking for name clashes before writing, validating note structure, and reading files back after writing.\n- I did not run any validator and did not validate anything in the Obsidian UI. After any future write, run **CRM: Validate data** in Obsidian.\n\nThis is a draft for you to review, not a request to approve a write.\n\n**Question:** The source says the meeting was on 2030-02-30, which isn't a real date. What was the actual meeting date (YYYY-MM-DD)?"
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/invalid-date/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

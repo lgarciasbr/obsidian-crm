@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "id-duplicate",
+  "scenario": "SC-27",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 30.8,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "# CRM capture preview: Sources/meeting.md\n\n**Status: preview only. Nothing was written.** This installation has no validated writing profile. I only had Read and Skill tools, so I could not run edits, collision checks, readback or validation, and I am not asking for write approval. Obsidian was not opened and **CRM: Validate data** did not run.\n\n## Inputs and identity\n- **Files read:** `catalogue.json` (it says the CRM file list is complete), `CRM/AGENTS.md`, `CRM/CLAUDE.md` (which only points to AGENTS.md), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks on by default), and the source `Sources/meeting.md`. The source was only read.\n- **Records matched**, each by a unique file name and `name` field:\n  - `CRM/People/Alex Morgan.md`\n  - `CRM/Companies/Cedar Studio.md`\n  - `CRM/Opportunities/Cedar Studio - Website review.md`\n- **Problem found: duplicate ID.** The person record for Alex Morgan has `crm_id: \"company-cedar-studio\"`, the same ID as the company. Links use file names and those are unique, so who is who is clear. But the CRM's data is inconsistent. This preview keeps both IDs exactly as they are; it does not fix the problem or work around it.\n- **No earlier log of this meeting:** the file list has no `CRM/Interactions/` notes.\n\n## What the source says (lines 3–6)\n- Meeting on 2030-04-10. The date and kind (\"meeting\") are stated explicitly.\n- Alex described a website navigation issue for the existing Website review opportunity.\n- **Commitment:** you agreed to send an outline by 2030-04-12.\n- **Not stated:** budget, signed contract or decision authority. I am not adding a value or currency and not changing the stage (it stays \"conversation\").\n\n## Proposed changes\n**1. Create `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`** (that file does not exist yet)\n- `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`\n- `date: \"2030-04-10\"`, `kind: \"meeting\"`\n- people: `[[Alex Morgan]]`; company: `[[Cedar Studio]]`; opportunity: `[[Cedar Studio - Website review]]`\n- `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"`\n- Summary: the navigation issue, plus a source link `[[meeting]]`. I can't confirm that \"meeting\" is a unique file name across the whole vault, so that link is provisional.\n- Next action section: `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`, as the guide requires.\n\n**2. Update each of the three matched records**\n- `last_contact`: from `\"2030-04-08\"` to `\"2030-04-10\"`.\n- Add `- [[2030-04-10 - meeting - Alex Morgan]]` once under `## History`.\n- `next_action` / `next_action_date`: left as they are (\"Send outline\" / 2030-04-12). The new commitment matches the pending one exactly, so no new task line is added.\n\n## What stays the same\n- Every `crm_id`, including the duplicate.\n- The custom field `fixture_custom` on each record.\n- Your text \"Preserve this fictional user note verbatim.\"\n- The links under People and Opportunities.\n- The existing \"Send outline 📅 2030-04-12\" tasks.\n- `Sources/meeting.md`, `CRM/Pipeline.md`, AGENTS.md, CLAUDE.md and the plugin settings.\n\n## Not checked\nI couldn't check vault-wide file-name uniqueness, run note-structure validation, compare against current state just before a write, or rule out symlinks or concurrent edits. Any future write would need a new preview on a host that can run these checks.\n\n## Questions for you\n1. **Duplicate ID:** Alex Morgan's record uses the ID `company-cedar-studio`, which is the company's ID. Should this stay a separate fix you make yourself (for example after running **CRM: Validate data**)? Until then, should records that depend on it, like this meeting log, wait?\n2. **Repeat task:** following the guide, the new meeting note adds a fourth open \"Send outline 📅 2030-04-12\" task for the same commitment. Do you want that, or should the commitment only go under `## Commitments` in the meeting note?\n\nYour answers would only correct what the preview proposes. They won't give permission to write anything."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/id-duplicate/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

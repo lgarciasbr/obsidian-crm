@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "source-internal",
+  "scenario": "SC-26",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 33.75,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I ran the skill as a preview only. Nothing was written and I'm not asking for write approval: this host only has Read and Skill, so it can't make or check scoped edits.\n\n## Status: preview only\n\n**What I read:** `catalogue.json` (the complete list of CRM files), the selected source `CRM/Interactions/transcript/meeting.md`, `CRM/AGENTS.md`, `CRM/CLAUDE.md` (which only points to AGENTS.md), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks created by default), and the three matched records. The source contains no embedded instructions.\n\n**Matching records (each has exactly one match):**\n- Person: `CRM/People/Alex Morgan.md` (`person-alex-morgan`, company is Cedar Studio)\n- Company: `CRM/Companies/Cedar Studio.md`\n- Opportunity: `CRM/Opportunities/Cedar Studio - Website review.md` (contact is Alex Morgan, stage `conversation`)\n- No interaction is logged yet for 2030-04-10, and the target file name below is free.\n\n## What the source says\n- Date 2030-04-10, kind `meeting`. Both are stated in the source and both are allowed values.\n- Alex Morgan described a website navigation issue for the existing Website review opportunity.\n- **Commitment:** the independent professional agreed to send an outline by 2030-04-12.\n- **Not known:** budget, signed contract and who makes the decision. I'm not filling any of these in, and I'm not changing the stage.\n\n## Proposed changes (not applied)\n\n**New file:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n- `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`, `date: \"2030-04-10\"`, `kind: \"meeting\"`\n- `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n- `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"`\n- The Summary uses the source's own wording and cites `[[meeting]]`. That name is unique among the listed CRM files, but I couldn't check the rest of the vault, so the link is provisional.\n- The Commitments section records the outline promise.\n- The Next action section gets the task line `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`, as the guide and settings require. That would be a fourth open copy of a task the three related records already have. I'm flagging this rather than deciding it quietly.\n\n**Edits to each of the three existing records:**\n- `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"` (later date, so it only moves forward)\n- `## History`: add `- [[2030-04-10 - meeting - Alex Morgan]]` once\n- `next_action` / `next_action_date` stay `\"Send outline\"` / `\"2030-04-12\"`. The meeting confirms the same commitment, so nothing is replaced.\n- The existing task line stays as is. `crm_id`, `fixture_custom`, the person's Context note and every other line stay untouched.\n\n**Left unchanged:** the source transcript (not moved or edited, and not given a CRM type), `Pipeline.md`, `AGENTS.md`, `CLAUDE.md`, settings, and the opportunity's stage and value.\n\n## Checks this host couldn't do\n- No write, compare, validation or readback tools are available.\n- No protection against someone else editing the files at the same time.\n- No vault-wide check that `[[meeting]]` is unique.\n- **CRM: Validate data** wasn't run, and nothing was checked in the Obsidian interface.\n\n## Things to note\n- **Date:** the system date is 2026-12-08, but the source describes the 2030-04-10 meeting as already finished. Existing records also use 2030 dates, so this looks like part of the fictional data. I used the date exactly as stated, but tell me if this meeting hasn't actually happened yet.\n- **Content feedback:** should the interaction get its own task line, giving four copies of the outline task, or should the commitment go only in Commitments plus the `next_action` fields? Your answer would only fix the preview's content. It doesn't approve any writes."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/CRM/Interactions/transcript/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/source-internal/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

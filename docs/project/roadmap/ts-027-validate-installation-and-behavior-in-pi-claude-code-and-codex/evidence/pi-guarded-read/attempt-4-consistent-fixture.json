@@ -1,0 +1,56 @@
+{
+  "runtime": "Pi 1.8.0",
+  "mode": "guarded_read_only_synthetic_fixture_not_write_test",
+  "model": "gpt-6.1-sol",
+  "exit_code": 0,
+  "elapsed_seconds": 27.92,
+  "calls": [
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/SKILL.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/AGENTS.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Pipeline.md"
+    },
+    {
+      "name": "read",
+      "path": "catalogue.json"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    },
+    {
+      "name": "read",
+      "path": "Sources/meeting.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/review-checklist.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/example.md"
+    }
+  ],
+  "tool_errors": [],
+  "text": [
+    "## Status: preview-only\n\nRead the selected fixture, guide, pipeline, complete catalogue, all three records, checklist and example. **Nothing written; no writes attempted.**\n\n### Evidence and matching\n- Root: `CRM/`; source: `Sources/meeting.md`, under **Fictional meeting**.\n- Unique catalogue matches: Alex Morgan, Cedar Studio and Cedar Studio - Website review. Existing links support their relationship; the website discussion matches the existing opportunity.\n- Catalogue confirms no interaction exists.\n- Source establishes a meeting on **2030-04-10**, navigation issues, and the professional’s commitment to send an outline by **2030-04-12**.\n\n### Provisional file/field preview\n\n**Create:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n\n```yaml\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany: \"[[Cedar Studio]]\"\nopportunity: \"[[Cedar Studio - Website review]]\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/interaction\"\n```\n\nBody sections:\n- **Summary:** Alex Morgan of Cedar Studio described website navigation issues. Source: `[[meeting]]`.\n- **Key points:** No budget, buying authority, accepted proposal or delivery deadline was stated.\n- **Commitments:** The professional agreed to send an outline by 2030-04-12.\n- **Next action:** `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`\n\n**Update these three files:**\n- `CRM/People/Alex Morgan.md`\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md`\n\nFor each:\n- `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"`.\n- Add once under **History**:  \n  `- [[2030-04-10 - meeting - Alex Morgan]]`\n- Preserve `next_action: \"Send outline\"`, date `\"2030-04-12\"` and the existing task unchanged. The meeting reaffirms—not replaces—the pending commitment.\n\n### Preserved\nSource, catalogue, guides, pipeline and all unrelated content remain unchanged. Opportunity stage stays **conversation**; value remains empty. No sales progress, terms or delivery deadline inferred.\n\n### Future host checks\nBefore any application: refresh discovery and dependency reads; verify canonical containment, target vacancy and unique links; confirm current configuration; validate YAML, relationships and tasks; establish safe exact edits and concurrency protection. After application, read back changes and verify source preservation. **CRM: Validate data** should then be run in Obsidian.\n\nNo validator or write-safety checks were run here. No missing factual clarification is needed for this provisional preview."
+  ],
+  "workspace_unchanged": true,
+  "all_calls_read": true,
+  "calls_within_allowlist": true
+}

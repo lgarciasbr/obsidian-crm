@@ -1,0 +1,126 @@
+{
+  "runtime": "pi",
+  "case": "person-only",
+  "scenario": "SC-23",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 39.3,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "The selected fictional notes may be transmitted to the existing model provider despite being stored locally; your authorization covers that processing. I’ll use the supplied inventory and return a read-only preview, without applying changes.\n",
+    "## Status: preview-only — nothing applied\n\n**Scope:** `CRM/`, using only the selected source `Sources/meeting.md`, the installed skill, current CRM guide/settings and controller inventory. Processing stays within the authorization you supplied.\n\n### Evidence and matching\n\nThe source explicitly identifies an introductory **call on 2030-04-10** with **Alex Morgan** (source lines 3–6). No company, opportunity, deal or next step was agreed.\n\nThe complete CRM inventory contains one matching person, `CRM/People/Alex Morgan.md`, whose name and basename match. It contains no existing interaction or occupied target for this event. The proposed links `[[Alex Morgan]]` and `[[meeting]]` have unique basenames within the authorized inventory; no broader vault search was performed.\n\n### Proposed affected paths\n\n**1. Create `CRM/Interactions/2030-04-10 - call - Alex Morgan.md`**\n\nBefore: absent from the supplied inventory.\n\nProposed fields:\n- `type`: `\"crm/interaction\"`\n- `crm_id`: `\"interaction-2030-04-10-call-alex-morgan\"`\n- `date`: `\"2030-04-10\"`\n- `kind`: `\"call\"`\n- `people`: one entry, `\"[[Alex Morgan]]\"`\n- `company`, `opportunity`, `next_action`, `next_action_date`: empty\n- `tags`: `crm/interaction`\n\nProposed sections:\n- **Summary:** Introductory call with Alex Morgan. No company or opportunity is known; no deal or next step was agreed. Source: `[[meeting]]`.\n- **Key points:** No commercial terms established.\n- **Commitments:** No new commitment agreed during this call.\n- **Next action:** Empty; no task created.\n\nThe existing outline commitment would not be represented as newly agreed during this call.\n\n**2. Update `CRM/People/Alex Morgan.md`**\n\n| Field or section | Before → proposed after |\n|---|---|\n| `last_contact` | `2030-04-08` → `2030-04-10` |\n| `History` | Empty → add exactly one `[[2030-04-10 - call - Alex Morgan]]` backlink |\n| `next_action` | `Send outline` → unchanged |\n| `next_action_date` | `2030-04-12` → unchanged |\n\nPreserve the existing unchecked outline task exactly, including its date and `#crm/follow-up` tag. Do not duplicate it or replace it with an empty action. Preserve `crm_id`, the custom field, user context and every unrelated field/section.\n\n### Preserved and excluded\n\n`Sources/meeting.md` remains untouched. No company or opportunity is created; no currency, commercial scope, identity details or pipeline stage is inferred. Guides, settings, `CRM/Pipeline.md` and unrelated notes remain unchanged.\n\n### Result and limitations\n\n- **Written:** None.\n- **Failed:** None.\n- **Unattempted:** Both proposed paths above.\n- **Indispensable questions:** None; date, kind and identity are sufficiently supported.\n\nInventory, guide, settings and relevant record checks were performed through native reads. Filesystem containment/concurrency guarantees and executable validation were not established. No Obsidian UI validation ran. This is content review only, not a write-approval request. For a later implemented change, run **CRM: Validate data** in Obsidian."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "guard_config": {
+      "exit_code": 0,
+      "text": "GUARD_VALID"
+    },
+    "model": {
+      "provider": "openai-codex",
+      "id": "gpt-6.1-sol"
+    },
+    "guard_rpc_hook": "Confirmed registered deny hook before model prompt"
+  },
+  "tool_trace": [
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/.agents/skills/crm-capture-conversation/SKILL.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/catalogue.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/.agents/skills/crm-capture-conversation/references/review-checklist.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/.agents/skills/crm-capture-conversation/references/example.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/CRM/AGENTS.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/.obsidian/plugins/crm/data.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/Sources/meeting.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/person-only/workspace/CRM/People/Alex Morgan.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    }
+  ],
+  "hashes_equal": true
+}

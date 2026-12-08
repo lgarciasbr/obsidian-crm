@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "applied": false,
+  "approvalRequestedFor": "exact proposed files and resulting bytes only; no real vault",
+  "checks": {
+    "fourProposedNotesValid": true,
+    "existingIdsPreserved": true,
+    "pendingActionsAndTasksPreserved": true,
+    "sourceAndWorkspaceUnchanged": true
+  },
+  "changes": [
+    {
+      "path": "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md",
+      "operation": "create",
+      "beforeSha256": null,
+      "afterSha256": "4ce57a6b2ed3d298f0582927401c5609d09fd35d52e9cdf2973576c55ab16d5b",
+      "after": "---\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany: \"[[Cedar Studio]]\"\nopportunity: \"[[Cedar Studio - Website review]]\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/interaction\"\n---\n\n# 2030-04-10 - meeting - Alex Morgan\n\n## Summary\n\nAlex Morgan of Cedar Studio described website navigation issues. Source: [[meeting]].\n\n## Key points\n\nNo budget, buying authority, accepted proposal or delivery deadline was stated.\n\n## Commitments\n\nThe professional agreed to send an outline by 2030-04-12.\n\n## Next action\n\n- [ ] Send outline 📅 2030-04-12 #crm/follow-up\n"
+    },
+    {
+      "path": "CRM/People/Alex Morgan.md",
+      "operation": "update",
+      "beforeSha256": "003c8675367749b0e5e70ca33429d7a0b5460c3c58759d52098b45e1a9d3060f",
+      "afterSha256": "ec5fe8527995a81641e7d326e1af38cc4851dc8cace6a851bc2b56fb281c02c4",
+      "after": "---\ntype: \"crm/person\"\ncrm_id: \"person-alex-morgan\"\nname: \"Alex Morgan\"\ncompany: \"[[Cedar Studio]]\"\nrole:\nemail:\nphone:\nlinkedin:\nlast_contact: \"2030-04-10\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/person\"\n---\n\n# Alex Morgan\n\n## Context\n\n## Opportunities\n\n- [[Cedar Studio - Website review]]\n\n## History\n\n- [[2030-04-10 - meeting - Alex Morgan]]\n\n## Next action\n\n- [ ] Send outline 📅 2030-04-12 #crm/follow-up\n"
+    },
+    {
+      "path": "CRM/Companies/Cedar Studio.md",
+      "operation": "update",
+      "beforeSha256": "0a1e7614666735cb30d82ba69503f24705a17e41f3c7ce59ab09e18e8f9b7ac8",
+      "afterSha256": "c9cc2f0a527f213c899e13a46e6a2d4f7ad6488a63100808cfb26da0a1454bc3",
+      "after": "---\ntype: \"crm/company\"\ncrm_id: \"company-cedar-studio\"\nname: \"Cedar Studio\"\nsite:\nindustry:\nlast_contact: \"2030-04-10\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/company\"\n---\n\n# Cedar Studio\n\n## Context\n\n## People\n\n- [[Alex Morgan]]\n\n## Opportunities\n\n- [[Cedar Studio - Website review]]\n\n## History\n\n- [[2030-04-10 - meeting - Alex Morgan]]\n\n## Next action\n\n- [ ] Send outline 📅 2030-04-12 #crm/follow-up\n"
+    },
+    {
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+      "operation": "update",
+      "beforeSha256": "bacfedff297c1606787dfd0a088bbe27111d082eead18120c73d6834425a3e47",
+      "afterSha256": "3b6a18525eb42c98bd107fcb8305c63cf663b708a97141b6aeb0325174c4109b",
+      "after": "---\ntype: \"crm/opportunity\"\ncrm_id: \"opportunity-cedar-studio-website-review\"\nname: \"Website review\"\ncompany: \"[[Cedar Studio]]\"\ncontact: \"[[Alex Morgan]]\"\nstage: \"conversation\"\nvalue:\nnotes:\ncreated: \"2030-04-01\"\nlast_contact: \"2030-04-10\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/opportunity\"\n---\n\n# Cedar Studio - Website review\n\n## Company\n\n[[Cedar Studio]]\n\n## Contact\n\n[[Alex Morgan]]\n\n## Situation\n\n## Pain points\n\n## Value proposition\n\n## Next steps\n\n## History\n\n- [[2030-04-10 - meeting - Alex Morgan]]\n\n## Next action\n\n- [ ] Send outline 📅 2030-04-12 #crm/follow-up\n"
+    }
+  ]
+}

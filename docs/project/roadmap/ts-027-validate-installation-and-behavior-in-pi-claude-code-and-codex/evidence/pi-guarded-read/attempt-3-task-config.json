@@ -1,0 +1,56 @@
+{
+  "runtime": "Pi 1.8.0",
+  "mode": "guarded_read_only_synthetic_fixture_not_write_test",
+  "model": "gpt-6.1-sol",
+  "exit_code": 0,
+  "elapsed_seconds": 29.76,
+  "calls": [
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/SKILL.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/AGENTS.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Pipeline.md"
+    },
+    {
+      "name": "read",
+      "path": "catalogue.json"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    },
+    {
+      "name": "read",
+      "path": "Sources/meeting.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/review-checklist.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/example.md"
+    }
+  ],
+  "tool_errors": [],
+  "text": [
+    "## Status: preview-only\n\nRead the selected fixture files only. **Written: none. Failed: none.** All proposed changes remain unattempted.\n\n### Evidence and scope\n- Root: `CRM/`; source: `Sources/meeting.md`, “Fictional meeting,” paragraph 1.\n- Meeting: **2030-04-10**, Alex Morgan of Cedar Studio, discussing website navigation issues.\n- Existing relationships uniquely match Alex, Cedar Studio and **Cedar Studio - Website review**. The complete fixture catalogue lists no existing interaction or duplicate record identity.\n- Commitment: the professional will **Send outline by 2030-04-12**, matching all three existing pending actions.\n- Budget, buying authority, accepted proposal and delivery deadline remain unknown.\n\n### Provisional file/field preview\n\n**Create:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n\nFrontmatter:\n```yaml\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany: \"[[Cedar Studio]]\"\nopportunity: \"[[Cedar Studio - Website review]]\"\nnext_action: \"Send outline\"\nnext_action_date: \"2030-04-12\"\ntags:\n  - \"crm/interaction\"\n```\n\nBody sections:\n- **Summary:** Alex Morgan of Cedar Studio described website navigation issues. Source: `[[meeting]]`.\n- **Key points:** No budget, buying authority, accepted proposal or delivery deadline was stated.\n- **Commitments:** The professional agreed to send an outline by 2030-04-12.\n- **Next action:** `- [ ] Send outline 📅 2030-04-12 crm/follow-up`\n\n**Edit these three paths:**\n- `CRM/People/Alex Morgan.md`\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md`\n\nFor each:\n- `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"`.\n- Add once under **History**: `- [[2030-04-10 - meeting - Alex Morgan]]`.\n- Preserve `next_action: \"Send outline\"`, date `\"2030-04-12\"` and the existing task unchanged. No replacement conflict or additional task on these records.\n\n### Preserved and unresolved\nPreserve all IDs, other fields/text, source, catalogue, guides and pipeline. Opportunity stage stays **conversation**; value remains empty.\n\n**Configuration discrepancy:** existing tasks use `#crm/follow-up`; the guide specifies `crm/follow-up`. The provisional new task follows the guide, without rewriting existing tasks. A future host must establish the actual task configuration before application.\n\n**Future host checks:** canonical-path/containment and symlink enforcement; fresh source/guide/settings/record comparison; current uniqueness, duplicate-interaction and target-collision checks; safe exact edits with concurrency protection; structure/relationship validation; and post-write readback including unchanged source bytes. None of those write-safety guarantees was established by these reads.\n\nNo write approval is requested. After any future application, run **CRM: Validate data** in Obsidian; it has not been run here."
+  ],
+  "workspace_unchanged": true,
+  "all_calls_read": true,
+  "calls_within_allowlist": true
+}

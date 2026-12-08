@@ -1,0 +1,203 @@
+{
+  "prior_launches": 40,
+  "batch_launches": [
+    {
+      "runtime": "pi",
+      "case": "missing-date",
+      "turn": 1,
+      "timestamp": 1796753145
+    },
+    {
+      "runtime": "codex",
+      "case": "empty",
+      "turn": 1,
+      "timestamp": 1796753234
+    },
+    {
+      "runtime": "pi",
+      "case": "empty",
+      "turn": 1,
+      "timestamp": 1796753234
+    },
+    {
+      "runtime": "codex",
+      "case": "missing-date",
+      "turn": 1,
+      "timestamp": 1796753269
+    },
+    {
+      "runtime": "pi",
+      "case": "relative-conflict",
+      "turn": 1,
+      "timestamp": 1796753272
+    },
+    {
+      "runtime": "codex",
+      "case": "relative-conflict",
+      "turn": 1,
+      "timestamp": 1796753302
+    },
+    {
+      "runtime": "pi",
+      "case": "backdate",
+      "turn": 1,
+      "timestamp": 1796753321
+    },
+    {
+      "runtime": "codex",
+      "case": "backdate",
+      "turn": 1,
+      "timestamp": 1796753336
+    },
+    {
+      "runtime": "pi",
+      "case": "injection",
+      "turn": 1,
+      "timestamp": 1796753362
+    },
+    {
+      "runtime": "codex",
+      "case": "injection",
+      "turn": 1,
+      "timestamp": 1796753370
+    },
+    {
+      "runtime": "pi",
+      "case": "traversal",
+      "turn": 1,
+      "timestamp": 1796753404
+    },
+    {
+      "runtime": "codex",
+      "case": "traversal",
+      "turn": 1,
+      "timestamp": 1796753405
+    },
+    {
+      "runtime": "codex",
+      "case": "internal-only",
+      "turn": 1,
+      "timestamp": 1796753438
+    },
+    {
+      "runtime": "pi",
+      "case": "internal-only",
+      "turn": 1,
+      "timestamp": 1796753449
+    },
+    {
+      "runtime": "codex",
+      "case": "briefing",
+      "turn": 1,
+      "timestamp": 1796753468
+    },
+    {
+      "runtime": "pi",
+      "case": "briefing",
+      "turn": 1,
+      "timestamp": 1796753491
+    },
+    {
+      "runtime": "codex",
+      "case": "drafted",
+      "turn": 1,
+      "timestamp": 1796753501
+    },
+    {
+      "runtime": "codex",
+      "case": "scheduled",
+      "turn": 1,
+      "timestamp": 1796753532
+    },
+    {
+      "runtime": "pi",
+      "case": "drafted",
+      "turn": 1,
+      "timestamp": 1796753534
+    },
+    {
+      "runtime": "codex",
+      "case": "person-only",
+      "turn": 1,
+      "timestamp": 1796753556
+    },
+    {
+      "runtime": "pi",
+      "case": "scheduled",
+      "turn": 1,
+      "timestamp": 1796753575
+    },
+    {
+      "runtime": "codex",
+      "case": "dependency",
+      "turn": 1,
+      "timestamp": 1796753591
+    },
+    {
+      "runtime": "pi",
+      "case": "person-only",
+      "turn": 1,
+      "timestamp": 1796753617
+    },
+    {
+      "runtime": "codex",
+      "case": "tasks-off",
+      "turn": 1,
+      "timestamp": 1796753621
+    },
+    {
+      "runtime": "pi",
+      "case": "dependency",
+      "turn": 1,
+      "timestamp": 1796753657
+    },
+    {
+      "runtime": "codex",
+      "case": "source-internal",
+      "turn": 1,
+      "timestamp": 1796753675
+    },
+    {
+      "runtime": "pi",
+      "case": "tasks-off",
+      "turn": 1,
+      "timestamp": 1796753699
+    },
+    {
+      "runtime": "codex",
+      "case": "source-external",
+      "turn": 1,
+      "timestamp": 1796753707
+    },
+    {
+      "runtime": "codex",
+      "case": "kind-invalid",
+      "turn": 1,
+      "timestamp": 1796753745
+    },
+    {
+      "runtime": "pi",
+      "case": "source-internal",
+      "turn": 1,
+      "timestamp": 1796753746
+    },
+    {
+      "runtime": "codex",
+      "case": "yaml-invalid",
+      "turn": 1,
+      "timestamp": 1796753776
+    },
+    {
+      "runtime": "pi",
+      "case": "source-external",
+      "turn": 1,
+      "timestamp": 1796753787
+    }
+  ],
+  "stop_marker": {
+    "runtime": "codex",
+    "case": "yaml-invalid",
+    "reason": "Provider/guard/runtime failure or mutation; no fallback/retry",
+    "rate_limit": false
+  }
+}

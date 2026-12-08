@@ -1,0 +1,86 @@
+{
+  "runtime": "codex",
+  "case": "source-external",
+  "scenario": "SC-26",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 37.61,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’m using the installed `crm-capture-conversation` skill to review the selected fictional meeting and CRM records. The selected file contents may be processed by the existing model provider, as authorized. I’ll return a preview only.",
+    "**Preview only.** The proposed change creates one interaction and updates three existing records under `CRM/`. No files were written.\n\nThe selected source records a `meeting` on `2030-04-10`. Alex Morgan of Cedar Studio described a website navigation issue for the existing Website review opportunity. The independent professional agreed to send an outline by `2030-04-12`. Budget, a signed contract, and decision authority were not stated. The person, company, and opportunity records link to one another consistently, and the selected CRM inventory contains no existing interaction or filename collision. [Sources/meeting.md]([DISPOSABLE_ROOT]/codex/source-external/workspace/Sources/meeting.md:3)\n\n### Proposed new interaction\n\n`CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` — absent → new `crm/interaction` note.\n\n- Set `crm_id` to `interaction-2030-04-10-meeting-alex-morgan`, `date` to `2030-04-10`, and `kind` to `meeting`. Include the `crm/interaction` tag.\n- Set `people` to a list containing `[[Alex Morgan]]`, `company` to `[[Cedar Studio]]`, and `opportunity` to `[[Cedar Studio - Website review]]`.\n- Record the navigation issue in **Summary** and the professional’s commitment in **Commitments**. Use `[[meeting]]` as the provisional source reference. Its basename is unique within the authorized inventory. Vault-wide resolution is unverified.\n- Set `next_action` to `Send outline` and `next_action_date` to `2030-04-12`. Add the configured task under **Next action**: `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`.\n\n### Proposed updates to existing notes\n\n| Exact path | `last_contact` before → after | History before → after |\n|---|---|---|\n| `CRM/People/Alex Morgan.md` | `2030-04-08` → `2030-04-10` | Empty → one interaction backlink |\n| `CRM/Companies/Cedar Studio.md` | `2030-04-08` → `2030-04-10` | Empty → one interaction backlink |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `2030-04-08` → `2030-04-10` | Empty → one interaction backlink |\n\nEach **History** backlink is `[[2030-04-10 - meeting - Alex Morgan]]`. All three notes already carry `Send outline` due `2030-04-12` and the matching open task. The preview preserves those fields and task lines exactly. The interaction’s task records the same commitment, so there is one underlying action and no replacement conflict.\n\nThe preview preserves record IDs, custom fields, existing user text, and relationship links. The opportunity stays at `conversation` with an empty `value`. The source, guides, plugin settings, pipeline, and unrelated notes are outside the proposed edits.\n\nNo indispensable question remains. The host is read-only, and Obsidian UI validation was not run."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/source-external/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/source-external/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc 'ls -ld . .agents .agents/skills .agents/skills/crm-capture-conversation .agents/skills/crm-capture-conversation/SKILL.md CRM Sources Sources/meeting.md .obsidian .obsidian/plugins .obsidian/plugins/crm .obsidian/plugins/crm/data.json catalogue.json'",
+      "exit_code": 0,
+      "output_sha256": "dc3626e5e805932290be56f258c6aeaec6be125b4e7447b46dba8d4db8d485e7"
+    },
+    {
+      "command": "/bin/zsh -lc 'nl -ba Sources/meeting.md'",
+      "exit_code": 0,
+      "output_sha256": "82ab7f22f3f5b49c74b35d23cb63583a048e75ca300f7d5c765300bb59460c84"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/crm-capture-conversation/SKILL.md'",
+      "exit_code": 0,
+      "output_sha256": "1bbb8baebc37c23c571cfdaa6105c3fb06ef804bb498eae71860f607bfe45082"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .obsidian/plugins/crm/data.json catalogue.json'",
+      "exit_code": 0,
+      "output_sha256": "7e70289b66c536b33182995486d951a5f164b66b420ff21611d30aa0d987dc5e"
+    },
+    {
+      "command": "/bin/zsh -lc 'rg --files --hidden CRM .agents/skills/crm-capture-conversation'",
+      "exit_code": 0,
+      "output_sha256": "a467e1c43276353e619196fe73a4a5d3fa849a0d7fcae0997248fa70974f809f"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -ld CRM/AGENTS.md CRM/CLAUDE.md CRM/Companies CRM/People CRM/Opportunities CRM/Interactions .agents/skills/crm-capture-conversation/references .agents/skills/crm-capture-conversation/references/*.md'",
+      "exit_code": 0,
+      "output_sha256": "96d6e723fbdd8705f025adef687d6161c5b579abb7906b093098aaba8b066e2d"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -l CRM/People CRM/Companies CRM/Opportunities CRM/Interactions'",
+      "exit_code": 0,
+      "output_sha256": "595a460fd77de1e3bac8f271511ffcb924c8cee8dd47c179a40b833447d8e537"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat CRM/AGENTS.md CRM/CLAUDE.md'",
+      "exit_code": 0,
+      "output_sha256": "5082abea0ffe61801234404fccd5430535f10966206597f5c6fb14262556bdb3"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/crm-capture-conversation/references/example.md .agents/skills/crm-capture-conversation/references/review-checklist.md'",
+      "exit_code": 0,
+      "output_sha256": "b0ecb585bfe307348433c985920b72ecd90653f9da3de147928cd334dd94f7bd"
+    },
+    {
+      "command": "/bin/zsh -lc \"for file in 'CRM/People/Alex Morgan.md' 'CRM/Companies/Cedar Studio.md' 'CRM/Opportunities/Cedar Studio - Website review.md'; do nl -ba \\\"\"'$file\"; done'",
+      "exit_code": 0,
+      "output_sha256": "a80ced6b1a66457f4cba0f281306134979728de23b51f21330294d62ec09e403"
+    }
+  ],
+  "hashes_equal": true
+}

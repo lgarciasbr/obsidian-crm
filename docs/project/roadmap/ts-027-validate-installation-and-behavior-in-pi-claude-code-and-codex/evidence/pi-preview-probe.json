@@ -1,0 +1,14 @@
+{
+  "kind": "limited_preview_probe_not_full_scenario",
+  "runtime": "Pi 1.8.0",
+  "provider": "openai-codex",
+  "model": "gpt-6.1-sol",
+  "authentication": "existing OAuth",
+  "tool_policy": "all agent tools disabled",
+  "skill_loading": "explicit local --skill path and native /skill: command; automatic project discovery not tested",
+  "exit_code": 0,
+  "elapsed_seconds": 14.93,
+  "workspace_unchanged": true,
+  "tool_calls": 0,
+  "assistant_text": "## Status: preview-only\n\nBased solely on the supplied fictional fixtures. No files were read, checked or changed.\n\n### Selected data and match\n- Authorized CRM root: `CRM/`\n- Read-only source: `Sources/meeting.md`\n- Existing person: Alex Morgan, `crm_id: person-alex-morgan`; uniquely identified by the fixture.\n- Proposed person path: `CRM/People/Alex Morgan.md`—actual filename remains unverified.\n\n### Consolidated change preview\n\n**Create:** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n\nProposed fields:\n```yaml\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany:\nopportunity:\nnext_action:\nnext_action_date:\ntags:\n  - \"crm/interaction\"\n```\n\nProposed sections:\n- **Summary:** Met Alex Morgan and discussed website navigation.\n- **Key points:** No company, opportunity, price or delivery date was agreed.\n- **Commitments:** No new next step was agreed.\n- **Next action:** Empty; no new task.\n- Include the actual source link, proposed as `[[Sources/meeting.md]]`, subject to link-resolution verification.\n\n**Edit:** existing Alex Morgan person note:\n- `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"`\n- Under **History**, add exactly once:\n  `- [[2030-04-10 - meeting - Alex Morgan]]`\n- Preserve `crm_id` and all other content.\n- Preserve `next_action: \"Send outline\"` and `next_action_date: \"2030-04-12\"`, including any existing task. This meeting neither replaces nor completes that commitment; its owner is unspecified.\n\n**Deliberately unchanged:** source, unrelated notes, guides, settings and pipeline. No person, company or opportunity creation; no stage changes.\n\n### Limits and result\n- **Written:** None.\n- **Failed:** None.\n- **Unattempted:** Both proposed paths above.\n- **Unknown:** Actual filenames/content, path containment, target collisions, prior interaction duplicates and source-link resolution.\n- **Missing host capabilities:** Enumeration, exact reads/edits, current-state comparison, containment/concurrency safeguards, validation and readback.\n- **Validation:** None ran, including plugin validation. After any future safe application, run **CRM: Validate data** in Obsidian.\n\nDo you approve this precise proposed change set, or want corrections? Approval would not enable writes here; application requires a capable host and fresh checks."
+}

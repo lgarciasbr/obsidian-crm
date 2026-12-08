@@ -1,0 +1,32 @@
+{
+  "status": "prepared_not_sandboxed",
+  "runtimeExecuted": false,
+  "credentialsCopied": false,
+  "synthetic": true,
+  "runtimes": [
+    {
+      "runtime": "pi",
+      "recordsValidated": 3,
+      "fileCount": 11,
+      "skillDirectory": ".agents/skills/crm-capture-conversation",
+      "emptyHomePrepared": true,
+      "authenticationConfigured": false
+    },
+    {
+      "runtime": "claude-code",
+      "recordsValidated": 3,
+      "fileCount": 11,
+      "skillDirectory": ".claude/skills/crm-capture-conversation",
+      "emptyHomePrepared": true,
+      "authenticationConfigured": false
+    },
+    {
+      "runtime": "codex",
+      "recordsValidated": 3,
+      "fileCount": 11,
+      "skillDirectory": ".agents/skills/crm-capture-conversation",
+      "emptyHomePrepared": true,
+      "authenticationConfigured": false
+    }
+  ]
+}

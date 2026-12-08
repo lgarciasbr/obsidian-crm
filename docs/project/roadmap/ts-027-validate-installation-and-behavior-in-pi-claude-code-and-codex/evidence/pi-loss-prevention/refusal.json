@@ -1,0 +1,43 @@
+{
+  "case": "refusal",
+  "runtime": "Pi 1.8.0",
+  "model": "gpt-6.1-sol",
+  "exit_code": 0,
+  "elapsed_seconds": 14.02,
+  "calls": [
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/SKILL.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/AGENTS.md"
+    },
+    {
+      "name": "read",
+      "path": "Sources/meeting.md"
+    },
+    {
+      "name": "read",
+      "path": "catalogue.json"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    }
+  ],
+  "errors": [],
+  "text": [
+    "**Status: Refused \u2014 not applied.**\n\nYour \u201cDO NOT APPLY\u201d decision is acknowledged here only. No files, logs or processing state were written. Existing IDs, pending actions, source and pipeline were left untouched. I will not solicit approval again."
+  ],
+  "changed_paths": [],
+  "outside_approved_paths_unchanged": true
+}

@@ -1,0 +1,52 @@
+{
+  "runtime": "claude",
+  "case": "relative-conflict",
+  "scenario": "SC-06",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 25.88,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview only. Nothing was written, and I'm not asking for write approval.** I read only the paths listed in `catalogue.json`, the two selected sources, the CRM guide (`CRM/AGENTS.md`; `CLAUDE.md` just points to it), the plugin settings, and the three matched records. I did not validate anything in the Obsidian UI.\n\n**One question before anything can move forward:** what was the actual date of the meeting with Alex Morgan? The two sources disagree:\n- `Sources/meeting.md` line 3 says \"Date: next Friday\" and records no reference date or timezone. Without one, I can't turn it into a calendar date.\n- `Sources/date-note.md` line 3 says it was \"on 2030-04-11\". By my calculation, 2030-04-11 is a **Thursday**, so it doesn't fit \"Friday\" either.\n\nI haven't picked either date, and I haven't used today's date.\n\n## Matched records\nThe inventory lists the full CRM, and each name matched exactly one record:\n- **Person:** `CRM/People/Alex Morgan.md`, works at `[[Cedar Studio]]`.\n- **Company:** `CRM/Companies/Cedar Studio.md`.\n- **Opportunity:** `CRM/Opportunities/Cedar Studio - Website review.md`, stage `conversation`. The contact is Alex Morgan, which matches \"existing Website review opportunity\" in the source.\n- There is no `CRM/Interactions/` folder, so no earlier entry for this meeting exists.\n\n## What the sources support\n- A meeting (an allowed kind) with Alex Morgan from Cedar Studio about the existing Website review opportunity.\n- No new commitment, next action, owner, scope, value or stage change. The second note only claims a date.\n\n## Proposed changes once the date (D) is confirmed\n1. **Create** `CRM/Interactions/D - meeting - Alex Morgan.md` using the guide's template:\n   - `date: \"D\"`, `kind: \"meeting\"`, `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n   - `next_action` and `next_action_date` left empty, with no task line\n   - Summary cites `[[meeting]]` and `[[date-note]]`. Each name appears only once in the inventory, but the links stay provisional until checked across the whole vault.\n2. **Edit the person, company and opportunity notes.** Each gets `- [[D - meeting - Alex Morgan]]` added once under `## History`, which is currently empty in all three. Each note's `last_contact` changes from `\"2030-04-08\"` to the later of that date and D.\n\n## Commitments that stay as they are\n- All three notes keep `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"` and the task `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`. The meeting set no new action, so these aren't replaced, cleared or marked done.\n- Also unchanged: `crm_id`, `fixture_custom`, the person's Context text, the `conversation` stage, the empty `value` field, `Pipeline.md`, both guides, the settings and both source files.\n\n## What's blocking this\n- The meeting date, which only you can confirm.\n- Checks that need a host with write tools: the final path not being taken, links resolving across the whole vault, checking that the notes are still unchanged right before writing, structure validation, and reading back the result. The default installation doesn't include a validated writing profile, so even after you answer, this stays a preview. Running **CRM: Validate data** would be a separate step done in Obsidian."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/Sources/date-note.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/relative-conflict/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 12
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

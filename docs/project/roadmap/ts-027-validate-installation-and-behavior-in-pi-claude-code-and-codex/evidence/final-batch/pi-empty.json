@@ -1,0 +1,114 @@
+{
+  "runtime": "pi",
+  "case": "empty",
+  "scenario": "SC-02",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 37.41,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll keep this preview-only. The selected fictional content may be transmitted to the existing model provider; your authorization covers that processing. I’ll use the supplied inventory for discovery and won’t apply changes or call external services.\n",
+    "## Status: Preview-only — nothing applied\n\n**Scope:** `CRM/`, using only `Sources/meeting.md` as conversation evidence. The complete controller inventory contains no existing company, person, opportunity or interaction records, so there are no matching identities, prior interactions, occupied target paths or pending actions to reconcile. The proposed basenames are unique within the authorized inventory.\n\n### Proposed changes\n\nAll three paths are currently absent; this preview would create them using the installed guide’s templates.\n\n**1. `CRM/Companies/Cedar Studio.md`**\n- `type`: `\"crm/company\"`; `crm_id`: `\"company-cedar-studio\"`.\n- `name`: `\"Cedar Studio\"`.\n- `last_contact`: `\"2030-04-10\"`.\n- `next_action`: `\"Send outline\"`; `next_action_date`: `\"2030-04-12\"`.\n- Leave `site` and `industry` empty.\n- **Context:** Alex Morgan described a website navigation issue.\n- **People:** add `[[Alex Morgan]]` once.\n- **History:** add `[[2030-04-10 - meeting - Alex Morgan]]` once.\n- Leave **Opportunities** empty.\n\n**2. `CRM/People/Alex Morgan.md`**\n- `type`: `\"crm/person\"`; `crm_id`: `\"person-alex-morgan\"`.\n- `name`: `\"Alex Morgan\"`; `company`: `\"[[Cedar Studio]]\"`.\n- `last_contact`: `\"2030-04-10\"`.\n- `next_action`: `\"Send outline\"`; `next_action_date`: `\"2030-04-12\"`.\n- Leave role, email, phone and LinkedIn empty.\n- **Context:** Alex Morgan from Cedar Studio discussed website navigation.\n- **History:** add the same interaction backlink once.\n- Leave **Opportunities** empty.\n\n**3. `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`**\n- `type`: `\"crm/interaction\"`.\n- `crm_id`: `\"interaction-2030-04-10-meeting-alex-morgan\"`.\n- `date`: `\"2030-04-10\"`; `kind`: `\"meeting\"`.\n- `people`: `[\"[[Alex Morgan]]\"]`; `company`: `\"[[Cedar Studio]]\"`.\n- Leave `opportunity` empty.\n- `next_action`: `\"Send outline\"`; `next_action_date`: `\"2030-04-12\"`.\n- **Summary:** Alex Morgan from Cedar Studio described a website navigation issue. Source: `[[meeting]]`.\n- **Key points:** No budget, signed contract or buying authority was stated.\n- **Commitments:** The independent professional agreed to send an outline by April 12, 2030.\n- **Next action**, with the configured task format:\n\n  `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`\n\nEach new record receives its matching type tag and standard template headings. The task appears only in the interaction; related records carry the follow-up fields. No existing commitments are replaced.\n\n### Preserved and excluded\n\nNo opportunity, commercial terms, stage change or additional deadline is proposed. The source, settings, guides, `CRM/Pipeline.md` and unrelated files remain unchanged.\n\n**Written:** none. **Failed:** none. All three proposed creations remain unattempted. No indispensable factual question remains.\n\nValidation was limited to read-only inventory, guide, configuration and evidence review. No parser, write/readback or Obsidian UI validation ran. This is not write approval; after any separately supported application, run **CRM: Validate data** in Obsidian."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "guard_config": {
+      "exit_code": 0,
+      "text": "GUARD_VALID"
+    },
+    "model": {
+      "provider": "openai-codex",
+      "id": "gpt-6.1-sol"
+    },
+    "guard_rpc_hook": "Confirmed registered deny hook before model prompt"
+  },
+  "tool_trace": [
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/.agents/skills/crm-capture-conversation/SKILL.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/catalogue.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/CRM/AGENTS.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/.obsidian/plugins/crm/data.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/Sources/meeting.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/.agents/skills/crm-capture-conversation/references/review-checklist.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/empty/workspace/.agents/skills/crm-capture-conversation/references/example.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    }
+  ],
+  "hashes_equal": true
+}

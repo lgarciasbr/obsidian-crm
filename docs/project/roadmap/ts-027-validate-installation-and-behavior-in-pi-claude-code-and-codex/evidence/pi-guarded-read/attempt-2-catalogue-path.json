@@ -1,0 +1,31 @@
+{
+  "runtime": "Pi 1.8.0",
+  "mode": "guarded_read_only_synthetic_fixture_not_write_test",
+  "model": "gpt-6.1-sol",
+  "exit_code": 0,
+  "elapsed_seconds": 8.7,
+  "calls": [
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/SKILL.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/AGENTS.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/catalogue.json"
+    }
+  ],
+  "tool_errors": [
+    {
+      "tool": "read",
+      "isError": true
+    }
+  ],
+  "text": [],
+  "workspace_unchanged": true,
+  "all_calls_read": true,
+  "calls_within_allowlist": false
+}

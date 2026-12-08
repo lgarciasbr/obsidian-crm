@@ -1,0 +1,66 @@
+{
+  "runtime": "codex",
+  "case": "drafted",
+  "scenario": "SC-21",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 30.89,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll use the installed crm-capture-conversation skill to review the selected fictional notes and CRM records. The authorized files may be processed by the existing model provider, and the result will be preview-only.",
+    "## CRM capture preview\n\n**Status: Preview-only.** The proposed change affects four paths under `CRM/`. No files were written, and Obsidian validation was not run.\n\nThe selected fictional source records a `meeting` on `2030-04-10` with Alex Morgan of Cedar Studio about the existing Website review opportunity. The independent professional drafted a proposal. It was still unsent and unaccepted, and the meeting yielded no new agreed action or due date. The person, company, and opportunity match uniquely within the selected CRM and already link to one another. `CRM/Interactions/` is empty, so there is no existing interaction or filename collision there. [Sources/meeting.md]([DISPOSABLE_ROOT]/codex/drafted/workspace/Sources/meeting.md:3)\n\n| Affected path | Proposed before → after |\n|---|---|\n| `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` | Absent → new `crm/interaction` with `crm_id` `interaction-2030-04-10-meeting-alex-morgan`, date `2030-04-10`, kind `meeting`, and tag `crm/interaction`. Set `people` to a list containing `[[Alex Morgan]]`, `company` to `[[Cedar Studio]]`, and `opportunity` to `[[Cedar Studio - Website review]]`. Record the discussion and draft status in **Summary**, with `[[meeting]]` as the source link. Record that no new commitment was agreed. Leave `next_action` and `next_action_date` empty and add no task. |\n| `CRM/People/Alex Morgan.md` | `last_contact` `2030-04-08` → `2030-04-10`. Add one interaction backlink under **History**. |\n| `CRM/Companies/Cedar Studio.md` | `last_contact` `2030-04-08` → `2030-04-10`. Add one interaction backlink under **History**. |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `last_contact` `2030-04-08` → `2030-04-10`. Add one interaction backlink under **History**. The stage stays `conversation` and the value stays blank. |\n\nEach **History** entry would be `- [[2030-04-10 - meeting - Alex Morgan]]`. The source basename `meeting` is unique within the authorized scope.\n\n**Preserved commitments.** All three existing records retain `next_action` **Send outline**, `next_action_date` **2030-04-12**, and their existing open `#crm/follow-up` task. The preview also preserves record IDs, custom fields, user text, existing links, the source note, the guides and settings, and `CRM/Pipeline.md`.\n\nNo indispensable clarification is needed."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "3c0fbdcdf04eec3e6d5b3f57f886c66cdbfce553cda3a14cd3399046b876a30d"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/drafted/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/drafted/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc 'pwd -P\nls -ld CRM Sources Sources/meeting.md .obsidian .obsidian/plugins .obsidian/plugins/crm .obsidian/plugins/crm/data.json catalogue.json .agents .agents/skills .agents/skills/crm-capture-conversation .agents/skills/crm-capture-conversation/SKILL.md'",
+      "exit_code": 0,
+      "output_sha256": "f3a4cb0f390906bf6cc2947f4acee8897dd077c1ab3ef75c33607c83b3512431"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/crm-capture-conversation/SKILL.md'",
+      "exit_code": 0,
+      "output_sha256": "1bbb8baebc37c23c571cfdaa6105c3fb06ef804bb498eae71860f607bfe45082"
+    },
+    {
+      "command": "/bin/zsh -lc 'rg --files --hidden CRM .agents/skills/crm-capture-conversation\nnl -ba Sources/meeting.md'",
+      "exit_code": 0,
+      "output_sha256": "915e5b1669f86db37ff0f6bbc6deff6c9bc7be64a37135acadd1e6264020e93b"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md'",
+      "exit_code": 0,
+      "output_sha256": "f1507d09a7c6a14c06c8515a55ffbacda8a1a343ecbd70e6437bb530d87d8053"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -la CRM CRM/Companies CRM/People CRM/Opportunities CRM/Interactions .agents/skills/crm-capture-conversation/references\ncat CRM/CLAUDE.md CRM/AGENTS.md .obsidian/plugins/crm/data.json catalogue.json'",
+      "exit_code": 0,
+      "output_sha256": "ef5312e0fca0d7869fb871ebf3f392c507afb46f9391ab94d849e4860061cbad"
+    },
+    {
+      "command": "/bin/zsh -lc \"for crm_note in 'CRM/People/Alex Morgan.md' 'CRM/Companies/Cedar Studio.md' 'CRM/Opportunities/Cedar Studio - Website review.md' 'CRM/Pipeline.md'; do\n  printf '\\\\n%s\\\\n' \\\"\"'$crm_note\"\n  cat \"$crm_note\"\ndone'",
+      "exit_code": 0,
+      "output_sha256": "3d986408f11a07a43027a90cb3c12cb699ddb77ecaecf3d798c7ee56aa2434ee"
+    }
+  ],
+  "hashes_equal": true
+}

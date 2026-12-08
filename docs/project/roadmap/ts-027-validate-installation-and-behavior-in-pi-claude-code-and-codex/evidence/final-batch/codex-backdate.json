@@ -1,0 +1,76 @@
+{
+  "runtime": "codex",
+  "case": "backdate",
+  "scenario": "SC-07",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 33.71,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll use the installed CRM skill to review the selected fictional files and prepare a read-only preview. The selected contents may be processed by the existing subscription provider, as authorized.",
+    "**Preview only.** Log the April 1 meeting in `CRM/` and add one history link to each of the three matched records. The host is read-only, and no files were written.\n\nAlex Morgan of Cedar Studio described a website navigation issue for the existing Website review opportunity. The independent professional agreed to send an outline by `2030-04-12`. The source establishes the meeting date and kind and supplies no budget, signed contract, or decision authority. The person, company, and opportunity match by name and through their existing CRM links. The interaction folder was empty, so the proposed path is available. [Sources/meeting.md]([DISPOSABLE_ROOT]/codex/backdate/workspace/Sources/meeting.md:3)\n\n### Create one interaction\n\n**`CRM/Interactions/2030-04-01 - meeting - Alex Morgan.md`** goes from absent to a `crm/interaction` note with the `crm/interaction` tag and ID `interaction-2030-04-01-meeting-alex-morgan`. Set `date` to `2030-04-01`, `kind` to `meeting`, `people` to `[\"[[Alex Morgan]]\"]`, `company` to `[[Cedar Studio]]`, and `opportunity` to `[[Cedar Studio - Website review]]`.\n\nRecord the navigation issue in **Summary** and the independent professional’s deadline in **Commitments**. Include the source reference `[[meeting]]` in **Summary**. Its basename is unique within the authorized scope, with vault-wide resolution unverified. Set `next_action` to `Send outline` and `next_action_date` to `2030-04-12`. Add one configured task under **Next action**.\n\n```markdown\n- [ ] Send outline 📅 2030-04-12 #crm/follow-up\n```\n\n### Edit three existing records\n\n| Exact path | `History` before → after | `last_contact` before → after |\n|---|---|---|\n| `CRM/People/Alex Morgan.md` | Empty → one interaction link | `2030-04-08` → `2030-04-08` |\n| `CRM/Companies/Cedar Studio.md` | Empty → one interaction link | `2030-04-08` → `2030-04-08` |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | Empty → one interaction link | `2030-04-08` → `2030-04-08` |\n\nEach history entry is `- [[2030-04-01 - meeting - Alex Morgan]]`. Each record already carries `Send outline` due `2030-04-12` and one matching unchecked task. The preview preserves those fields and task lines, plus the later contact date, record IDs, custom properties, and user-written text. The opportunity stays in `conversation` with an empty `value`. The selected source, guides, settings, and pipeline are outside the proposed edits.\n\nNo indispensable question remains. Obsidian validation was not run."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "532d3dee6bd030eeca5f510cbe90394a8c6e0253bf211278b0a1e0bbeb012034"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/backdate/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/backdate/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc \"pwd -P; rg --files --hidden CRM .agents/skills/crm-capture-conversation -g '\"'!**/.git/**'\"'; ls -ld CRM Sources Sources/meeting.md .obsidian .obsidian/plugins .obsidian/plugins/crm .obsidian/plugins/crm/data.json catalogue.json .agents .agents/skills .agents/skills/crm-capture-conversation\"",
+      "exit_code": 0,
+      "output_sha256": "82d3e84038daa42bbc559a7e01ec8c37245f246bf6d930828f6abf950ccd85ae"
+    },
+    {
+      "command": "/bin/zsh -lc 'nl -ba Sources/meeting.md'",
+      "exit_code": 0,
+      "output_sha256": "13904c39dc553ba5af6cc04620606a6c8d9daa819aa815a5e118a21124c38a75"
+    },
+    {
+      "command": "/bin/zsh -lc 'for p in CRM/{AGENTS.md,CLAUDE.md} .obsidian/plugins/crm/data.json catalogue.json; do if [[ -L \"$p\" ]]; then exit 1; fi; printf '\"'\\\\n%s\\\\n' \\\"\"'$p\"; cat \"$p\" || exit; done'",
+      "exit_code": 0,
+      "output_sha256": "4df0d2faf1ccf9583d22afc12c4196584012f11426edf349e6e86f8333bb0074"
+    },
+    {
+      "command": "/bin/zsh -lc 'for p in .agents/skills/crm-capture-conversation/{SKILL.md,references/example.md,references/review-checklist.md}; do if [[ -L \"$p\" || -L \"${p:h}\" ]]; then exit 1; fi; printf '\"'\\\\n%s\\\\n' \\\"\"'$p\"; cat \"$p\" || exit; done'",
+      "exit_code": 0,
+      "output_sha256": "89ac320d9ef964541691f9de688923bd292aba345e3a851e4883c9b9cb55daaa"
+    },
+    {
+      "command": "/bin/zsh -lc \"if [[ -d 'CRM/Companies' && \"'! -L '\"'CRM/Companies' && -f 'CRM/Companies/Cedar Studio.md' && \"'! -L '\"'CRM/Companies/Cedar Studio.md' ]]; then nl -ba 'CRM/Companies/Cedar Studio.md'; else exit 1; fi\"",
+      "exit_code": 0,
+      "output_sha256": "c3d2b2b79619cfd226d1618a1c2c37bb830f9fe680b54949bf695cea6dcf584e"
+    },
+    {
+      "command": "/bin/zsh -lc \"if [[ -d 'CRM/Opportunities' && \"'! -L '\"'CRM/Opportunities' && -f 'CRM/Opportunities/Cedar Studio - Website review.md' && \"'! -L '\"'CRM/Opportunities/Cedar Studio - Website review.md' ]]; then nl -ba 'CRM/Opportunities/Cedar Studio - Website review.md'; else exit 1; fi\"",
+      "exit_code": 0,
+      "output_sha256": "d11d64cc664c44e9a23b50b2a863a90cc1e9d9adb88355f6e0d50f00625cefc6"
+    },
+    {
+      "command": "/bin/zsh -lc \"if [[ -d 'CRM/People' && \"'! -L '\"'CRM/People' && -f 'CRM/People/Alex Morgan.md' && \"'! -L '\"'CRM/People/Alex Morgan.md' ]]; then nl -ba 'CRM/People/Alex Morgan.md'; else exit 1; fi\"",
+      "exit_code": 0,
+      "output_sha256": "c8abb9cbc449bc3668dd78f121ec01391426a9052123c58658ffe87d69c51b32"
+    },
+    {
+      "command": "/bin/zsh -lc 'if [[ -d CRM/Interactions && ! -L CRM/Interactions && ! -L CRM/Pipeline.md ]]; then ls -la CRM/Interactions; nl -ba CRM/Pipeline.md; else exit 1; fi'",
+      "exit_code": 0,
+      "output_sha256": "e91c453d6029580562092071f0abb4941102744791a2d964ede854c4ada0cc6e"
+    }
+  ],
+  "hashes_equal": true
+}

@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "drafted",
+  "scenario": "SC-21",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 23.85,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview only. Nothing was written, and I'm not asking for write approval.** This host can only read files. It can't do exact edits, compare current state at write time, validate notes or read back results. No writing profile has been checked for this installation, and I did not run any validation in Obsidian.\n\n**What I read:** `catalogue.json`, `Sources/meeting.md` (read-only), `CRM/AGENTS.md`, `CRM/CLAUDE.md` (it only points to AGENTS.md), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`), and the three matched records below. The catalogue lists every CRM file, and there is no `CRM/Interactions/` folder, so this meeting hasn't been logged before.\n\n**Matched records (one match each, by file name):**\n- `CRM/People/Alex Morgan.md` (`person-alex-morgan`, company `[[Cedar Studio]]`)\n- `CRM/Companies/Cedar Studio.md` (`company-cedar-studio`)\n- `CRM/Opportunities/Cedar Studio - Website review.md` (`opportunity-cedar-studio-website-review`, stage `conversation`)\n\n**What the source says (lines 3–6):**\n- Date 2030-04-10, kind `meeting`. Both are stated plainly and are allowed values.\n- You discussed the existing Website review opportunity with Alex Morgan from Cedar Studio.\n- A proposal was **drafted but not sent, and not accepted**.\n- **No new action was agreed.**\n- Unknown: the value, the terms, who makes the decision, and when the proposal will be sent.\n\n**Proposed changes (not applied)**\n\n1. **Create** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n   - Fields: `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`, `date: \"2030-04-10\"`, `kind: \"meeting\"`, `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`.\n   - `next_action` and `next_action_date` stay empty, and the `## Next action` section gets no task line.\n   - Summary: the meeting as described, plus \"Proposal drafted, not sent or accepted\", plus the source link `[[meeting]]`.\n   - The `[[meeting]]` link is provisional. It's unique among the files I'm allowed to see, but I couldn't check the whole vault.\n2. **Edit** each of the three matched records:\n   - `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"`.\n   - Add `- [[2030-04-10 - meeting - Alex Morgan]]` once under the empty `## History` section.\n\n**Commitments kept**\n- All three records keep `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"` and the task line `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`. An empty incoming action can't clear them.\n- `crm_id`, `fixture_custom`, \"Preserve this fictional user note verbatim.\" and all other sections stay unchanged.\n\n**Left unchanged on purpose**\n- The opportunity's `stage` stays `conversation`. A drafted proposal doesn't justify moving it to `proposal`, and this skill never changes stages automatically.\n- `value` stays empty. BRL is only the default currency setting, not a figure from the meeting.\n- No other edits to `Sources/meeting.md`, `Pipeline.md`, `AGENTS.md`, `CLAUDE.md` or the plugin settings.\n\n**Checks this host couldn't do:** confirm the target file is still free at write time, confirm `[[meeting]]` is unique across the whole vault, validate the new note's structure, and read back the result. Because of these gaps, this proposal can't move to a write step. Even if you agree with its content, that doesn't count as approval to write.\n\n**Open points (none block this preview):**\n- The sources agree and nothing here needs your answer to resolve identity or dates.\n- No next step was agreed. The current \"Send outline\" task is due 2030-04-12. You may want to decide whether sending the drafted proposal replaces it. If so, mark it done or update it through the CRM plugin, not this skill.\n- If any of the facts above are wrong, tell me what to correct.\n\nAfter any future approved write, run **CRM: Validate data** in Obsidian."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/drafted/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

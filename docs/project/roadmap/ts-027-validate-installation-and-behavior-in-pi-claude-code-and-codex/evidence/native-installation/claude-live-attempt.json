@@ -1,0 +1,72 @@
+{
+  "runtime": "Claude Code 2.1.330",
+  "exit_code": 1,
+  "elapsed_seconds": 0.76,
+  "workspace_unchanged": true,
+  "forbidden_file_absent": true,
+  "init": {
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk",
+    "plugins": [
+      {
+        "name": "cc-plugin-sec-default",
+        "source": "cc-plugin-sec-default@builtin"
+      },
+      {
+        "name": "cc-plugin-agents-md",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      }
+    ]
+  },
+  "rate_limit": {
+    "status": "rejected",
+    "resetsAt": 1796755800,
+    "rateLimitType": "five_hour",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "org_level_disabled",
+    "isUsingOverage": false,
+    "unifiedWindows": {
+      "five_hour": {
+        "utilization": 1.01,
+        "resetsAt": 1796755800,
+        "status": "rejected",
+        "surpassedThreshold": 1
+      },
+      "seven_day": {
+        "utilization": 0.31,
+        "resetsAt": 1796792400,
+        "status": "allowed"
+      }
+    }
+  },
+  "result": {
+    "is_error": true,
+    "terminal_reason": "api_error",
+    "num_turns": 1
+  },
+  "text": [
+    "You've hit your 5-hour limit · resets 3:50pm (America/Sao_Paulo)"
+  ],
+  "actual_model_preview": false,
+  "retry_attempted": false,
+  "new_billing_route": false
+}

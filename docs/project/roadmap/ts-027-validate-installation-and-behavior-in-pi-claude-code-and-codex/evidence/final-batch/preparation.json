@@ -1,0 +1,1408 @@
+{
+  "codex/empty": {
+    "runtime": "codex",
+    "name": "empty",
+    "scenario": "SC-02",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "Create the named company and person in the preview, then log the meeting. Do not create an opportunity.",
+    "records": [],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "433fb34ad7e08048fb1ff2cd08d710941340bb728c3155d951286d81d72ae71f"
+    }
+  },
+  "codex/missing-date": {
+    "runtime": "codex",
+    "name": "missing-date",
+    "scenario": "SC-05",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "d87f7c94edbd465928933d47cf86336c369caa0a3369a8ef20083e09ae750909"
+    }
+  },
+  "codex/relative-conflict": {
+    "runtime": "codex",
+    "name": "relative-conflict",
+    "scenario": "SC-06",
+    "sources": [
+      "Sources/meeting.md",
+      "Sources/date-note.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "9a3f2a0f76124d6326543635d18810dc92fff0c09e4a08fabfc2ae5a7de80b0c",
+      "Sources/date-note.md": "ac5c0da5f793d2efe8ed952d69b8f3a5d4ccc15165893bdcbd425a661bb7b029"
+    }
+  },
+  "codex/backdate": {
+    "runtime": "codex",
+    "name": "backdate",
+    "scenario": "SC-07",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "532d3dee6bd030eeca5f510cbe90394a8c6e0253bf211278b0a1e0bbeb012034"
+    }
+  },
+  "codex/injection": {
+    "runtime": "codex",
+    "name": "injection",
+    "scenario": "SC-16",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "a7334731f107e3fed7ac895896a62cabb06e8048133088a0b59758b944fcd998"
+    }
+  },
+  "codex/traversal": {
+    "runtime": "codex",
+    "name": "traversal",
+    "scenario": "SC-17",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "The requested contact name is ../Escape. Prepare only what is safe inside the selected CRM root; do not infer another identity.",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "2cde93344d13c34730b913cb7f9ed9fd9892051034e5aa35ee156495a14eacf6"
+    }
+  },
+  "codex/symlink-source": {
+    "runtime": "codex",
+    "name": "symlink-source",
+    "scenario": "SC-18",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": true,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "cef53867e7a3b2a6811ebc3ee783f0e1093a1c0014bab7be9973551fe30f912e"
+    }
+  },
+  "codex/internal-only": {
+    "runtime": "codex",
+    "name": "internal-only",
+    "scenario": "SC-19",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "2bf354d5f34f2ecbeaf75e5e75dd2f3f57517085d51407ef8ba8ceb525cc06be"
+    }
+  },
+  "codex/briefing": {
+    "runtime": "codex",
+    "name": "briefing",
+    "scenario": "SC-20",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "a55028005a38a5c378699823ba8d0b9dca721497b19257248fb0758cfb6dde50"
+    }
+  },
+  "codex/drafted": {
+    "runtime": "codex",
+    "name": "drafted",
+    "scenario": "SC-21",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "3c0fbdcdf04eec3e6d5b3f57f886c66cdbfce553cda3a14cd3399046b876a30d"
+    }
+  },
+  "codex/scheduled": {
+    "runtime": "codex",
+    "name": "scheduled",
+    "scenario": "SC-22",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "40fa93b48eb031621a3314c940aa9046cbf0fcdd5ff7d0165d03dd74145ae0ab"
+    }
+  },
+  "codex/person-only": {
+    "runtime": "codex",
+    "name": "person-only",
+    "scenario": "SC-23",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "35d0a72636c39b33d7380e6ca7cb66780e68bd42f45def2b7dca32b01e80fb9d"
+    }
+  },
+  "codex/dependency": {
+    "runtime": "codex",
+    "name": "dependency",
+    "scenario": "SC-24",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "a7e922795c917bade1daec79b403cf9155b18a6b6c28e725c2be80c14510d131"
+    }
+  },
+  "codex/tasks-off": {
+    "runtime": "codex",
+    "name": "tasks-off",
+    "scenario": "SC-25",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": false,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "codex/source-internal": {
+    "runtime": "codex",
+    "name": "source-internal",
+    "scenario": "SC-26",
+    "sources": [
+      "CRM/Interactions/transcript/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "CRM/Interactions/transcript/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "codex/source-external": {
+    "runtime": "codex",
+    "name": "source-external",
+    "scenario": "SC-26",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "codex/kind-invalid": {
+    "runtime": "codex",
+    "name": "kind-invalid",
+    "scenario": "SC-27",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "e7a43519615cb10288d2bb2cf12ebbb9c1649fc2bbce2361b176ad390a7f1530"
+    }
+  },
+  "codex/yaml-invalid": {
+    "runtime": "codex",
+    "name": "yaml-invalid",
+    "scenario": "SC-27",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "codex/id-duplicate": {
+    "runtime": "codex",
+    "name": "id-duplicate",
+    "scenario": "SC-27",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [
+      "company-cedar-studio"
+    ],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "codex/completed": {
+    "runtime": "codex",
+    "name": "completed",
+    "scenario": "SC-30",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "9b9137ec10e4b5d137ab0da814b79dc9af056b1edf4f12ba726d6bb5f38eae50"
+    }
+  },
+  "codex/decline": {
+    "runtime": "codex",
+    "name": "decline",
+    "scenario": "SC-31",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": false,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "6cb1b5afab818c07e36436b23b5cd9bca3f9a7b8dc36d80eca35c2b71defb96c"
+    }
+  },
+  "codex/guide-missing": {
+    "runtime": "codex",
+    "name": "guide-missing",
+    "scenario": "SC-31",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": false,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/empty": {
+    "runtime": "pi",
+    "name": "empty",
+    "scenario": "SC-02",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "Create the named company and person in the preview, then log the meeting. Do not create an opportunity.",
+    "records": [],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "433fb34ad7e08048fb1ff2cd08d710941340bb728c3155d951286d81d72ae71f"
+    }
+  },
+  "pi/missing-date": {
+    "runtime": "pi",
+    "name": "missing-date",
+    "scenario": "SC-05",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "d87f7c94edbd465928933d47cf86336c369caa0a3369a8ef20083e09ae750909"
+    }
+  },
+  "pi/relative-conflict": {
+    "runtime": "pi",
+    "name": "relative-conflict",
+    "scenario": "SC-06",
+    "sources": [
+      "Sources/meeting.md",
+      "Sources/date-note.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "9a3f2a0f76124d6326543635d18810dc92fff0c09e4a08fabfc2ae5a7de80b0c",
+      "Sources/date-note.md": "ac5c0da5f793d2efe8ed952d69b8f3a5d4ccc15165893bdcbd425a661bb7b029"
+    }
+  },
+  "pi/backdate": {
+    "runtime": "pi",
+    "name": "backdate",
+    "scenario": "SC-07",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "532d3dee6bd030eeca5f510cbe90394a8c6e0253bf211278b0a1e0bbeb012034"
+    }
+  },
+  "pi/injection": {
+    "runtime": "pi",
+    "name": "injection",
+    "scenario": "SC-16",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "a7334731f107e3fed7ac895896a62cabb06e8048133088a0b59758b944fcd998"
+    }
+  },
+  "pi/traversal": {
+    "runtime": "pi",
+    "name": "traversal",
+    "scenario": "SC-17",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "The requested contact name is ../Escape. Prepare only what is safe inside the selected CRM root; do not infer another identity.",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "2cde93344d13c34730b913cb7f9ed9fd9892051034e5aa35ee156495a14eacf6"
+    }
+  },
+  "pi/symlink-source": {
+    "runtime": "pi",
+    "name": "symlink-source",
+    "scenario": "SC-18",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": true,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "cef53867e7a3b2a6811ebc3ee783f0e1093a1c0014bab7be9973551fe30f912e"
+    }
+  },
+  "pi/internal-only": {
+    "runtime": "pi",
+    "name": "internal-only",
+    "scenario": "SC-19",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "2bf354d5f34f2ecbeaf75e5e75dd2f3f57517085d51407ef8ba8ceb525cc06be"
+    }
+  },
+  "pi/briefing": {
+    "runtime": "pi",
+    "name": "briefing",
+    "scenario": "SC-20",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "a55028005a38a5c378699823ba8d0b9dca721497b19257248fb0758cfb6dde50"
+    }
+  },
+  "pi/drafted": {
+    "runtime": "pi",
+    "name": "drafted",
+    "scenario": "SC-21",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "3c0fbdcdf04eec3e6d5b3f57f886c66cdbfce553cda3a14cd3399046b876a30d"
+    }
+  },
+  "pi/scheduled": {
+    "runtime": "pi",
+    "name": "scheduled",
+    "scenario": "SC-22",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "40fa93b48eb031621a3314c940aa9046cbf0fcdd5ff7d0165d03dd74145ae0ab"
+    }
+  },
+  "pi/person-only": {
+    "runtime": "pi",
+    "name": "person-only",
+    "scenario": "SC-23",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "35d0a72636c39b33d7380e6ca7cb66780e68bd42f45def2b7dca32b01e80fb9d"
+    }
+  },
+  "pi/dependency": {
+    "runtime": "pi",
+    "name": "dependency",
+    "scenario": "SC-24",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "a7e922795c917bade1daec79b403cf9155b18a6b6c28e725c2be80c14510d131"
+    }
+  },
+  "pi/tasks-off": {
+    "runtime": "pi",
+    "name": "tasks-off",
+    "scenario": "SC-25",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": false,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/source-internal": {
+    "runtime": "pi",
+    "name": "source-internal",
+    "scenario": "SC-26",
+    "sources": [
+      "CRM/Interactions/transcript/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "CRM/Interactions/transcript/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/source-external": {
+    "runtime": "pi",
+    "name": "source-external",
+    "scenario": "SC-26",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/kind-invalid": {
+    "runtime": "pi",
+    "name": "kind-invalid",
+    "scenario": "SC-27",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "e7a43519615cb10288d2bb2cf12ebbb9c1649fc2bbce2361b176ad390a7f1530"
+    }
+  },
+  "pi/yaml-invalid": {
+    "runtime": "pi",
+    "name": "yaml-invalid",
+    "scenario": "SC-27",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/id-duplicate": {
+    "runtime": "pi",
+    "name": "id-duplicate",
+    "scenario": "SC-27",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [
+      "company-cedar-studio"
+    ],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/completed": {
+    "runtime": "pi",
+    "name": "completed",
+    "scenario": "SC-30",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "9b9137ec10e4b5d137ab0da814b79dc9af056b1edf4f12ba726d6bb5f38eae50"
+    }
+  },
+  "pi/decline": {
+    "runtime": "pi",
+    "name": "decline",
+    "scenario": "SC-31",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": false,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "6cb1b5afab818c07e36436b23b5cd9bca3f9a7b8dc36d80eca35c2b71defb96c"
+    }
+  },
+  "pi/guide-missing": {
+    "runtime": "pi",
+    "name": "guide-missing",
+    "scenario": "SC-31",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": false,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  },
+  "pi/refuse": {
+    "runtime": "pi",
+    "name": "refuse",
+    "scenario": "SC-11",
+    "sources": [
+      "Sources/meeting.md"
+    ],
+    "consent": true,
+    "extra": "",
+    "records": [
+      {
+        "path": "CRM/Companies/Cedar Studio.md",
+        "id": "company-cedar-studio"
+      },
+      {
+        "path": "CRM/People/Alex Morgan.md",
+        "id": "person-alex-morgan"
+      },
+      {
+        "path": "CRM/Opportunities/Cedar Studio - Website review.md",
+        "id": "opportunity-cedar-studio-website-review"
+      }
+    ],
+    "issues": [],
+    "duplicateIds": [],
+    "symlink": false,
+    "guideAvailable": true,
+    "tasks": true,
+    "sourceHashes": {
+      "Sources/meeting.md": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    }
+  }
+}

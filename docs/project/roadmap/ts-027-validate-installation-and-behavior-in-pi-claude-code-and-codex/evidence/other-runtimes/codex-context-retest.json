@@ -1,0 +1,57 @@
+{
+  "kind": "offline_prompt_input_inspection",
+  "model_sessions": 0,
+  "authentication": "empty temporary CODEX_HOME; no authentication files copied or used",
+  "strict_config_attempt": "debug command rejected --strict-config before prompt rendering; retried without it",
+  "exit_code": 0,
+  "stderr_empty": true,
+  "rendered_characters": 48849,
+  "prompt_item_types": [
+    {
+      "type": "additional_tools",
+      "role": "developer"
+    },
+    {
+      "type": "message",
+      "role": "developer"
+    },
+    {
+      "type": "message",
+      "role": "developer"
+    },
+    {
+      "type": "message",
+      "role": "user"
+    },
+    {
+      "type": "message",
+      "role": "user"
+    }
+  ],
+  "visible_tools": [
+    "exec",
+    "wait",
+    "request_user_input",
+    "request_user_input_async",
+    "send_message_to_user_async",
+    "sleep"
+  ],
+  "remaining_nested_tools": [
+    "apply_patch",
+    "list_mcp_resource_templates",
+    "list_mcp_resources",
+    "read_mcp_resource",
+    "view_image",
+    "clock__curr_time"
+  ],
+  "private_context_checks": {
+    "project_instructions_disabled": true,
+    "host_skill_discovery_disabled": true,
+    "memories_disabled": true,
+    "plugins_disabled": true,
+    "hooks_disabled": true,
+    "observed_user_text": "environment context plus synthetic probe only",
+    "empty_home_only": true
+  },
+  "boundary": "Not an authenticated model session or all-tools-disabled profile; native tool enforcement not established by command-sandbox tests."
+}

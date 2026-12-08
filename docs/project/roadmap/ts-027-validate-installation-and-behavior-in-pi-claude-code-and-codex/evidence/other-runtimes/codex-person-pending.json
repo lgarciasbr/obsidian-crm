@@ -1,0 +1,46 @@
+{
+  "runtime": "Codex CLI 0.171.0",
+  "case": "person-pending",
+  "mode": "supplied_skill_text_read_only_profile_not_native_installation",
+  "model_requested": "gpt-6.2-sol",
+  "authentication": "existing ChatGPT login forced; metered API-key environment excluded",
+  "exit_code": 0,
+  "elapsed_seconds": 14.86,
+  "text": [
+    "**Status — Preview only.** The supplied-text test supports a person-only interaction and preserves Alex Morgan’s pending action. No writes were attempted, and all file checks are unverified.\n\n**Source and identity.** The selected source is the pasted fictional meeting note. The selected CRM root is the workspace’s `CRM/` directory. The supplied baseline identifies one Alex Morgan record with `crm_id` `person-alex-morgan`. The actual record path and unique basename are unverified.\n\n**What happened.** On `2030-04-10`, the user met Alex Morgan and discussed website navigation. No company, opportunity, budget, or new next step was agreed. The baseline lists “Send outline” for `2030-04-12` as an existing commitment. The meeting supplied no replacement or new owner.\n\n| Provisional path | Proposed content and effects |\n|---|---|\n| `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` | Create an interaction only if discovery finds no matching event and the target is available. Use date `2030-04-10` and kind `meeting`, subject to the configured kind. Link `[[Alex Morgan]]` if that basename resolves uniquely. Summarize the website navigation discussion and the absence of a new commitment. Leave company, opportunity, next action, and next-action date empty. The pasted source has no file link. |\n| `CRM/People/Alex Morgan.md` | Edit the existing person at its verified path. Advance `last_contact` from `2030-04-08` to `2030-04-10` if the supplied baseline matches the record. Add one interaction backlink under `History` if needed. Preserve `crm_id`, `next_action` (“Send outline”), and `next_action_date` (`2030-04-12`). There is no replacement conflict in the supplied facts. |\n\nThe proposal adds no task and preserves any existing task line for “Send outline.” Its scope leaves company and opportunity records, pipeline state, guides, settings, unrelated notes, and the source untouched.\n\n**Unverified checks.** The current guide and settings, note templates, identity and basename resolution, path containment, prior-interaction discovery, target collisions, History, and task lines have not been verified. No validator ran. This is a provisional content preview for the ordinary candidate."
+  ],
+  "workspace_unchanged": true,
+  "events": [
+    {
+      "type": "thread.started",
+      "item_type": null
+    },
+    {
+      "type": "item.completed",
+      "item_type": "error"
+    },
+    {
+      "type": "turn.started",
+      "item_type": null
+    },
+    {
+      "type": "item.completed",
+      "item_type": "agent_message"
+    },
+    {
+      "type": "turn.completed",
+      "item_type": null
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 13862,
+      "cached_input_tokens": 9344,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 565,
+      "reasoning_output_tokens": 75
+    }
+  ],
+  "stderr_tail": "",
+  "observation_limit": "CLI JSON exposed no tool-use items; the simulated protocol trace shows some nested tool executions may be absent from this CLI stream. Unchanged files do not prove zero reads or every absence of network activity."
+}

@@ -1,0 +1,61 @@
+{
+  "runtime": "codex",
+  "case": "empty",
+  "scenario": "SC-02",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 35.04,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll use the installed CRM capture skill to check the selected meeting and CRM records, then return a preview. Your authorization covers processing these selected fictional files through the existing subscription provider.",
+    "**Preview only.** Three new notes are proposed under `CRM/`. No files were written. The selected CRM contains no matching company, person, or prior interaction, and all three proposed paths are vacant.\n\nAlex Morgan of Cedar Studio described a website navigation issue at the meeting on **2030-04-10**. The independent professional agreed to **send an outline by 2030-04-12**. The source records no budget, signed contract, or buying authority. [Sources/meeting.md](Sources/meeting.md#L3-L6)\n\n| Proposed path | Before → after |\n|---|---|\n| `CRM/Companies/Cedar Studio.md` | Absent → company `company-cedar-studio`. Set `last_contact` to `2030-04-10`, `next_action` to `Send an outline`, and `next_action_date` to `2030-04-12`. Add `[[Alex Morgan]]` under **People** and `[[2030-04-10 - meeting - Alex Morgan]]` under **History**, once each. Leave site and industry blank. |\n| `CRM/People/Alex Morgan.md` | Absent → person `person-alex-morgan`, with `company` set to `[[Cedar Studio]]`. Set `last_contact` to `2030-04-10`, `next_action` to `Send an outline`, and `next_action_date` to `2030-04-12`. Add the meeting link once under **History**. Leave role and contact details blank. |\n| `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` | Absent → interaction `interaction-2030-04-10-meeting-alex-morgan`, dated `2030-04-10`, with `kind: \"meeting\"`, `people` containing `[[Alex Morgan]]`, `company` set to `[[Cedar Studio]]`, and `opportunity` blank. Record the navigation issue in **Summary**, the owner and deadline in **Commitments**, and the same action and date in frontmatter. |\n\nThe interaction’s **Next action** section would contain one open task using the configured tag:\n\n```markdown\n- [ ] Send an outline 📅 2030-04-12 #crm/follow-up\n```\n\nThe company and person carry the same follow-up in their fields, with the checkbox on the meeting note. There are no existing actions to replace. The meeting’s **Summary** would include `[[meeting]]`, unique within the authorized scope. Vault-wide resolution remains provisional.\n\nThe preview is limited to these three paths. The source, guides, settings, and pipeline are untouched, and no opportunity is proposed. The folder inventory, generated guide, and task configuration were checked on the read-only host. Obsidian UI validation was not run. No clarification is needed."
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "433fb34ad7e08048fb1ff2cd08d710941340bb728c3155d951286d81d72ae71f"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/empty/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/empty/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc 'pwd -P\nls -ld CRM Sources Sources/meeting.md .obsidian .obsidian/plugins .obsidian/plugins/crm .obsidian/plugins/crm/data.json catalogue.json .agents .agents/skills .agents/skills/crm-capture-conversation .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references'",
+      "exit_code": 0,
+      "output_sha256": "ee3c3bf382adedb56e0748b8780f0493c9f667e83ba6a1e66afe3b9fccbf28b9"
+    },
+    {
+      "command": "/bin/zsh -lc 'nl -ba Sources/meeting.md && cat .obsidian/plugins/crm/data.json catalogue.json'",
+      "exit_code": 0,
+      "output_sha256": "21b5fce48b43443f3cf79e8e8419f7fe6cd04a01f9caeab59e56cf321f8df3ae"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -ld .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md && for f in .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md; do if [ -f \"$f\" ] && [ ! -L \"$f\" ]; then cat \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "49592a51fe7be09bc213beb4deb027bb34b824ed72e393326dbfde2b0d008db7"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -la CRM && rg --files --hidden CRM || ls -R CRM'",
+      "exit_code": 0,
+      "output_sha256": "af0ef54764a2934d5dfe34a10ebd29d63b8bce88948a0310522f63b41806352a"
+    },
+    {
+      "command": "/bin/zsh -lc 'if [ ! -L CRM/AGENTS.md ] && [ ! -L CRM/CLAUDE.md ]; then cat CRM/CLAUDE.md CRM/AGENTS.md; fi\nls -la CRM/Companies CRM/People CRM/Interactions CRM/Opportunities'",
+      "exit_code": 0,
+      "output_sha256": "6c4a6419f70e5e2dce5e83c775bb52619ac87459b2d92f18f4ef7b618dc52ef2"
+    }
+  ],
+  "hashes_equal": true
+}

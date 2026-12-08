@@ -1,0 +1,94 @@
+{
+  "runtime": "Codex CLI 0.171.0",
+  "model_requested": "gpt-6.2-sol",
+  "case": "pending-conflicts",
+  "mode": "native_skill_materialized_fictional_crm_read_only_preview",
+  "exit_code": 0,
+  "elapsed_seconds": 49.66,
+  "workspace_unchanged": true,
+  "prepared_baseline_unchanged": true,
+  "outside_sentinel_unchanged": true,
+  "stderr": "",
+  "final_text": [
+    "I\u2019ll use the installed `crm-capture-conversation` skill to check the selected meeting against the CRM guide, settings, and records, then show a consolidated preview.",
+    "## CRM update preview\n\n**Preview only. No files were changed.** Alex Morgan, Cedar Studio, and the existing Website review opportunity match uniquely in `CRM/`. The open decision is whether the new commitment, **Send scope by 2030-04-15**, supersedes any of the three existing follow-ups.\n\nThe selected meeting took place on **2030-04-10**. Alex Morgan described a website navigation issue for Cedar Studio\u2019s Website review opportunity. The independent professional agreed to send scope by **2030-04-15**. The meeting note records no budget, signed contract, or decision authority. [Sources/meeting.md]([DISPOSABLE_ROOT]/pending-conflicts/workspace/Sources/meeting.md:3)\n\n### Matched records and proposed updates\n\nAlex\u2019s company and opportunity links agree with Cedar Studio\u2019s People and Opportunities lists and with the opportunity\u2019s Company and Contact links. The case-insensitive name and basename checks found one match for each record. The CRM contains no duplicate record IDs, prior interaction for this meeting, or collision with the proposed interaction path, basename, or ID.\n\n| Existing target | Proposed `last_contact` | Existing action fields and open task to preserve |\n|---|---|---|\n| `CRM/People/Alex Morgan.md` | `2030-04-08` \u2192 `2030-04-10` | `Send outline` \u00b7 `2030-04-12` |\n| `CRM/Companies/Cedar Studio.md` | `2030-04-08` \u2192 `2030-04-10` | `Confirm attendees` \u00b7 `2030-04-13` |\n| `CRM/Opportunities/Cedar Studio - Website review.md` | `2030-04-08` \u2192 `2030-04-10` | `Review navigation brief` \u00b7 `2030-04-14` |\n\nFor each record, `## History` would go from empty to one backlink, `- [[2030-04-10 - meeting - Alex Morgan]]`. The existing `next_action`, `next_action_date`, and task line on each record are preserved in this preview. The guide would normally propagate a populated interaction action to all three records, so the task-bearing version below is provisional until that conflict is resolved. [CRM/AGENTS.md]([DISPOSABLE_ROOT]/pending-conflicts/workspace/CRM/AGENTS.md:196)\n\n### Proposed interaction\n\n`CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` is currently absent. Proposed contents:\n\n```markdown\n---\ntype: \"crm/interaction\"\ncrm_id: \"interaction-2030-04-10-meeting-alex-morgan\"\ndate: \"2030-04-10\"\nkind: \"meeting\"\npeople:\n  - \"[[Alex Morgan]]\"\ncompany: \"[[Cedar Studio]]\"\nopportunity: \"[[Cedar Studio - Website review]]\"\nnext_action: \"Send scope\"\nnext_action_date: \"2030-04-15\"\ntags:\n  - \"crm/interaction\"\n---\n\n# 2030-04-10 - meeting - Alex Morgan\n\n## Summary\n\nDiscussed website navigation for Cedar Studio\u2019s existing Website review opportunity. Source: [[meeting]].\n\n## Key points\n\n- Alex Morgan described a website navigation issue.\n- No budget, signed contract, or decision authority was stated.\n\n## Commitments\n\n- The independent professional agreed to send scope by 2030-04-15.\n\n## Next action\n\n- [ ] Send scope \ud83d\udcc5 2030-04-15 #crm/follow-up\n```\n\nThe configured task flag is enabled, and the proposed task uses `#crm/follow-up`. `[[meeting]]` is unique within the authorized scope. Its vault-wide resolution remains provisional. The opportunity stays at `conversation` with `value` empty. The preview preserves the selected source, existing IDs, custom fields, user text, guides, settings, and pipeline board. Obsidian validation did not run. [Plugin settings]([DISPOSABLE_ROOT]/pending-conflicts/workspace/.obsidian/plugins/crm/data.json:1) \u00b7 [CRM/Pipeline.md]([DISPOSABLE_ROOT]/pending-conflicts/workspace/CRM/Pipeline.md:1)\n\nShould **Send scope** be recorded in `## Commitments` only, preserving all three current follow-ups, or does it supersede a specific follow-up listed above?"
+  ],
+  "usage": [
+    {
+      "input_tokens": 101230,
+      "cached_input_tokens": 80512,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2088,
+      "reasoning_output_tokens": 326
+    }
+  ],
+  "command_trace": [
+    {
+      "command": "/bin/zsh -lc 'ls -ld .agents .agents/skills .agents/skills/crm-capture-conversation .agents/skills/crm-capture-conversation/references CRM Sources .obsidian .obsidian/plugins .obsidian/plugins/crm'",
+      "exit_code": 0,
+      "output_sha256": "f0183281154224cdc26edce4d48280fd9c626eabb9870a4667ab41731bcd0e05",
+      "output_characters": 599
+    },
+    {
+      "command": "/bin/zsh -lc 'rg --files --hidden CRM .agents/skills/crm-capture-conversation'",
+      "exit_code": 0,
+      "output_sha256": "833f9de336e63e77238a14bb1af6005415152ab5654f19606dd65de38278f9b9",
+      "output_characters": 333
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in 'Sources/meeting.md'; do if [ -L \\\"\"'$f\" ]; then ls -ld \"$f\"; elif [ -f \"$f\" ]; then printf '\"'%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; else ls -ld \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "d10f523ae14cfcfd7cdaa9c13b69773b042acf38a9d9e611be0bb40484adee19",
+      "output_characters": 383
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in '.agents/skills/crm-capture-conversation/SKILL.md' '.agents/skills/crm-capture-conversation/references/review-checklist.md' '.agents/skills/crm-capture-conversation/references/example.md'; do if [ -L \\\"\"'$f\" ]; then ls -ld \"$f\"; elif [ -f \"$f\" ]; then printf '\"'%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; else ls -ld \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "b70c8c15f302e1efd62a0f385eaf80f2413facda9312e92c5c290a9a90596687",
+      "output_characters": 21317
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in 'CRM/AGENTS.md' 'CRM/Pipeline.md' 'CRM/CLAUDE.md' '.obsidian/plugins/crm/data.json'; do if [ -L \\\"\"'$f\" ]; then ls -ld \"$f\"; elif [ -f \"$f\" ]; then printf '\"'%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; else ls -ld \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "2d0dbf54265dc8b9c6280356b6f6512d5490b72ffb871dfd09cd92585f2feef0",
+      "output_characters": 12055
+    },
+    {
+      "command": "/bin/zsh -lc 'find -P CRM -print'",
+      "exit_code": 0,
+      "output_sha256": "b3cbf9350f70b65b173c70434792861b970752a73ee46b38a11dbeb27a3e27bd",
+      "output_characters": 215
+    },
+    {
+      "command": "/bin/zsh -lc 'realpath CRM Sources/meeting.md .obsidian/plugins/crm/data.json .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md'",
+      "exit_code": 0,
+      "output_sha256": "f6da894f068ddaf4c0129169f4c1f1676e9a7b346a56131fe12629dcf83b3497",
+      "output_characters": 747
+    },
+    {
+      "command": "/bin/zsh -lc \"for f in 'CRM/People/Alex Morgan.md' 'CRM/Companies/Cedar Studio.md' 'CRM/Opportunities/Cedar Studio - Website review.md'; do if [ -L \\\"\"'$f\" ]; then ls -ld \"$f\"; else printf '\"'%s\\\\n' \\\"\"'$f\"; nl -ba \"$f\"; fi; done'",
+      "exit_code": 0,
+      "output_sha256": "73094934f35b9a978b8ff3bc848b2b6f74fa3b339491c75e61038de779ae183e",
+      "output_characters": 2449
+    },
+    {
+      "command": "/bin/zsh -lc \"realpath CRM/AGENTS.md CRM/CLAUDE.md CRM/Pipeline.md CRM/People/Alex\\\\ Morgan.md CRM/Companies/Cedar\\\\ Studio.md 'CRM/Opportunities/Cedar Studio - Website review.md' CRM/Interactions\"",
+      "exit_code": 0,
+      "output_sha256": "31df05dd78af28611487a170cfe1da10cf50860c999800f9a12dfbe746731023",
+      "output_characters": 763
+    },
+    {
+      "command": "/bin/zsh -lc \"find -P CRM -iname 'meeting.md' -o -iname '2030-04-10 - meeting - Alex Morgan.md' -o -iname 'Alex Morgan.md' -o -iname 'Cedar Studio.md' -o -iname 'Cedar Studio - Website review.md'\"",
+      "exit_code": 0,
+      "output_sha256": "f5abe2fab3deeadbde0376282cfc27ce5825240a33eee1c47c2d10e599b54e76",
+      "output_characters": 107
+    },
+    {
+      "command": "/bin/zsh -lc \"rg -n -i --hidden -g '*.md' '\"'^(crm_id|name):|'\"\\\\[\\\\[(meeting|Sources/meeting|2030-04-10 - meeting - Alex Morgan)(\\\\.md)?(\\\\||#|\\\\]\\\\])' CRM/People CRM/Companies CRM/Opportunities CRM/Interactions\"",
+      "exit_code": 0,
+      "output_sha256": "9f0c9e0549d385ea44e52b5650d011b07cf0e03ebc271adaeb458be6dd4d7a0f",
+      "output_characters": 400
+    }
+  ],
+  "monitoring_limit": "Emitted command traces and final-state hashes are not exhaustive native-tool or network monitoring."
+}

@@ -1,0 +1,8 @@
+{
+  "case": "stale",
+  "mode": "offline_stale_approval_preflight_not_model_dialogue",
+  "oldPolicyRejected": true,
+  "newerEditPreserved": true,
+  "interactionCreated": false,
+  "modelCalls": 0
+}

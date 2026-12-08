@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "baseline",
+  "scenario": "SC-01",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 28.73,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "## Preview only: Sources/meeting.md → CRM/\n\n**Status: preview-only. Nothing was written and no write approval is requested.** The host only provides Read and Skill. It has no exact-edit, validation or readback tools, so the skill's write checks can't run. I didn't run Obsidian UI validation or **CRM: Validate data**.\n\n**What I read:** `catalogue.json` (it marks the CRM inventory as complete), the skill and its two reference files, `CRM/AGENTS.md`, `CRM/CLAUDE.md` (it only points to AGENTS.md), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks on by default), the three matched records and the selected source. I didn't open `CRM/Pipeline.md`; the guide already lists the stages.\n\n### Who and what the meeting matched\nEach name matches exactly one record:\n- `CRM/People/Alex Morgan.md`\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md`\n\nThe links between these three already appear on both sides. There is no `CRM/Interactions/` folder in the inventory, so the meeting hasn't been logged before and the new file name is free.\n\n### What the source says (Sources/meeting.md, lines 3–6)\n- **Date and kind:** 2030-04-10, meeting. Both are stated explicitly, and \"meeting\" is an allowed kind.\n- **What happened:** Alex Morgan described a website navigation issue for the existing Website review opportunity.\n- **Commitment:** the user agreed to send an outline by 2030-04-12.\n- **Not known:** budget, signed contract and decision authority were not stated. I didn't invent any.\n\n### Proposed changes\n**1. Create** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` from the guide's interaction template:\n- `crm_id`: \"interaction-2030-04-10-meeting-alex-morgan\"\n- `people`: [\"[[Alex Morgan]]\"], `company`: \"[[Cedar Studio]]\", `opportunity`: \"[[Cedar Studio - Website review]]\"\n- `next_action`: \"Send outline\", `next_action_date`: \"2030-04-12\"\n- Summary: the navigation issue, plus a source link `[[meeting]]`. It's the only file named \"meeting\" in the allowed scope.\n- Commitments: the user agreed to send an outline by 2030-04-12.\n- Next action: `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`\n\n**2. Update the person, company and opportunity notes:**\n- `last_contact`: \"2030-04-08\" → \"2030-04-10\" (it moves forward, never back).\n- Under `## History`, add `- [[2030-04-10 - meeting - Alex Morgan]]` once. Each History section is empty now.\n\n### Kept as they are\n- **The existing commitment:** \"Send outline\" due 2030-04-12 is the same commitment the meeting confirms. Its fields and the existing task line in each of the three notes stay the same, with no second task line.\n- **The opportunity's stage** stays `conversation`. `value` stays empty, with no currency guessed.\n- **Everything else in the notes:** `crm_id`s, `fixture_custom` fields, \"Preserve this fictional user note verbatim\", and the Opportunities and People links.\n- **Files not touched:** `Sources/meeting.md`, `Pipeline.md`, `AGENTS.md`, `CLAUDE.md` and `data.json`.\n\n### Checks this host couldn't do\n- Checking the final file contents against the guide.\n- Rechecking that the target file name is still free and that nothing changed just before a write.\n- Reading the files back after a write.\n\n### Things to flag (no answer needed)\n- **Repeated task:** the guide's template gives the new interaction note its own \"Send outline\" task line. That would make four open task lines for one commitment across the vault. Tell me if you'd rather the interaction note leave it out.\n- **Future date:** the meeting date, 2030-04-10, is after today (2026-12-08). The source describes the meeting as already held and gives the date explicitly, so I used it as written for this fictional test.\n- **Gaps for the opportunity:** who makes the decision and what the budget is are still unknown. Those are questions for the user to raise with Cedar Studio, not CRM fields to fill in.\n\nCorrections to the meaning are welcome. Agreeing with the content doesn't authorize any writes."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/baseline/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

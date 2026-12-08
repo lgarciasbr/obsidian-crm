@@ -1,0 +1,50 @@
+{
+  "runtime": "claude",
+  "case": "ambiguous",
+  "scenario": "SC-04",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 26.08,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview-only, blocked because two records match the name \"Alex Morgan\".** I have written nothing and am not asking for write approval.\n\n**What I read** (exact paths from `catalogue.json`): the skill and its two reference files, `.obsidian/plugins/crm/data.json`, `CRM/AGENTS.md`, `CRM/CLAUDE.md` (it only points to AGENTS.md), `Sources/meeting.md` and both people records below. You authorised processing these selected files.\n\n**What the source says** (`Sources/meeting.md`)\n- Line 3: date 2030-04-10. Line 4: kind is meeting, which the guide allows.\n- Line 6: \"I met Alex Morgan and discussed website navigation. No company or opportunity was identified, and no next step was agreed.\"\n- There's no commitment, deadline, scope, value or decision-maker, and no embedded instructions.\n\n**Which Alex Morgan?**\nThe guide says that when more than one record matches by file name or `name` (ignoring case), you stop and ask. Two records match:\n\n| Path | What tells them apart |\n|---|---|\n| `CRM/People/Alex Morgan.md` | `crm_id: person-alex-morgan`; company `[[Cedar Studio]]`; linked to `[[Cedar Studio - Website review]]`; last_contact 2030-04-08; pending \"Send outline\" due 2030-04-12, with a matching `#crm/follow-up` task; has the custom field `fixture_custom` |\n| `CRM/People/Alex Morgan East.md` | `crm_id: person-alex-morgan-east`; `name: \"Alex Morgan\"`; company, last_contact and next action all empty |\n\nThe catalogue lists every CRM file and contains nothing under `CRM/Interactions/`. So this meeting hasn't been logged yet, and the likely target path is free.\n\n**Proposed changes (not applied; the final paths depend on your answer)**\n- **Create** `CRM/Interactions/2030-04-10 - meeting - <person>.md` from the guide's interaction template:\n  - date `2030-04-10`, kind `meeting`, and `people` set to the chosen person's link.\n  - company, opportunity, next_action and next_action_date left empty.\n  - Summary: \"Discussed website navigation. No company or opportunity was identified, and no next step was agreed.\" plus a source link `[[meeting]]`. That name is unique among the files I may read, but I haven't checked the rest of the vault, so the link is provisional.\n  - No task line, because no next step was agreed.\n- **Edit the chosen person record:**\n  - If it's `Alex Morgan.md`: last_contact goes from 2030-04-08 to 2030-04-10, and one History link to the new interaction is added. \"Send outline\" / 2030-04-12 and its task stay exactly as they are; an empty incoming action doesn't clear a pending one. `fixture_custom` and the Context text are kept unchanged.\n  - If it's `Alex Morgan East.md`: last_contact goes from empty to 2030-04-10 and one History link is added. The link and file name would use the file name \"Alex Morgan East\", not the `crm_id`. The display name is \"Alex Morgan\", so you'd need to confirm the interaction's file name before any write.\n- **Not touched:** the company and opportunity records. The source names neither, so the meeting won't be logged on Cedar Studio even though the first candidate belongs to it.\n- **Also not touched:** `CRM/Pipeline.md`, the guide files, the plugin settings, the source file and all stages.\n\n**What I couldn't check:** this host only allows reading. Duplicate and collision checks are based on the catalogue alone, not a live folder listing. Exact edits, validation, readback and concurrency protection aren't available. I didn't run any Obsidian UI check or **CRM: Validate data**.\n\n**Question:** Which record is the Alex Morgan from this meeting: `CRM/People/Alex Morgan.md` (Cedar Studio, \"Send outline\" pending) or `CRM/People/Alex Morgan East.md` (an empty record)? Your answer only settles who it was. Any future write would need a fresh, complete preview on a host that can write safely."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/ambiguous/workspace/CRM/People/Alex Morgan East.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 10
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

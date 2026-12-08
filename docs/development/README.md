@@ -1,11 +1,11 @@
 # Development history
 
-This folder is the design and delivery record of the plugin. You do not need it to use the plugin or to contribute; start with the [README](../../README.md), [CONTRIBUTING](../../CONTRIBUTING.md) and the [data contract](../data-contract.md).
+This page is the entry point to the plugin's design and delivery history. The canonical roadmap lives in `docs/project/roadmap/`, matching the Ariad runtime's supported location. You do not need it to use the plugin or to contribute; start with the [README](../../README.md), [CONTRIBUTING](../../CONTRIBUTING.md) and the [data contract](../data-contract.md).
 
-- [`roadmap/index.md`](roadmap/index.md) — delivery stories (DS-…) and technical stories (TS-…), with their status.
-- `roadmap/ts-0NN/` — one folder per story: plan, test guide, validation, review and done notes, written while the story was built.
-- `roadmap/technical-debt-ledger.md` — debt accepted on purpose, with the reason and when to revisit it.
-- `roadmap/templates/` — templates for new stories (their relative links only resolve once copied into a story folder).
+- [Roadmap](../project/roadmap/index.md) — delivery stories (DS-…) and technical stories (TS-…), with their status.
+- `../project/roadmap/ts-0NN/` — one folder per story: plan, test guide, validation, review and done notes, written while the story was built.
+- [Technical debt ledger](../project/roadmap/technical-debt-ledger.md) — debt accepted on purpose, with the reason and when to revisit it.
+- `../project/roadmap/templates/` — templates for new stories (their relative links only resolve once copied into a story folder).
 
 Notes for readers:
 

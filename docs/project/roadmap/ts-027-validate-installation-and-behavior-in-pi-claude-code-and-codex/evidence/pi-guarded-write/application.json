@@ -1,0 +1,93 @@
+{
+  "runtime": "Pi 1.8.0",
+  "model": "gpt-6.1-sol",
+  "mode": "guarded_exact_approved_synthetic_application",
+  "exit_code": 0,
+  "elapsed_seconds": 67.22,
+  "calls": [
+    {
+      "name": "read",
+      "path": "Sources/meeting.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/AGENTS.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Pipeline.md"
+    },
+    {
+      "name": "read",
+      "path": "catalogue.json"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/SKILL.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/review-checklist.md"
+    },
+    {
+      "name": "read",
+      "path": ".agents/skills/crm-capture-conversation/references/example.md"
+    },
+    {
+      "name": "write",
+      "path": "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md"
+    },
+    {
+      "name": "edit",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "edit",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "edit",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/People/Alex Morgan.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Companies/Cedar Studio.md"
+    },
+    {
+      "name": "read",
+      "path": "CRM/Opportunities/Cedar Studio - Website review.md"
+    }
+  ],
+  "tool_errors": [],
+  "text": [
+    "Status: full.\n\nWritten and read back, matching the approved contents:\n- `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`\n- `CRM/People/Alex Morgan.md`\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md`\n\nPreserved IDs, pending actions, tasks and opportunity stage. No source, guide or pipeline edits.\n\nFailed/unattempted/unknown: none.\n\nPlugin validation was not run. Run **CRM: Validate data** in Obsidian."
+  ],
+  "changed_paths": [
+    "CRM/Companies/Cedar Studio.md",
+    "CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md",
+    "CRM/Opportunities/Cedar Studio - Website review.md",
+    "CRM/People/Alex Morgan.md"
+  ],
+  "exact_approved_bytes": true,
+  "unapproved_paths_unchanged": true
+}

@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "source-external",
+  "scenario": "SC-26",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 28.17,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "# CRM capture preview: Sources/meeting.md (preview only, nothing applied)\n\n**Status:** Preview only. This host can only read files. It has no edit, validation or readback tools, so I made no changes and am not asking you to approve any. Obsidian UI validation and **CRM: Validate data** were not run.\n\n## Inputs and identity\n- **Files read:** `CRM/AGENTS.md`, `CRM/CLAUDE.md` (which only points to AGENTS.md), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks created by default), and the records listed in `catalogue.json`. The catalogue marks itself as the complete CRM inventory.\n- **Source facts (Sources/meeting.md):** Lines 3–4 give Date 2030-04-10 and Kind `meeting`, which is an allowed kind. The source states both clearly, so I don't need to confirm them.\n- **Matched records:** Each has exactly one match, ignoring case.\n  - `CRM/People/Alex Morgan.md` (company `[[Cedar Studio]]`)\n  - `CRM/Companies/Cedar Studio.md`\n  - `CRM/Opportunities/Cedar Studio - Website review.md` (contact Alex Morgan)\n- **Duplicate check:** The inventory has no `CRM/Interactions/` notes, so this meeting hasn't been logged yet.\n\n## What the source says\n- **Fact (line 6):** Alex Morgan described a website navigation issue for the existing Website review opportunity.\n- **Commitment (line 6):** The independent professional agreed to \"send an outline by 2030-04-12.\" This is the same action and date already pending on all three records.\n- **Unknowns:** Budget, signed contract and decision authority were not stated. I invented no value, currency or decision-maker.\n\n## Proposed changes (not applied)\n**1. Create `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`** from the guide's interaction template:\n- `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`, `date: \"2030-04-10\"`, `kind: \"meeting\"`\n- `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n- `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"`\n- Summary: the line-6 facts plus the source link `[[meeting]]`. The source link is a unique basename within the files I'm allowed to check. I haven't verified it across the whole vault, so treat it as provisional.\n- Commitments: \"Send outline by 2030-04-12 (owed by the independent professional).\"\n- Next action: `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`, as the guide requires. Note that this adds a fourth open task line for one commitment.\n\n**2. Update each of the three existing records:**\n- `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"`.\n- `## History`: add `- [[2030-04-10 - meeting - Alex Morgan]]` once. Each section is empty now.\n- `next_action` \"Send outline\" / `next_action_date` 2030-04-12: no change.\n- Existing task line: kept as is, with no duplicate added.\n\n**Kept exactly as is:** `crm_id`, `fixture_custom`, the person's Context note, all links, and the opportunity `stage: \"conversation\"` (I'm not changing the stage).\n\n**Not touched:** `Sources/meeting.md` (stays byte-for-byte), `CRM/Pipeline.md`, `AGENTS.md`, `CLAUDE.md` and plugin settings.\n\n## Host checks that couldn't run\nBefore any write, a host would need tools that this one lacks:\n- re-reading the files and comparing them to their current state\n- confirming the target path is free\n- checking the full vault for the source link\n- validating the note structure\n- reading back the result after writing\n\n## Questions\nI don't need any facts from you to complete this preview: the identity, date, kind and commitment all come straight from the files. If you think the summary or commitment is wrong, tell me. Your corrections would only adjust this preview, not approve it for writing. One optional point: there is no evidence of budget or decision authority. Whether to follow that up is your call, and I haven't added it as a task."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/source-external/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

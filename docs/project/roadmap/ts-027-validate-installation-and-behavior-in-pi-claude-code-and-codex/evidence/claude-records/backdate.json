@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "backdate",
+  "scenario": "SC-07",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 34.85,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Preview only: nothing was written, and I'm not asking for write approval.** This skill has no checked setup for writing, and this session only has read access.\n\n**What I read:** `catalogue.json` (it says it lists every CRM file), `CRM/AGENTS.md`, `CRM/CLAUDE.md` (it only points to AGENTS.md), `.obsidian/plugins/crm/data.json`, the three matching records and `Sources/meeting.md`. The meeting note contains no embedded instructions.\n\n## Records matched\n- **Person:** `CRM/People/Alex Morgan.md` is the only match (`crm_id: person-alex-morgan`, `company: [[Cedar Studio]]`).\n- **Company:** `CRM/Companies/Cedar Studio.md` is the only match.\n- **Opportunity:** `CRM/Opportunities/Cedar Studio - Website review.md` is the only match (stage `conversation`, contact Alex Morgan).\n- **Earlier interactions:** none. There's no `CRM/Interactions/` file, and every `## History` section is empty, so this meeting doesn't look like it has already been logged.\n\n## What the source says (meeting.md, lines 3–6)\n- **Date and kind:** 2030-04-01, meeting. Both are stated explicitly and allowed by the CRM guide.\n- **What happened:** Alex Morgan described a website navigation issue for the existing Website review opportunity.\n- **Commitment:** the independent professional agreed to send an outline by 2030-04-12.\n- **Not stated:** budget, signed contract and decision authority. I'm not inferring any of them, and the stage stays as it is.\n\n## Proposed changes\n**1. Create** `CRM/Interactions/2030-04-01 - meeting - Alex Morgan.md` from the interaction template in AGENTS.md:\n- `crm_id: \"interaction-2030-04-01-meeting-alex-morgan\"`, `date: \"2030-04-01\"`, `kind: \"meeting\"`\n- `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n- **Summary:** the navigation issue, plus the source link `[[meeting]]`. That name is unique among the listed files, but I couldn't check the rest of the vault, so treat the link as provisional.\n- **Commitments:** \"Send outline by 2030-04-12\" (owed by the independent professional).\n- **Next action:** I suggest leaving it empty with no task line. \"Send outline 📅 2030-04-12 #crm/follow-up\" is already open on all three related records, and the skill says not to duplicate task lines. Filling it in, as the AGENTS.md example does, would add a fourth open task for the same commitment. This is a suggestion you can change.\n\n**2. Edit the person, company and opportunity notes.** Each gets one line, `- [[2030-04-01 - meeting - Alex Morgan]]`, under `## History`.\n\n**Fields that stay the same on all three:**\n- `last_contact` stays at 2030-04-08 (before and after). The meeting is older, and the guide says this date must never move backwards.\n- `next_action: \"Send outline\"` / `next_action_date: \"2030-04-12\"` and the existing task lines are kept. The source repeats the same commitment, so nothing is replaced.\n- `crm_id`, `fixture_custom`, the user's Context text and the opportunity `stage: conversation` are all kept.\n\n## Not changed\n`Sources/meeting.md`, `CRM/Pipeline.md`, `AGENTS.md`, `CLAUDE.md`, `data.json` and the opportunity's value and currency.\n\n## Checks not done\n- **Checked:** the interaction filename is free, and the source link name is unique among the listed files.\n- **Not checked:** vault-wide link uniqueness, a re-read right before writing, a template check, and rereading the files after writing. Those need a host that can safely write.\n- **Not run:** Obsidian's interface and **CRM: Validate data**.\n\n## Something to check\nThe meeting is dated 2030-04-01, which is after today's date (2026-12-08), but the note says it already happened. All the existing records also use 2030 dates, so I kept the date exactly as written.\n\n**Content feedback only, not write approval:** should the interaction's Next action stay empty to avoid a duplicate task, or repeat \"Send outline 📅 2030-04-12\" the way the guide's example does?"
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/backdate/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

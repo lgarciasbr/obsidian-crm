@@ -1,0 +1,9 @@
+{
+  "mode": "offline_loader_and_native_tools_not_model_run",
+  "extensionLoaded": true,
+  "readAllowed": true,
+  "preapprovalWriteBlocked": true,
+  "exactApprovedDummyWriteVerified": true,
+  "replayBlocked": true,
+  "modelCalls": 0
+}

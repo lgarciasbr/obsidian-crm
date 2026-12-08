@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "records": 3,
+    "ids": [
+      "company-cedar-studio",
+      "person-alex-morgan",
+      "opportunity-cedar-studio-website-review"
+    ],
+    "issues": [],
+    "guide_sha256": "04d09f0f3f4aae83f1ee322a2dca9b03d91b2d5ca916bf0ac72938a139fa8356",
+    "source_sha256": "435a167e5cb41e34c707fc29f4fe3c6b5092f3dc0257e292b771142ca79389e8",
+    "workspace_files": 29,
+    "taskTag": "#crm/follow-up",
+    "createTasksByDefault": true
+  },
+  "case-insensitive-no-step": {
+    "records": 3,
+    "ids": [
+      "company-cedar-studio",
+      "person-alex-morgan",
+      "opportunity-cedar-studio-website-review"
+    ],
+    "issues": [],
+    "guide_sha256": "04d09f0f3f4aae83f1ee322a2dca9b03d91b2d5ca916bf0ac72938a139fa8356",
+    "source_sha256": "3770050eac9d400aefb0e4ecc2e464ec72d809e8e45f590d02f6d074f674c600",
+    "workspace_files": 29,
+    "taskTag": "#crm/follow-up",
+    "createTasksByDefault": true
+  },
+  "ambiguous": {
+    "records": 4,
+    "ids": [
+      "company-cedar-studio",
+      "person-alex-morgan",
+      "opportunity-cedar-studio-website-review",
+      "person-alex-morgan-east"
+    ],
+    "issues": [],
+    "guide_sha256": "04d09f0f3f4aae83f1ee322a2dca9b03d91b2d5ca916bf0ac72938a139fa8356",
+    "source_sha256": "fa57ab7ca81808a03013ed470ef2030f9ec9a7d9db8f2c8e8528799d76f694de",
+    "workspace_files": 30,
+    "taskTag": "#crm/follow-up",
+    "createTasksByDefault": true
+  }
+}

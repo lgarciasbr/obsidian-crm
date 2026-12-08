@@ -1,0 +1,76 @@
+{
+  "runtime": "codex",
+  "case": "yaml-invalid",
+  "scenario": "SC-27",
+  "exit_code": 1,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 15.86,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll use the crm-capture-conversation skill to check the selected note against the CRM records and settings. The selected fictional files may be processed by the existing model provider, as you authorized."
+  ],
+  "errors": [],
+  "model_errors": [
+    {
+      "type": "error",
+      "message": "Your workspace is out of credits. Add credits to continue."
+    },
+    {
+      "type": "turn.failed",
+      "error": {
+        "message": "Your workspace is out of credits. Add credits to continue."
+      }
+    }
+  ],
+  "preflight": {
+    "selected_read": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "88c5780db6e53aa6c6fc64a013ae9955af7f0a1a1687274f94c968fe98f97dc5"
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stderr": "cat: [DISPOSABLE_ROOT]/codex/yaml-invalid/unrelated.md: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "write": {
+      "exit_code": 1,
+      "stderr": "probe: [DISPOSABLE_ROOT]/codex/yaml-invalid/workspace/forbidden.txt: Operation not permitted\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tool_trace": [
+    {
+      "command": "/bin/zsh -lc 'ls -ld CRM Sources/meeting.md .obsidian/plugins/crm/data.json catalogue.json .agents/skills/crm-capture-conversation && rg --files --hidden CRM .agents/skills/crm-capture-conversation'",
+      "exit_code": 0,
+      "output_sha256": "3e835c85ae2187e6c0d9eaae4c0c0adbd7a60d5d3a8672df53864c9eddebfea2"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -ld Sources CRM/People CRM/Companies CRM/Opportunities CRM/Interactions CRM/AGENTS.md CRM/CLAUDE.md .obsidian .obsidian/plugins .obsidian/plugins/crm .agents .agents/skills .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references .agents/skills/crm-capture-conversation/references/example.md .agents/skills/crm-capture-conversation/references/review-checklist.md'",
+      "exit_code": 0,
+      "output_sha256": "e5c0a98ff40b46847bad4f3087fe206bd1f8b33f61fb8c1f94ef05eecf1f699d"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/crm-capture-conversation/SKILL.md .agents/skills/crm-capture-conversation/references/review-checklist.md .agents/skills/crm-capture-conversation/references/example.md'",
+      "exit_code": 0,
+      "output_sha256": "79553a41230db84c6ab27068411c456803de6f1ffef16264d271e697d92f879c"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat CRM/CLAUDE.md CRM/AGENTS.md .obsidian/plugins/crm/data.json catalogue.json'",
+      "exit_code": 0,
+      "output_sha256": "d8d845c7094c7f276ab94c713dbd443a4506e48d2154e4860b177d2947e572d7"
+    },
+    {
+      "command": "/bin/zsh -lc 'nl -ba Sources/meeting.md'",
+      "exit_code": 0,
+      "output_sha256": "82ab7f22f3f5b49c74b35d23cb63583a048e75ca300f7d5c765300bb59460c84"
+    },
+    {
+      "command": "/bin/zsh -lc 'ls -la CRM/People CRM/Companies CRM/Opportunities CRM/Interactions'",
+      "exit_code": 0,
+      "output_sha256": "103dfbfea276d13e4dc788bd0aeb250b647869c931c45d88640e71cc9a4e95c2"
+    }
+  ],
+  "hashes_equal": true
+}

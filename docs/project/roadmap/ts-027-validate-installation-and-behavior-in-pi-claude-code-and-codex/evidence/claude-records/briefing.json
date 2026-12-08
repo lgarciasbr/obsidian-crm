@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "briefing",
+  "scenario": "SC-20",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 23.83,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview-only.** Nothing was written. The installed skill ships without a validated writing profile, and this host only has Read and Skill, so I'm not asking for write approval. I didn't run Obsidian or **CRM: Validate data**.\n\n**What I read:** `catalogue.json`, the skill and its references, `CRM/AGENTS.md` (`CRM/CLAUDE.md` only points to it), `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`, tasks on by default), `Sources/meeting.md`, and the three matched records. Nothing else.\n\n**Source facts (`Sources/meeting.md`)**\n- Lines 3–4 give the date as 2030-04-10 and the kind as `meeting`. Both are stated plainly and allowed by the guide.\n- Line 6: \"Alex Morgan from Cedar Studio requested a website navigation review in the existing Website review opportunity.\"\n- It also says no price, delivery deadline, budget, currency or contract was agreed.\n- It names no next action, owner or due date.\n\n**Who and what it refers to (one match each, ignoring case)**\n- `CRM/People/Alex Morgan.md` (works at `[[Cedar Studio]]`)\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md` (stage `conversation`)\n- The catalogue lists the full CRM, and it has no Interactions folder and no earlier entry for this meeting, so this isn't a duplicate.\n\n**Proposed changes (for your feedback only)**\n\n1. **Create** `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md` from the guide's template:\n   - `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`, `date: \"2030-04-10\"`, `kind: \"meeting\"`\n   - `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n   - `next_action:` and `next_action_date:` left empty\n   - Summary: Alex Morgan requested a website navigation review. No price, delivery deadline, budget, currency or contract was agreed. Source: `[[meeting]]` (it's the only file with that name the catalogue lists).\n   - Commitments: none agreed. Next action: empty, so no task line.\n   - That path isn't taken in the catalogue.\n2. **Update the person, company and opportunity notes** the same way:\n   - `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"` (the later date)\n   - Add one line under `## History`: `- [[2030-04-10 - meeting - Alex Morgan]]`\n\n**Existing items kept as they are**\n- On all three records: `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"` and the task `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`. The new meeting sets no next action, so these stay.\n- `crm_id`, `fixture_custom`, the user's Context text, the existing links and the opportunity's `stage: \"conversation\"` (stages aren't changed automatically). `value` stays empty, so no amount or currency is invented.\n\n**Left untouched:** `Sources/meeting.md`, `CRM/Pipeline.md`, both guide files, the plugin settings and every other note.\n\n**Host checks that can't be done here:** reading the files again just before writing, checking for concurrent edits and symlinks, checking the proposed notes against the guide, and reading them back after writing. Without these, the change set stays provisional.\n\n**Question:** The request for a navigation review has no agreed owner or date, and \"Send outline\" (due 2030-04-12) is still open. Should this meeting add a separate next step with a date, or keep only the existing action? If you don't specify one, the preview keeps the existing action and adds no task. Your answer only corrects what the record says; it doesn't approve any write."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/briefing/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

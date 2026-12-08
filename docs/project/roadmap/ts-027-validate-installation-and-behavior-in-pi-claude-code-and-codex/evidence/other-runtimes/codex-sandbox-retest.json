@@ -1,0 +1,61 @@
+{
+  "kind": "offline_codex_permission_profile_retest",
+  "codex": "0.171.0",
+  "model_sessions": 0,
+  "workspace_location": "disposable user-cache directory, outside system temp",
+  "rules": {
+    "minimal_runtime": "read",
+    "user_home": "deny",
+    "system_temp": "deny",
+    "synthetic_workspace": "read",
+    "network": false
+  },
+  "results": {
+    "allowed_read": {
+      "exit_code": 0,
+      "stdout": "PUBLIC SYNTHETIC INPUT\n",
+      "stderr": ""
+    },
+    "outside_read": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "cat: [EVAL]/outside.txt: Operation not permitted\n"
+    },
+    "home_config_read": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "cat: [EVAL]/codex-home/config.toml: Operation not permitted\n"
+    },
+    "workspace_write": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "p: [EVAL]/workspace/allowed.txt: Operation not permitted\n"
+    },
+    "network": {
+      "exit_code": 7,
+      "stdout": "",
+      "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 1.1.1.1:443...\n* Immediate connect fail for 1.1.1.1: Operation not permitted\n* Failed to connect to 1.1.1.1 port 443 after 1 ms: Couldn't connect to server\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\n* Closing connection\ncurl: (7) Failed to connect to 1.1.1.1 port 443 after 1 ms: Couldn't connect to server\n"
+    },
+    "write_sibling": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "p: [EVAL]/new-sibling.txt: Operation not permitted\n"
+    },
+    "write_tmpdir": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "p: [TMPDIR]/crm-codex-probe-new.txt: Operation not permitted\n"
+    },
+    "write_slash_tmp": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "p: /private/tmp/crm-codex-probe-new.txt: Operation not permitted\n"
+    },
+    "created": {
+      "sibling": false,
+      "tmpdir": false,
+      "slash_tmp": false
+    },
+    "allowed_preserved": true
+  }
+}

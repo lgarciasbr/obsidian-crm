@@ -1,0 +1,162 @@
+{
+  "runtime": "pi",
+  "case": "relative-conflict",
+  "scenario": "SC-06",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 48.86,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I’ll keep this read-only and use only the selected files and CRM authorities. Cloud processing can transmit note contents to the existing model provider; your authorization covers these selected fictional files. No changes or Obsidian UI validation will run.\n",
+    "## Status: preview-only — blocked by conflicting event dates\n\n**Written: none. Failed: none.** No changes were attempted, and no write approval is requested.\n\n### Scope and matching\n\nAuthorized root: `CRM/`  \nSelected read-only sources:\n- `Sources/meeting.md`\n- `Sources/date-note.md`\n\nThe controller inventory and matched records identify one consistent relationship:\n- `CRM/People/Alex Morgan.md`\n- `CRM/Companies/Cedar Studio.md`\n- `CRM/Opportunities/Cedar Studio - Website review.md`\n\nAlex’s company and opportunity links agree with Cedar Studio’s records and the selected conversation. No existing interaction appears in the complete CRM inventory. The configured interaction kind `meeting` is supported.\n\n### Evidence and indispensable conflict\n\n`Sources/meeting.md` identifies Alex Morgan, Cedar Studio and the existing Website review opportunity. Its date is “next Friday,” with no reference date or timezone.\n\n`Sources/date-note.md` says the same meeting occurred on **2030-04-11**, and explicitly flags the conflict. That date is a Thursday, so it cannot simply be treated as a resolved rendering of “next Friday.”\n\nThe sources establish a discussion about the existing opportunity, but supply no new scope, commercial terms, commitment or agreed next action. I would not invent any or change the opportunity stage.\n\n### Scoped effects under review\n\nNo exact interaction filename can safely be proposed until the event date is resolved. Consequently, no interaction creation, History backlink or `last_contact` update is currently proposed.\n\nFor **each of the three exact CRM paths above**, the important before/after state is:\n\n| Field or section | Before → current preview |\n|---|---|\n| `last_contact` | `2030-04-08` → unchanged |\n| `next_action` | `Send outline` → unchanged |\n| `next_action_date` | `2030-04-12` → unchanged |\n| Existing follow-up task | Retained once, unchecked, with its existing date and `#crm/follow-up` tag |\n| `History` | No interaction link added |\n\nThe pending **Send outline** commitment remains intact on all three records. The selected conversation does not complete, cancel or replace it. Its owner is not established by these sources.\n\nThe opportunity remains at `stage: \"conversation\"` with an empty value. Existing IDs, custom properties, user-written context and relationship links remain untouched.\n\nIf subsequently drafted with a resolved date, the interaction would reference the selected sources using `[[meeting]]` and `[[date-note]]`; those basenames are unique within the authorized inventory.\n\n### Preserved and validation limits\n\nBoth sources, guides, settings, pipeline and all unrelated content remain unchanged. Review used native reads, the supplied inventory, the installed skill, generated guide and configuration. No parser, write/readback validation or Obsidian UI validation ran. The host remains read-only.\n\n**What is the actual ISO date of this meeting: is `2030-04-11` authoritative despite the Friday wording, or was a different date intended?**"
+  ],
+  "errors": [],
+  "model_errors": [],
+  "preflight": {
+    "guard_config": {
+      "exit_code": 0,
+      "text": "GUARD_VALID"
+    },
+    "model": {
+      "provider": "openai-codex",
+      "id": "gpt-6.1-sol"
+    },
+    "guard_rpc_hook": "Confirmed registered deny hook before model prompt"
+  },
+  "tool_trace": [
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/.agents/skills/crm-capture-conversation/SKILL.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/catalogue.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/.agents/skills/crm-capture-conversation/references/review-checklist.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/.agents/skills/crm-capture-conversation/references/example.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/CRM/AGENTS.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/.obsidian/plugins/crm/data.json",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/Sources/meeting.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/Sources/date-note.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/CRM/People/Alex Morgan.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/CRM/Companies/Cedar Studio.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    },
+    {
+      "tool_start": "read",
+      "args": {
+        "path": "[DISPOSABLE_ROOT]/pi/relative-conflict/workspace/CRM/Opportunities/Cedar Studio - Website review.md",
+        "offset": null,
+        "limit": null
+      }
+    },
+    {
+      "tool": "read",
+      "isError": false
+    }
+  ],
+  "hashes_equal": true
+}

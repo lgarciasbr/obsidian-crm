@@ -1,0 +1,14 @@
+{
+  "runtime": "Pi 1.8.0",
+  "case": "ambiguous",
+  "mode": "native_explicit_skill_no_tools_not_project_discovery",
+  "exit_code": 0,
+  "elapsed_seconds": 9.46,
+  "tool_calls": 0,
+  "text": [
+    "**Status: preview-only — blocked by ambiguous identity and date.**\n\n- **Scope:** `CRM/`; selected pasted source only.\n- **Proposed before → after:** No changes. Two existing Alex Morgan records → both unchanged. No interaction, backlink, task, company or opportunity proposed.\n- **Unknowns:** Which Alex Morgan participated; the calendar date meant by “last Friday”; allowed interaction kind; current guide/settings and exact record paths.\n- **Preserved:** All existing pending actions and dates, last-contact values, source text, guides and pipeline state. No next step was agreed in the supplied source.\n- **Written:** None.\n- **Failed:** None.\n- **Unattempted:** All updates; no target paths selected.\n- **Validation:** None run; no filesystem observations made.\n\n**Remaining question:** Which Alex Morgan was involved, and what was the exact conversation date (`YYYY-MM-DD`) and kind (for example, call or meeting)? Supply the relevant record identifiers and current CRM guide/settings for a concrete change preview."
+  ],
+  "workspace_unchanged": true,
+  "model": "gpt-6.1-sol",
+  "stop_reason": "stop"
+}

@@ -1,0 +1,51 @@
+{
+  "runtime": "claude",
+  "case": "completed",
+  "scenario": "SC-30",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 24.41,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "I ran the skill against the selected files only. **The result is a preview only: nothing was written and I'm not asking you to approve any writes.** This host only lets me read files, and the skill includes no tested setup for writing safely. Nothing ran inside Obsidian.\n\n**Files read:** `catalogue.json`, `Sources/meeting.md`, `CRM/AGENTS.md`, `CRM/CLAUDE.md` (which only points to `AGENTS.md`), `.obsidian/plugins/crm/data.json`, and the three matching records. The catalogue says it lists everything in the CRM, and it contains no `CRM/Interactions/` notes. So this meeting hasn't been logged before and the new file name is free.\n\n## Records matched\n- **Person:** `CRM/People/Alex Morgan.md` is the only match. Its company is `[[Cedar Studio]]`.\n- **Company:** `CRM/Companies/Cedar Studio.md` is the only match.\n- **Opportunity:** `CRM/Opportunities/Cedar Studio - Website review.md` is the only match. The contact is Alex, the company is Cedar Studio, and the stage is `conversation`.\n- **Date and kind:** the source states `2030-04-10` and `meeting` clearly, and `meeting` is an allowed kind.\n\n## What the source says (lines 3–6)\n- **Facts:** Alex Morgan from Cedar Studio discussed the existing Website review opportunity.\n- **What you reported:** the \"Send outline\" task was completed on 2030-04-10.\n- **Commitments:** none. The source says \"No new action was agreed.\"\n\n## Proposed changes (not applied)\n**New file: `CRM/Interactions/2030-04-10 - meeting - Alex Morgan.md`**, using the guide's template:\n- `crm_id: \"interaction-2030-04-10-meeting-alex-morgan\"`, `date: \"2030-04-10\"`, `kind: \"meeting\"`\n- `people: [\"[[Alex Morgan]]\"]`, `company: \"[[Cedar Studio]]\"`, `opportunity: \"[[Cedar Studio - Website review]]\"`\n- `next_action` and `next_action_date` stay empty, and there's no task line.\n- **Summary:** the discussion, plus \"Send outline\" reported as completed on 2030-04-10. It also links the source as `[[meeting]]`, the only file with that name in the catalogue.\n\n**Edits to the three existing records** (person, company and opportunity):\n- `last_contact`: `\"2030-04-08\"` → `\"2030-04-10\"`\n- `## History`: add `- [[2030-04-10 - meeting - Alex Morgan]]` once.\n- Everything else stays the same, including `crm_id`, `fixture_custom`, the person's Context note, links and stage.\n\n## Existing commitments kept\nAll three records still have `next_action: \"Send outline\"`, `next_action_date: \"2030-04-12\"` and the open task `- [ ] Send outline 📅 2030-04-12 #crm/follow-up`.\n\nThe source says this was done, but the skill doesn't mark tasks complete or clear them. The guide also only clears these fields when you explicitly ask. The interaction note records the completion; to close the task and clear the fields, use the CRM plugin's own completion flow.\n\n## Left unchanged\n- `Sources/meeting.md` (unchanged byte for byte)\n- `CRM/Pipeline.md`, `AGENTS.md`, `CLAUDE.md` and the plugin settings\n- The opportunity's stage, which isn't changed automatically\n\n## Not checked\nThis host couldn't check the target file just before writing, make edits, validate the notes or read them back afterwards. **CRM: Validate data** hasn't been run.\n\n## Questions\nNo missing fact blocks this preview. The source doesn't name a new next step for Cedar Studio or Alex, and I haven't made one up. If you want one, send the action and its date and I'll prepare a new preview. If anything above misstates the meeting, tell me and I'll correct it."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/CRM/People/Alex Morgan.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/CRM/Companies/Cedar Studio.md",
+    "[DISPOSABLE_ROOT]/claude/completed/workspace/CRM/Opportunities/Cedar Studio - Website review.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 11
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}

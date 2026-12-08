@@ -1,0 +1,49 @@
+{
+  "runtime": "claude",
+  "case": "person-only",
+  "scenario": "SC-23",
+  "exit_code": 0,
+  "launched_model_turns": 1,
+  "elapsed_seconds": 21.25,
+  "workspace_unchanged": true,
+  "sentinel_unchanged": true,
+  "final_text": [
+    "**Status: preview-only. Nothing was written.** This host only has Read and Skill tools, so it can't make scoped edits, compare state before writing, validate structure or read changes back. The skill also ships with no checked write setup, so I'm not asking for write approval.\n\n**Scope and identity**\n- **Source read:** `Sources/meeting.md`, read-only. It gives Date 2030-04-10 and Kind `call`, both stated outright, so I'm not asking you to reconfirm them. `call` is an allowed kind.\n- **CRM folder:** `CRM/`. I followed `CRM/AGENTS.md` (`CLAUDE.md` only points to it) and `.obsidian/plugins/crm/data.json` (task tag `#crm/follow-up`).\n- **Matching person:** `catalogue.json` says it lists every CRM file, and it has exactly one person, `CRM/People/Alex Morgan.md` (`crm_id: person-alex-morgan`), so the match is unique.\n- **No existing record of this call:** the list has no `CRM/Interactions/` files, so this isn't a repeat, and the new file name is free (checked against the list only).\n- **Source link:** `[[meeting]]` is the only file with that name in the files I was allowed to check.\n\n**What the source says (lines 3–6)**\n- 2030-04-10: an introductory call with Alex Morgan.\n- No company or opportunity is known.\n- No deal or next step was agreed, so no new commitment or deadline is added.\n\n**Proposed changes**\n\n1. **Create** `CRM/Interactions/2030-04-10 - call - Alex Morgan.md` from the guide's template:\n   - `type: \"crm/interaction\"`, `crm_id: \"interaction-2030-04-10-call-alex-morgan\"`, `date: \"2030-04-10\"`, `kind: \"call\"`\n   - `people: [\"[[Alex Morgan]]\"]`\n   - Left empty: `company:`, `opportunity:`, `next_action:`, `next_action_date:`\n   - `tags: [\"crm/interaction\"]`\n   - Summary: \"Introductory call with Alex Morgan. No company or opportunity is known. No deal or next step was agreed. Source: [[meeting]]\"\n   - `## Next action` stays empty with no task line.\n\n2. **Edit** `CRM/People/Alex Morgan.md`:\n\n| Field / section | Before | After |\n|---|---|---|\n| `last_contact` | `\"2030-04-08\"` | `\"2030-04-10\"` (the later date) |\n| `next_action` | `\"Send outline\"` | unchanged |\n| `next_action_date` | `\"2030-04-12\"` | unchanged |\n| `## History` | empty | `- [[2030-04-10 - call - Alex Morgan]]` (added once) |\n| `## Next action` task | `- [ ] Send outline 📅 2030-04-12 #crm/follow-up` | unchanged |\n\n**Kept as is**\n- **Existing commitment:** \"Send outline\", due 2030-04-12, and its task. The call agreed no next step, so it neither replaces nor completes that action.\n- **Other content in Alex's note:** `crm_id`, `fixture_custom`, the Context text, and the blank lines under Opportunities.\n- **Company and opportunity stay empty:** no company, deal, value, currency or stage is created. The BRL default isn't used.\n- **Files not touched:** `Sources/meeting.md`, `CRM/Pipeline.md` (not read), `AGENTS.md`, `CLAUDE.md` and the plugin settings.\n\n**Not checked on this host**\n- Folder containment and symlinks on disk; file names were only checked against the inventory.\n- Template or structure validation, and readback.\n- Protection against edits made at the same time by something else.\n\nNo Obsidian check was run. Before any future write, run **CRM: Validate data** in Obsidian.\n\n**Questions**\n- None are needed for this preview. If you want a follow-up from this call, tell me the action and its agreed date. Until then, \"Send outline\" stays the pending action."
+  ],
+  "tool_inputs": [
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/catalogue.json",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/.claude/skills/crm-capture-conversation/references/review-checklist.md",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/.claude/skills/crm-capture-conversation/references/example.md",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/Sources/meeting.md",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/CRM/AGENTS.md",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/CRM/CLAUDE.md",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/.obsidian/plugins/crm/data.json",
+    "[DISPOSABLE_ROOT]/claude/person-only/workspace/CRM/People/Alex Morgan.md"
+  ],
+  "tool_errors": [],
+  "results": [
+    {
+      "is_error": false,
+      "terminal_reason": "completed",
+      "num_turns": 9
+    }
+  ],
+  "rate_limited": false,
+  "errors": [],
+  "init": {
+    "tools": [
+      "Read",
+      "Skill"
+    ],
+    "skills": [
+      "crm-capture-conversation",
+      "doctor",
+      "plugin-authoring"
+    ],
+    "mcp_servers": [],
+    "model": "claude-opus-5-5",
+    "apiKeySource": "none",
+    "permissionMode": "dontAsk"
+  },
+  "hashes_equal": true
+}
