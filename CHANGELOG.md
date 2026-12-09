@@ -7,6 +7,12 @@ taken from its section below.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-09
+
+### Changed
+- New plugin description, and a **CRM + AI** section in the README explaining how AI agents use the generated guide. The plugin itself still runs no AI and makes no network requests.
+- Install instructions cover Community plugins as well as BRAT.
+
 ## [0.3.1] - 2026-12-09
 
 ### Added
@@ -73,7 +79,8 @@ First release for beta testers (BRAT).
 
 Initial MVP: people, companies, opportunities and interactions as Markdown notes; follow-up tasks; a Kanban-style opportunity pipeline; data validation.
 
-[Unreleased]: https://github.com/lgarciasbr/obsidian-crm/compare/0.3.1...HEAD
+[Unreleased]: https://github.com/lgarciasbr/obsidian-crm/compare/0.3.2...HEAD
+[0.3.2]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.2
 [0.3.1]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.1
 [0.3.0]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.0
 [0.2.0]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.2.0
