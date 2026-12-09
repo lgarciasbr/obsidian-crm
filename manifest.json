@@ -1,9 +1,9 @@
 {
   "id": "crm",
   "name": "CRM",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "minAppVersion": "1.6.6",
-  "description": "Manage relationships, opportunities and follow-ups as Markdown notes, with a built-in guide that lets AI agents update your CRM safely.",
+  "description": "Manage relationships, opportunities and follow-ups as Markdown notes. Agent-ready: a built-in guide lets AI agents update your CRM safely.",
   "author": "Leandro Garcia",
   "authorUrl": "https://github.com/lgarciasbr",
   "isDesktopOnly": false

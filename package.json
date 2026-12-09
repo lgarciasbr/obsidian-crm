@@ -1,7 +1,7 @@
 {
   "name": "obsidian-crm",
-  "version": "0.3.2",
-  "description": "Manage relationships, opportunities and follow-ups as Markdown notes, with a built-in guide that lets AI agents update your CRM safely.",
+  "version": "0.3.3",
+  "description": "Manage relationships, opportunities and follow-ups as Markdown notes. Agent-ready: a built-in guide lets AI agents update your CRM safely.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lgarciasbr/obsidian-crm.git"

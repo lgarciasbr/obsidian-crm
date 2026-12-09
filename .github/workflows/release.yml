@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -38,6 +40,13 @@ jobs:
             exit 1
           fi
           printf '\nInstall or update with [BRAT](https://github.com/TfTHacker/obsidian42-brat) (`lgarciasbr/obsidian-crm`), or copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/crm/`.\n' >> notes.md
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

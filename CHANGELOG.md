@@ -7,6 +7,13 @@ taken from its section below.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-09
+
+### Changed
+- The description now calls the plugin agent-ready: a built-in guide lets AI agents update your CRM safely.
+- The plugin is listed in the Obsidian community directory; the README explains how to install it from there.
+- Release files now carry GitHub build provenance attestations.
+
 ## [0.3.2] - 2026-12-09
 
 ### Changed
@@ -79,7 +86,8 @@ First release for beta testers (BRAT).
 
 Initial MVP: people, companies, opportunities and interactions as Markdown notes; follow-up tasks; a Kanban-style opportunity pipeline; data validation.
 
-[Unreleased]: https://github.com/lgarciasbr/obsidian-crm/compare/0.3.2...HEAD
+[Unreleased]: https://github.com/lgarciasbr/obsidian-crm/compare/0.3.3...HEAD
+[0.3.3]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.3
 [0.3.2]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.2
 [0.3.1]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.1
 [0.3.0]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.0
