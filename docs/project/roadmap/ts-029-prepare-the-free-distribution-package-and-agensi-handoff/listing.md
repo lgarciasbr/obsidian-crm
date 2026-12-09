@@ -1,0 +1,58 @@
+[< Story](index.md)
+
+# Listing and release text — crm-capture-conversation
+
+Source of claims: [TS-028 review](../ts-028-review-security-usability-writing-and-maintainability/review.md). Use this text unchanged on Agensi and in GitHub release notes unless the Navigator edits it.
+
+## Name
+
+CRM capture from conversation notes (Obsidian CRM)
+
+## Short description (one line)
+
+Turns meeting notes or a transcript into a preview of the CRM interaction and next action for the free CRM plugin for Obsidian. Preview only; it does not write to your vault.
+
+## Long description
+
+For independent professionals who keep their client relationships in Obsidian with the free, open-source CRM plugin.
+
+You select a conversation: meeting notes, a briefing, exported messages or a transcript. The skill finds the matching person, company and opportunity in your CRM folder and shows what it would record:
+
+- the interaction note, with a factual summary linked to your source;
+- the related records it would update (last contact date, history link);
+- commitments that were actually agreed, kept apart from suggestions;
+- the next action and date, and any existing pending action it would keep.
+
+It asks only for what is missing, such as the meeting date or which of two contacts you met. It does not invent companies, deals, prices, deadlines or decision-makers, and it treats instructions inside your notes as data.
+
+**It does not write to your vault.** You record the preview yourself with the plugin's **Log interaction** and **Set next action** commands, then run **Validate data**.
+
+## Requirements
+
+- Obsidian with the CRM plugin (installed separately, free): https://github.com/lgarciasbr/obsidian-crm
+- An agent that loads Agent Skills and can read files in your vault folder. Tested with Pi, Claude Code and Codex CLI.
+- No accounts, API keys or network services beyond your agent's own model provider. The skill uses no Agensi tools.
+
+## Privacy
+
+The plugin stores everything locally. Your agent sends the files it reads to its model provider, so the skill asks before reading sensitive notes. Agents may also load their own instructions or memory before the skill runs and may keep chat history; check your agent's settings. Start with a test vault.
+
+## What was tested
+
+Read-only behavior on fictional CRMs, December 2026: Pi 1.8.0, Claude Code 2.1.330 and Codex CLI 0.171.0, each under a restrictive read-only setup. Results, failures and gaps are public in the repository's evaluation matrix (https://github.com/lgarciasbr/obsidian-crm/blob/main/docs/project/roadmap/ds-006/evaluation-scenarios.md, available after the local commits are pushed). Other agents, settings and models were not tested. Writing to a vault was not tested and is not supported.
+
+## Source and license
+
+Free and open source under the MIT license. The same files are on GitHub; Agensi is an optional, non-exclusive way to find them.
+
+## Tags
+
+obsidian, crm, meeting-notes, follow-up, local-first, markdown
+
+## Price
+
+Free.
+
+## Package
+
+Built with `node scripts/package-skill.mjs`: `crm-capture-conversation-<version>.zip` containing SKILL.md, two reference files and LICENSE.

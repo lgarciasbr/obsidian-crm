@@ -13,3 +13,6 @@ integrations/whatsapp-local/whatsapp-local.json
 **/Mensagens.json
 *.db
 *.db-*
+
+# Built skill archives (scripts/package-skill.mjs)
+dist-skills/

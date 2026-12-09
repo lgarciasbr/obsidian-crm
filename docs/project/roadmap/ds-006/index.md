@@ -2,7 +2,7 @@
 
 # DS-006 — Portable Free CRM Skills Pilot
 
-**Status:** 🟨 Active — TS-029 distribution next
+**Status:** 🟨 Active — stories done; Agensi listing waits for the connector privacy answer
 **Type:** Delivery Story
 
 ## Outcome
@@ -55,7 +55,7 @@ An [early security-engineer lens review](security-review.md) examined the public
 | TS-026 | Implement the meeting-to-CRM pilot skill | Technical Story | Prepare a reviewable change proposal from an explicitly selected source; apply only approved changes to the authorized CRM root. | 🟩 Done |
 | TS-027 | Validate installation and behavior in Pi, Claude Code and Codex | Technical Story | Exercise the same synthetic scenarios in all three runtimes and document installation, limitations and evidence without assuming compatibility. | ✅ Done — preview-only scope accepted |
 | TS-028 | Review security, usability, writing and maintainability | Technical Story | Review the entire package through the required Mirror lenses, resolve blocking findings and expose residual limitations for Navigator acceptance. | ✅ Done — preview-only release review accepted |
-| TS-029 | Prepare the free distribution package and Agensi handoff | Technical Story | Produce reproducible release candidates and truthful onboarding/listing material; keep marketplace publication behind explicit approval and verified compatibility/privacy. | 🟡 Planned |
+| TS-029 | Prepare the free distribution package and Agensi handoff | Technical Story | Produce reproducible release candidates and truthful onboarding/listing material; keep marketplace publication behind explicit approval and verified compatibility/privacy. | ✅ Done — package ready; publication pending approvals |
 
 TS-025's Plan was approved and its documentation deliverables are authored: [skill contract](skill-contract.md) and [31 evaluation scenarios](evaluation-scenarios.md). Navigator validation was accepted and Debt Review concluded no additional action; TS-025 is closed without commit by explicit Navigator decision. This completes documentation implementation only, not the executable pilot or runtime evaluation. [TS-026](../ts-026-implement-the-meeting-to-crm-pilot-skill/index.md) has an approved Plan and a locally implemented skill candidate accepted by the Navigator and closed without commit after no-action Debt Review. Local lint, 103 tests and build passed; three-runtime behavior evaluation and full package review remain pending. [TS-027](../ts-027-validate-installation-and-behavior-in-pi-claude-code-and-codex/index.md) has an approved evaluation Plan but now follows the Navigator-accepted preview-first approach without infrastructure installation. Two earlier no-tools Pi probes produced limited preview evidence, not a completed matrix case. Tool-enabled trials require a specific permission review and go-ahead. [Preflight evidence](../ts-027-validate-installation-and-behavior-in-pi-claude-code-and-codex/evidence/preflight.md) records the actual checks; the runtime matrix remains Not run. TS-028 and TS-029 remain reserved candidates.
 

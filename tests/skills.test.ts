@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, relative } from "node:path";
+import { execFileSync } from "node:child_process";
+import { inflateRawSync } from "node:zlib";
 import { parseFrontmatter } from "./helpers/fake-obsidian";
 import { validateFrontmatter } from "../src/crm/integrity";
 import { interactionNote, interactionTitle, personNote } from "../src/crm/templates";
@@ -114,6 +116,55 @@ test("onboarding states the preview-only scope and how to apply a preview by han
   assert.match(text, /\*\*CRM: Log interaction\*\*/);
   assert.match(text, /Write scenarios: Not run/);
   assert.doesNotMatch(text, /review is still pending/);
+});
+
+function zipEntries(buffer: Buffer): Map<string, Buffer> {
+  // Minimal reader for the stored/deflated archives the package script writes.
+  const end = buffer.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  assert.ok(end >= 0, "end of central directory");
+  const count = buffer.readUInt16LE(end + 10);
+  let offset = buffer.readUInt32LE(end + 16);
+  const entries = new Map<string, Buffer>();
+  for (let i = 0; i < count; i++) {
+    assert.equal(buffer.readUInt32LE(offset), 0x02014b50);
+    const method = buffer.readUInt16LE(offset + 10);
+    const size = buffer.readUInt32LE(offset + 20);
+    const nameLength = buffer.readUInt16LE(offset + 28);
+    const extra = buffer.readUInt16LE(offset + 30);
+    const comment = buffer.readUInt16LE(offset + 32);
+    const local = buffer.readUInt32LE(offset + 42);
+    const name = buffer.subarray(offset + 46, offset + 46 + nameLength).toString("utf8");
+    const dataStart = local + 30 + buffer.readUInt16LE(local + 26) + buffer.readUInt16LE(local + 28);
+    const data = buffer.subarray(dataStart, dataStart + size);
+    entries.set(name, method === 8 ? inflateRawSync(data) : Buffer.from(data));
+    offset += 46 + nameLength + extra + comment;
+  }
+  return entries;
+}
+
+test("the distribution archive is reproducible and contains only the public skill and license", () => {
+  const out = mkdtempSync(join(tmpdir(), "crm-skill-zip-"));
+  try {
+    const build = () => execFileSync("node", ["scripts/package-skill.mjs", "--out", out], { encoding: "utf8" }).trim();
+    const first = build();
+    const bytes = readFileSync(first);
+    assert.equal(build(), first);
+    assert.deepEqual(readFileSync(first), bytes, "same sources produce the same bytes");
+    const entries = zipEntries(bytes);
+    assert.deepEqual([...entries.keys()], [
+      "crm-capture-conversation/LICENSE",
+      "crm-capture-conversation/SKILL.md",
+      "crm-capture-conversation/references/example.md",
+      "crm-capture-conversation/references/review-checklist.md",
+    ]);
+    assert.deepEqual(entries.get("crm-capture-conversation/LICENSE"), readFileSync(resolve("LICENSE")));
+    for (const [name, data] of entries) {
+      if (name.endsWith("LICENSE")) continue;
+      assert.deepEqual(data, readFileSync(join(skill, name.replace("crm-capture-conversation/", ""))), name);
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
 
 test("runtime guidance is explicit about separate invocation and unverified behavior", () => {

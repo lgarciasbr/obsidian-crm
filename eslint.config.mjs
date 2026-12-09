@@ -12,7 +12,7 @@ export default defineConfig([
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ["eslint.config.mjs", "esbuild.config.mjs"],
+          allowDefaultProject: ["eslint.config.mjs", "esbuild.config.mjs", "scripts/package-skill.mjs"],
         },
       },
     },
@@ -29,7 +29,10 @@ export default defineConfig([
   },
   {
     // Build scripts run in Node, not inside Obsidian.
-    files: ["*.mjs"],
+    files: ["*.mjs", "scripts/*.mjs"],
+    languageOptions: {
+      globals: { process: "readonly", Buffer: "readonly" },
+    },
     rules: {
       "obsidianmd/no-nodejs-modules": "off",
     },

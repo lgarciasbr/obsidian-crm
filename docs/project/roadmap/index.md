@@ -57,7 +57,7 @@ Rules:
 | TS-026 | Implement the meeting-to-CRM pilot skill | [DS-006](ds-006/index.md) | 🟩 Done |
 | TS-027 | Validate installation and behavior in Pi, Claude Code and Codex | [DS-006](ds-006/index.md) | ✅ Done — preview-only scope accepted |
 | TS-028 | Review security, usability, writing and maintainability | [DS-006](ds-006/index.md) | ✅ Done — preview-only release review accepted |
-| TS-029 | Prepare the free distribution package and Agensi handoff | [DS-006](ds-006/index.md) | 🟡 Planned |
+| TS-029 | Prepare the free distribution package and Agensi handoff | [DS-006](ds-006/index.md) | ✅ Done — package ready; publication pending approvals |
 
 ## Optional Agent Skills Delivery
 
