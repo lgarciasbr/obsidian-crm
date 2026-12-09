@@ -10,7 +10,9 @@ permissions:
 
 jobs:
   whatsapp-integration:
-    runs-on: ubuntu-latest
+    # Python 3.9 is the integration's minimum (macOS system Python).
+    # ubuntu-latest no longer ships it, so pin the last image that does.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
