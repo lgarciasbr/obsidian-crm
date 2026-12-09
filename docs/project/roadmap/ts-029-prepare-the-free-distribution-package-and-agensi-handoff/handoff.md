@@ -1,6 +1,6 @@
 [< Story](index.md)
 
-# Agensi handoff — draft, not sent
+# Agensi handoff
 
 ## What the thread already settles (read-only check, 2026-12-08)
 
@@ -19,7 +19,9 @@ From the public seller page (agensi.io/sell, read 2026-12-08): listing is self-s
 2. Through the connector, users run the skill without seeing its files on Agensi. The listing therefore links the GitHub source so users can inspect it.
 3. Review finding SEC-05: the Navigator decided to remove integrations/whatsapp-local/PLAN.md. It is removed from the current tree; it remains in Git history (already public since c1a7d64). History rewriting was not proposed.
 
-## Draft reply (English, awaiting Navigator approval of the text)
+## Reply sent (English)
+
+Sent with Navigator approval on 2026-12-08, in the same thread, unchanged from the draft below. Listing waits for the answer.
 
 > Hi Joeri,
 >
@@ -30,4 +32,4 @@ From the public seller page (agensi.io/sell, read 2026-12-08): listing is self-s
 > Best,
 > Leandro
 
-Sending the reply, creating the Agensi account or listing, and uploading the ZIP each require separate Navigator approval.
+Creating the Agensi account or listing and uploading the ZIP each require separate Navigator approval.
