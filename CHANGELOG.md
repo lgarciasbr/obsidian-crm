@@ -7,16 +7,19 @@ taken from its section below.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
 ### Added
-- Optional instruction-only `skills/crm-capture-conversation/` candidate, separate installation guidance and synthetic package/template tests. Previews conversation-to-CRM changes; the ordinary candidate is preview-only and ships no validated writing profile. Read-only evaluations on fictional CRMs in Pi, Claude Code and Codex are recorded; write scenarios remain untested. Source wikilinks now explicitly share the guide's basename convention, keeping unresolved links provisional and preserving read scope. Ambiguous identities now explicitly require a final candidate-selection question, separate from write approval. No plugin runtime changes.
-- Optional `integrations/whatsapp-local/` Python adapter and agent skill: CRM-owned contact/group selection, transcript destinations, scoped status and private migration from the old motor config. Uses only the public WhatsApp Local JSON CLI; no plugin bundle or network behavior changes.
-- Log interaction: choose to keep, replace or explicitly complete selected follow-ups. Completion clears the selected records' action/date and records it in the interaction summary, without clearing other related records. Matching checkboxes are completed without closing a shared task still pending on another record.
+- **Log interaction** can complete follow-ups: keep, replace or explicitly complete the pending action on each related record. Completion clears that record's action and date and notes it in the interaction summary, without touching other records. A checkbox shared with a record that still has the action stays open.
+- Optional agent skill `crm-capture-conversation` (in `skills/`, installed separately from the plugin): it reads a conversation you select and previews the interaction, record updates and next action. It does not write to your vault. The release includes its ZIP.
+- Optional WhatsApp Local integration (in `integrations/whatsapp-local/`): an external Python adapter that keeps WhatsApp transcripts for CRM contacts. It is not part of the plugin.
 
 ### Fixed
 - Renaming an opportunity note in Obsidian now updates its title on the pipeline card.
 
 ### Changed
 - The opportunity form says that **Notes** is the text shown on the pipeline card.
+- The agent guide states that only an explicit request completes a follow-up. Run **CRM: Update agent guide** after updating.
 
 ## [0.3.0] - 2026-10-07
 
@@ -70,7 +73,8 @@ First release for beta testers (BRAT).
 
 Initial MVP: people, companies, opportunities and interactions as Markdown notes; follow-up tasks; a Kanban-style opportunity pipeline; data validation.
 
-[Unreleased]: https://github.com/lgarciasbr/obsidian-crm/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/lgarciasbr/obsidian-crm/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.1
 [0.3.0]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.3.0
 [0.2.0]: https://github.com/lgarciasbr/obsidian-crm/releases/tag/0.2.0
 [0.1.0]: https://github.com/lgarciasbr/obsidian-crm/commit/cac0f94

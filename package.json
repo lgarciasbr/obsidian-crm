@@ -1,6 +1,6 @@
 {
   "name": "obsidian-crm",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A local-first CRM for solo professionals inside Obsidian.",
   "repository": {
     "type": "git",

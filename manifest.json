@@ -1,7 +1,7 @@
 {
   "id": "crm",
   "name": "CRM",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minAppVersion": "1.6.6",
   "description": "A local-first CRM for solo professionals to manage relationships, opportunities, and follow-ups in your vault.",
   "author": "Leandro Garcia",
