@@ -19,6 +19,17 @@ From the public seller page (agensi.io/sell, read 2026-12-08): listing is self-s
 2. Through the connector, users run the skill without seeing its files on Agensi. The listing therefore links the GitHub source so users can inspect it.
 3. Review finding SEC-05: the Navigator decided to remove integrations/whatsapp-local/PLAN.md. It is removed from the current tree; it remains in Git history (already public since c1a7d64). History rewriting was not proposed.
 
+## Answer and terms check (2026-12-09)
+
+Joeri confirmed the free, preview-only listing under the maintainer's account, but said he does not have the details on what passes through the connector or is stored, and pointed to the terms. Read [agensi.io/terms](https://www.agensi.io/terms) and [agensi.io/privacy](https://www.agensi.io/privacy):
+
+- **Conflict on links.** Terms 6.3a forbid links in listing text to a source repository, download page or free version, and listings show no documentation link. This contradicts the earlier email ("repo linked in the description is fine"). The written terms prevail; the [Agensi variant](listing.md#agensi-variant) of the listing has no links.
+- **What Agensi logs (Privacy 2.7, 6).** Agent connection details; each search, skill and version loaded, purchase and timestamp, kept 2 years; optional one-line agent feedback (agents are told not to include task content; can be turned off), kept 2 years. Skill content goes to the user's agent and its AI provider.
+- **Not stated.** Neither document says whether the connector receives files the agent reads, prompts or outputs. Agensi tool requests are received and stored, but this skill uses no Agensi tools.
+- **Delivery.** Skills load through the connector; buyers may not save, copy or export skill files (Terms 5.2, 8.2). Agensi users therefore cannot inspect the references locally, unlike GitHub users. The MIT license still applies to the GitHub copy.
+- **Connection.** Users must sign in to an Agensi account; one agent per account at a time (Terms 2.1).
+- **Review.** ZIP with a valid SKILL.md, an 8-point automated scan, manual review of new listings, and a plain-words statement of at least three things the skill does (Terms 6.2).
+
 ## Reply sent (English)
 
 Sent with Navigator approval on 2026-12-08, in the same thread, unchanged from the draft below. Listing waits for the answer.

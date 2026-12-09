@@ -2,7 +2,7 @@
 
 # Listing and release text — crm-capture-conversation
 
-Source of claims: [TS-028 review](../ts-028-review-security-usability-writing-and-maintainability/review.md). Use this text unchanged on Agensi and in GitHub release notes unless the Navigator edits it.
+Source of claims: [TS-028 review](../ts-028-review-security-usability-writing-and-maintainability/review.md). The GitHub release notes can use this text as is. For Agensi, use the [Agensi variant](#agensi-variant) below: its terms forbid links to repositories, download pages or free versions in any listing text (Terms 6.3a, read 2026-12-09).
 
 ## Name
 
@@ -56,3 +56,15 @@ Free.
 ## Package
 
 Built with `node scripts/package-skill.mjs`: `crm-capture-conversation-<version>.zip` containing SKILL.md, two reference files and LICENSE.
+
+## Agensi variant
+
+Agensi listing text (name, summary, description, FAQ, limitations, support) may not link to other websites, including a source repository or a free version, and listings show no documentation link. Its review also requires the listing to state in plain words at least three things the skill does. Differences from the text above:
+
+- **Requirements:** "Obsidian with the free CRM plugin for Obsidian (by Leandro Garcia), installed separately." No URL.
+- **What was tested:** keep the paragraph, without the matrix link.
+- **Source and license:** "Open source under the MIT license." No mention of where else to get it.
+- **Three things it does (plain words):** finds the matching person, company and opportunity in your CRM folder; drafts the interaction summary with agreed commitments kept apart from suggestions; proposes the next action while keeping existing pending actions.
+- **Privacy, replace with:**
+
+  > The plugin stores everything locally, and this skill uses no Agensi tools. When your agent loads a skill through Agensi, Agensi logs the request (search, skill and version loaded, time) and may ask your agent for a one-line feedback report, which you can turn off in Agensi's settings. The files your agent reads are sent to your agent's own AI provider, not by this skill to anyone else; Agensi has not stated whether its connector receives them. The skill asks before reading sensitive notes. Start with a test vault.
