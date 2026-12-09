@@ -44,3 +44,12 @@ Sent with Navigator approval on 2026-12-08, in the same thread, unchanged from t
 > Leandro
 
 Creating the Agensi account or listing and uploading the ZIP each require separate Navigator approval.
+
+## Listing submitted (2026-12-09)
+
+With Navigator authorization, the agent created the Agensi creator account by Google sign-in (the same Gmail account as the thread; Google shared only email and basic profile) and submitted the free listing "Meeting Notes to Obsidian CRM Update Preview", version 0.3.0, with the reproducible ZIP. Status: pending Agensi review (24-48 hours).
+
+- Agensi's form auto-filled the listing with AI-generated text that claimed the skill saves files and showed an invented demo. All auto-filled fields were cleared and replaced with the text from [listing.md](listing.md), plus four plain-words capabilities, three FAQs, known limitations and the fictional baseline demo.
+- The form rejects any link in listing text, so the repository is named instead: "on GitHub as lgarciasbr/obsidian-crm". The creator profile carries the GitHub link (https://github.com/lgarciasbr), which profiles allow.
+- Declared permissions: Read Files only; file scope CRM/**. Requires: Obsidian, CRM plugin for Obsidian. Price: free. No Agensi tools. No payout setup.
+- Agent feedback remains on in the account's own settings; it affects only the maintainer's agent.
