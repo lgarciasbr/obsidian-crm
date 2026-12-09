@@ -2,7 +2,7 @@
 
 # Listing and release text — crm-capture-conversation
 
-Source of claims: [TS-028 review](../ts-028-review-security-usability-writing-and-maintainability/review.md). The GitHub release notes can use this text as is. For Agensi, use the [Agensi variant](#agensi-variant) below: its terms forbid links to repositories, download pages or free versions in any listing text (Terms 6.3a, read 2026-12-09).
+Source of claims: [TS-028 review](../ts-028-review-security-usability-writing-and-maintainability/review.md). The GitHub release notes can use this text as is. For Agensi, use the [Agensi variant](#agensi-variant) below. Its terms forbid repository links in listing text (Terms 6.3a, read 2026-12-09), but Agensi's Joeri Brons confirmed in writing (2026-12-07 and 2026-12-09) that a free listing with the repo linked is fine. The Navigator chose to include the link; if Agensi removes it, the plugin and author names still lead to the repository.
 
 ## Name
 
@@ -59,11 +59,11 @@ Built with `node scripts/package-skill.mjs`: `crm-capture-conversation-<version>
 
 ## Agensi variant
 
-Agensi listing text (name, summary, description, FAQ, limitations, support) may not link to other websites, including a source repository or a free version, and listings show no documentation link. Its review also requires the listing to state in plain words at least three things the skill does. Differences from the text above:
+Agensi's review requires the listing to state in plain words at least three things the skill does. Differences from the text above:
 
-- **Requirements:** "Obsidian with the free CRM plugin for Obsidian (by Leandro Garcia), installed separately." No URL.
+- **Requirements:** "Obsidian with the free CRM plugin for Obsidian (by Leandro Garcia), installed separately: https://github.com/lgarciasbr/obsidian-crm"
 - **What was tested:** keep the paragraph, without the matrix link.
-- **Source and license:** "Open source under the MIT license." No mention of where else to get it.
+- **Source and license:** "Open source under the MIT license. Source, evaluation results and the plugin: https://github.com/lgarciasbr/obsidian-crm"
 - **Three things it does (plain words):** finds the matching person, company and opportunity in your CRM folder; drafts the interaction summary with agreed commitments kept apart from suggestions; proposes the next action while keeping existing pending actions.
 - **Privacy, replace with:**
 
