@@ -41,7 +41,7 @@ jobs:
           fi
           printf '\nInstall or update with [BRAT](https://github.com/TfTHacker/obsidian42-brat) (`lgarciasbr/obsidian-crm`), or copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/crm/`.\n' >> notes.md
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             main.js
